@@ -278,6 +278,13 @@ mark{background:linear-gradient(transparent 58%,rgba(11,108,227,.22) 0);color:in
 .opt{display:flex;gap:12px;align-items:center;text-align:left;padding:16px 18px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line);width:100%;transition:border-color .15s,background .15s}
 .opt::before{content:"";width:22px;height:22px;border-radius:50%;border:1.8px solid var(--faint);flex:none;box-sizing:border-box;transition:border .15s}
 .opt .no{flex:none;color:var(--sub);font-size:15px;font-weight:600}
+.optrow{display:flex;gap:8px;align-items:stretch}
+.optrow .opt{flex:1;min-width:0}
+.ox{display:flex;flex-direction:column;justify-content:center;gap:6px;flex:none}
+.oxb{width:36px;height:30px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--faint);font-size:14px;font-weight:700;line-height:1;transition:background .15s,color .15s,border-color .15s}
+.oxb.o.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.oxb.x.on{background:var(--bad);border-color:var(--bad);color:#fff}
+@media (min-width:601px){.ox{flex-direction:row;align-items:center}.oxb{width:42px;height:42px;border-radius:12px;font-size:15px}}
 .opt.sel{border-color:var(--p);background:var(--pSoft)}
 .opt.sel::before{border:6.5px solid var(--p)}
 .opt.right{border-color:var(--ok);background:var(--okSoft)}
@@ -1205,7 +1212,7 @@ function openMore(){
 /* ---------------- 로그인 · 폰/패드 동기화 (VOCAP과 같은 Firebase) ---------------- */
 const AUTH = {user:null, sync:'local'};
 const SYNC_TXT = {ok:'폰·패드 동기화 켜짐', loading:'동기화 연결 중', local:'로그인하면 폰·패드 동기화돼요', err:'동기화 끊김, 이 기기엔 저장됨'};
-const SYNC_KEYS = ['session','name','theme','big','examStart','examEnd','read','cards','qs','qstar','wrong','review','log','streak'];
+const SYNC_KEYS = ['ox','session','name','theme','big','examStart','examEnd','read','cards','qs','qstar','wrong','review','log','streak'];
 let uref = null, pushTimer = null, writing = Promise.resolve(), cloudUnsub = null;
 function setSync(k){ AUTH.sync = k; document.querySelectorAll('[data-sync]').forEach(el => { el.dataset.s = k; el.textContent = SYNC_TXT[k]; }); }
 function snapshotState(){ const o = {}; SYNC_KEYS.forEach(k => o[k] = S[k]); o.updated = S.updated || Date.now(); return JSON.parse(JSON.stringify(o)); }
@@ -1777,12 +1784,18 @@ function qHtml(q, i, total){
   return `<div class="qcard"><div class="qhead"><span class="qn">${i+1}.</span><span class="ty">객관식</span>${q.kind==='real'?`<span class="ty">${esc(q.source||'문제집')}</span>`:''}<span class="sp"></span>
   <button class="rd" data-read>${ic('sound',18)} 읽기</button><button class="ib stb ${st?'on':''}" data-qstar aria-label="별표">${ic('star',20)}</button></div>
   ${qBody(q)}
-  <div class="opts">${q.choices.map((o,k)=>`<button class="opt" data-k="${k}"><span class="no">${NO[k]}</span><span>${rich(o)}</span></button>`).join('')}</div>
+  <div class="opts">${q.choices.map((o,k)=>{ const m = (S.ox && S.ox[q.id] || {})[k]; return `<div class="optrow"><button class="opt" data-k="${k}"><span class="no">${NO[k]}</span><span>${rich(o)}</span></button><div class="ox"><button class="oxb o ${m==='o'?'on':''}" data-ox="o" data-ok="${k}" aria-label="${k+1}번 O">O</button><button class="oxb x ${m==='x'?'on':''}" data-ox="x" data-ok="${k}" aria-label="${k+1}번 X">X</button></div></div>`; }).join('')}</div>
   ${q.hints && q.hints.length ? `<button class="hintbtn" data-hint>${ic('bulb',17)} 힌트</button><div data-hintbox></div>` : ''}<div id="fb"></div></div>`;
 }
 const HINT_LBL = ['방향','핵심','거의 정답'];
 const stripTags = h => h.replace(/<[^>]+>/g,'');
 function bindQExtras(q){
+  document.querySelectorAll('#box [data-ox]').forEach(b => b.onclick = () => {
+    S.ox = S.ox || {}; const m = S.ox[q.id] || (S.ox[q.id] = {}); const k = b.dataset.ok, v = b.dataset.ox;
+    if(m[k] === v) delete m[k]; else m[k] = v;
+    if(!Object.keys(m).length) delete S.ox[q.id];
+    b.parentElement.querySelectorAll('.oxb').forEach(x => x.classList.toggle('on', m[k] === x.dataset.ox)); save();
+  });
   const rd = document.querySelector('[data-read]'); if(rd) rd.onclick = () => say(stripTags((q.passage||'')+'. '+q.q+'. '+(q.bogi||[]).join('. ')+'. '+q.choices.map((c,k)=>(k+1)+'번, '+c).join('. ')));
   const st = document.querySelector('[data-qstar]'); if(st) st.onclick = () => { S.qstar = S.qstar || {}; if(S.qstar[q.id]) delete S.qstar[q.id]; else S.qstar[q.id] = Date.now(); st.classList.toggle('on', !!S.qstar[q.id]); save(); };
   const hb = document.querySelector('[data-hint]'); if(!hb) return;
@@ -1802,6 +1815,7 @@ VIEWS.solve = ({ids, title, review, resume}) => {
   let i = R0 ? Math.min(R0.i||0, qs.length-1) : 0, ok = R0 ? R0.ok||0 : 0, sel = null, t0 = Date.now() - (R0 ? (R0.el||0)*1000 : 0);
   const wrongs = R0 ? (R0.wrongs||[]).slice() : [], done = R0 ? {...(R0.done||{})} : {};
   if(!resume && S.session) delete S.session;
+  if(!resume && S.ox) ids.forEach(id => delete S.ox[id]); // 새로 풀 때는 O·X 표시도 새로
   const persist = () => { if(!Object.keys(done).length) return; S.session = {ids, title, review:!!review, i, ok, done, wrongs, el:Math.floor((Date.now()-t0)/1000), at:Date.now()}; save(); };
   return {title, right:' ', meta:`${ic('clock',13)} <span id="tm">00:00</span> · 진행 <span id="pg">0/${qs.length}</span>`, html:`<div id="box"></div>`, mount(){
     const bot = document.createElement('div'); bot.className = 'qbottom';
@@ -1867,6 +1881,7 @@ VIEWS.examset = () => {
 };
 VIEWS.exam = ({ids, min}) => {
   const qs = ids.map(qById).filter(Boolean); const ans = {}; let i = 0, left = min*60, done = false;
+  if(S.ox) ids.forEach(id => delete S.ox[id]);
   return {title:'시험 중', right:`<span class="pill timer" id="tm"></span>`, html:`<div class="nav" id="nav"></div><div id="box"></div>
   <div class="grid2" style="margin-top:14px"><button class="btn ghost" id="pv">이전</button><button class="btn ghost" id="nx">다음</button></div>
   <button class="btn block" style="margin-top:12px" id="sub">제출하기</button><div id="res"></div>`, mount(){
