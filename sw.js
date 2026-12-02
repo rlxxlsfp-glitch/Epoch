@@ -1,5 +1,5 @@
 // Epoch 오프라인용 서비스 워커
-const CACHE = 'epoch-history-v21';
+const CACHE = 'epoch-history-v22';
 const CORE = ['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon.png',
   './sandoll-M.woff','./sandoll-B.woff','./sandoll-EB.woff'];
 // 파일 하나가 없어도 설치가 막히지 않게 하나씩 저장
