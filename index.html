@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<title>Epoch · 한국사 기말</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Epoch">
+<link rel="preload" href="fonts/sandoll-M.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/sandoll-B.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:"SandollGothic";src:url("fonts/sandoll-M.woff") format("woff");font-weight:100 550;font-display:swap}
+@font-face{font-family:"SandollGothic";src:url("fonts/sandoll-B.woff") format("woff");font-weight:551 750;font-display:swap}
+@font-face{font-family:"SandollGothic";src:url("fonts/sandoll-EB.woff") format("woff");font-weight:751 1000;font-display:swap}
+:root{
+  --page:#f4f5f7; --bg:#ffffff; --bg2:#f3f4f6; --bg3:#eef0f3; --line:#e7e9ed; --text:#1d1f24; --sub:#6b7079; --faint:#b3b8c0;
+  --p:#0b6ce3; --p2:#3b8cf0; --pSoft:#eaf2fe; --pText:#0b64d4; --logo:#0b6ce3;
+  --ink:#373a41; --inkT:#ffffff; --badge:#e5383b;
+  --ok:#14a06b; --okSoft:#e7f6ef; --bad:#e5484d; --badSoft:#fdeeee; --warn:#d9861a; --warnSoft:#fdf2e2;
+  --wing:#3d5a8a; --wingSoft:#ebf0f8;
+  --gray:#a3a7b0;
+  --r:20px; --shadow:0 1px 3px rgba(20,30,50,.04);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --page:#0f1115; --bg:#181b21; --bg2:#20242b; --bg3:#262a32; --line:#2b3039; --text:#eef0f3; --sub:#9aa1ad; --faint:#5d6370;
+    --p:#3d8cf5; --p2:#6aa7f7; --pSoft:#16263d; --pText:#86b8ff; --logo:#86b8ff;
+    --ink:#e8eaee; --inkT:#15171b;
+    --okSoft:#13301f; --badSoft:#3b1b1c; --warnSoft:#3a2b12; --wingSoft:#1a2438; --wing:#9db6e0;
+    --gray:#6c727e; --shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0f1115; --bg:#181b21; --bg2:#20242b; --bg3:#262a32; --line:#2b3039; --text:#eef0f3; --sub:#9aa1ad; --faint:#5d6370;
+  --p:#3d8cf5; --p2:#6aa7f7; --pSoft:#16263d; --pText:#86b8ff; --logo:#86b8ff;
+  --ink:#e8eaee; --inkT:#15171b;
+  --okSoft:#13301f; --badSoft:#3b1b1c; --warnSoft:#3a2b12; --wingSoft:#1a2438; --wing:#9db6e0;
+  --gray:#6c727e; --shadow:none; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--page)}
+body{margin:0;background:var(--page);color:var(--text);font-family:"SandollGothic","Apple SD Gothic Neo","Noto Sans KR",-apple-system,sans-serif;font-size:15.5px;line-height:1.65;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;word-break:keep-all;padding-top:env(safe-area-inset-top,0px)}
+body.big{font-size:17.5px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--page)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;letter-spacing:inherit}
+input,select,textarea{font:inherit;color:var(--text)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+
+/* ===== 상단 바 ===== */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--page) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .in{margin:0 auto;height:66px;display:flex;align-items:center;gap:10px;padding:0 20px}
+.brand{display:flex;align-items:center;gap:11px;text-align:left}
+.brand .mk2{width:40px;height:40px;flex:none}
+.brand .mk2 img{width:100%;height:100%;display:block}
+.brand .mk2 .dm{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand .mk2 .lm{display:none}:root:not([data-theme="light"]) .brand .mk2 .dm{display:block}}
+:root[data-theme="dark"] .brand .mk2 .lm{display:none}:root[data-theme="dark"] .brand .mk2 .dm{display:block}
+.brand .bn{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--text)}
+.brand small{display:block;font-size:12.5px;color:var(--sub);line-height:1.2}
+.top .sp{flex:1}
+.top b{font-size:17px;font-weight:700}
+.top .who{font-size:15px;color:var(--text);margin-right:4px;white-space:nowrap}
+.top .who b{font-weight:800;font-size:15px;display:inline}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--text);font-weight:700;font-size:13.5px;white-space:nowrap}
+.pill svg{color:var(--p)}
+.bell{width:42px;height:42px;display:grid;place-items:center;color:var(--text);border-radius:50%;position:relative;transition:background .15s}
+.bell:active{background:var(--bg3)}
+.bell .dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--badge);border:2px solid var(--page)}
+.back{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:var(--bg);flex:none}
+
+main{max-width:840px;margin:0 auto;padding:30px 20px 130px}
+.view{}
+h1{font-size:28px;font-weight:800;letter-spacing:-.035em;margin:0 0 4px;line-height:1.3}
+h2{font-size:18px;font-weight:800;margin:34px 0 12px;letter-spacing:-.02em}
+.sub{color:var(--sub);font-size:14.5px;margin:0}
+.muted{color:var(--sub)}
+.sh{display:flex;align-items:center;justify-content:space-between;margin:34px 0 12px}
+.sh h2{margin:0}
+.sh .more{font-size:14.5px;color:var(--sub);font-weight:500}
+
+/* ===== 하단 탭 (폰) ===== */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs .in{max-width:840px;margin:0 auto;display:flex}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 9px;font-size:12px;font-weight:600;color:var(--sub);position:relative;transition:color .2s}
+.tabs button svg{color:var(--sub);transition:color .2s}
+.tabs button.on,.tabs button.on svg{color:var(--p)}
+
+/* ===== 사이드바 (패드) ===== */
+.side{display:none}
+.navi{display:flex;align-items:center;gap:16px;width:100%;padding:13px 16px;border-radius:14px;font-size:16.5px;font-weight:500;color:var(--text);text-align:left;transition:background .2s,color .2s}
+.navi svg{color:var(--text);opacity:.85;transition:color .2s}
+.navi .cv2{margin-left:auto;opacity:0;color:var(--p);transition:opacity .2s}
+.navi:active{background:var(--bg2)}
+.navi.on{background:var(--pSoft);color:var(--p)}
+.navi.on svg{color:var(--p);opacity:1}
+.navi.on .cv2{opacity:1}
+.pcard{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:var(--bg2)}
+.av{width:48px;height:48px;border-radius:50%;background:var(--pSoft);color:var(--p);display:grid;place-items:center;flex:none;overflow:hidden;font-weight:800;font-size:18px}
+.av img{width:100%;height:100%;object-fit:cover}
+.pcard .nm{font-weight:800;font-size:17px;line-height:1.3}
+.pcard .s1{font-size:13.5px;color:var(--sub);line-height:1.45}
+
+@media (min-width:960px){
+  .top .in{padding:0 28px}
+  .side{display:flex;flex-direction:column;position:fixed;z-index:15;left:16px;top:calc(82px + env(safe-area-inset-top,0px));bottom:16px;width:272px;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:16px 16px 12px;overflow:auto;box-shadow:var(--shadow)}
+  .side .div{height:1px;background:var(--line);margin:14px 0 10px}
+  .side .navs{display:flex;flex-direction:column;gap:2px}
+  .tabs{display:none}
+  main{margin-left:304px;margin-right:auto;max-width:900px;padding:34px 36px 80px}
+  @media (min-width:1300px){main{margin-left:max(304px,calc(50% - 450px + 150px))}}
+  .fab{bottom:28px!important}
+  .qbottom{left:304px!important}
+  body.playing main{padding-bottom:120px}
+  .stick{bottom:16px!important}
+}
+
+/* ===== 홈: 프로필 · 바로가기 카드 ===== */
+.prof{display:flex;align-items:center;gap:16px}
+.prof .av{width:60px;height:60px;font-size:22px}
+.prof .nm{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.qa3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.qa{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:118px;padding:18px 8px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow);font-size:15px;font-weight:500;transition:transform .15s}
+.qa:active,.qa4 button:active{transform:scale(.97)}
+.qa .ic2{width:44px;height:44px;border-radius:14px;background:var(--pSoft);color:var(--p);display:grid;place-items:center}
+.qa .bd{position:absolute;top:12px;right:12px;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--badge);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;line-height:1}
+.qa4{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;padding:14px 6px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow)}
+.qa4 button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 2px;font-size:14px;font-weight:500;border-radius:14px;transition:transform .15s}
+.qa4 button svg{color:var(--text)}
+.cnt{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 7px;margin-left:6px;border-radius:999px;background:var(--badge);color:#fff;font-size:12.5px;font-weight:700;font-style:normal;line-height:1;vertical-align:1px}
+.cnt.z{background:var(--bg3);color:var(--sub)}
+
+/* hero → 흰 카드 */
+.hero{position:relative;display:block;border-radius:var(--r);padding:24px 26px;background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--text)}
+.hero .lbl,.hero .lbl2{font-size:14.5px;color:var(--sub)}
+.hero .dd{font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1.15;margin:4px 0 2px;color:var(--p)}
+
+/* 카드 */
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow)}
+.panel.flat{background:var(--bg)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;box-shadow:var(--shadow)}
+.ptitle{display:flex;align-items:center;justify-content:space-between;font-weight:800;margin-bottom:14px}
+.ptitle .n{color:var(--p)}
+.week{display:flex;justify-content:space-between}
+.week .d{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;color:var(--sub)}
+.week .c{width:36px;height:36px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;color:#fff}
+.week .d.on .c{background:var(--p)}
+.week .d.today{color:var(--text);font-weight:800}
+.week .d.today .c{border:2px dashed var(--p);background:var(--bg);color:var(--p)}
+.week .d.today.on .c{border:0;background:var(--p);color:#fff}
+.rows .r{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rows .r:first-child{padding-top:2px}
+.rows .r:last-child{border-bottom:0;padding-bottom:2px}
+.rows .r span{color:var(--sub)}
+.rows .r b{font-weight:800}
+.bar{height:7px;border-radius:99px;background:var(--bg3);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:var(--p);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+
+/* 목록 줄 */
+.list{display:flex;flex-direction:column;gap:12px}
+.li{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow);width:100%;text-align:left;transition:transform .15s}
+.li:active{transform:scale(.985)}
+.li .sq{width:46px;height:46px;border-radius:14px;background:var(--pSoft);color:var(--p);display:grid;place-items:center;flex:none;font-weight:800;font-size:15px}
+.li .t{font-weight:700;font-size:16px}
+.li .s{font-size:13px;color:var(--sub);margin-top:1px}
+.li .gr{flex:1;min-width:0}
+.li .bar{margin-top:10px;height:4px}
+.chev{color:var(--faint)}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 24px;border-radius:14px;font-weight:700;font-size:16px;background:var(--p);color:#fff;transition:transform .15s,opacity .15s}
+.btn:active{transform:scale(.98)}
+.btn.block{width:100%}
+.btn.ghost{background:var(--bg);color:var(--text);border:1px solid var(--line)}
+.btn.soft2{background:var(--pSoft);color:var(--pText)}
+.btn:disabled{opacity:.35}
+.fab{position:fixed;z-index:19;right:max(20px,calc(50% - 420px + 20px));bottom:calc(84px + env(safe-area-inset-bottom,0px));height:52px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff;background:var(--p);box-shadow:0 8px 22px -8px rgba(11,108,227,.6)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.hs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;padding:2px 20px 4px;scroll-padding:0 20px}
+.chips.hs::-webkit-scrollbar{display:none}
+.chips.hs .chip{flex:none;white-space:nowrap;scroll-snap-align:start}
+@media (max-width:600px){.chips.hs{margin:0 -16px;padding:2px 16px 4px}}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--text);font-weight:600;font-size:14.5px;transition:background .2s,color .2s,border-color .2s}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--inkT)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--text);font-weight:600;font-size:15px;transition:background .2s,color .2s,border-color .2s}
+.seg button.on{background:var(--ink);border-color:var(--ink);color:var(--inkT)}
+label.f{display:block;font-size:14.5px;color:var(--text);margin:20px 0 9px;font-weight:700}
+.inp{width:100%;height:52px;border:1px solid var(--line);border-radius:999px;padding:0 20px;background:var(--bg)}
+select.inp{border-radius:12px;padding:0 14px}
+
+/* 빈 화면 */
+.empty{text-align:center;padding:56px 20px;color:var(--sub);font-size:14.5px}
+.empty .ic{width:60px;height:60px;border-radius:50%;background:var(--pSoft);color:var(--p);display:grid;place-items:center;margin:0 auto 16px}
+.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
+
+/* 개념 */
+.ccard{border:1px solid var(--line);border-radius:var(--r);padding:6px 24px;background:var(--bg);box-shadow:var(--shadow)}
+.ccard+.ccard{margin-top:12px}
+.chead{display:flex;align-items:center;gap:10px;width:100%;padding:16px 0;text-align:left}
+.chead .no{font-size:12.5px;font-weight:700;color:var(--pText);background:var(--pSoft);padding:4px 10px;border-radius:999px;flex:none}
+.chead .tt{font-weight:800;font-size:16.5px;flex:1}
+.chead .cv{color:var(--faint);transition:transform .25s}
+.ccard.closed .cv{transform:rotate(-90deg)}
+.ccard.closed .cbody{display:none}
+.cbody{padding:0 0 18px}
+.cbody p{margin:10px 0}
+.cbody ul{margin:8px 0;padding-left:20px}
+.cbody li{margin:5px 0}
+.box{border-radius:14px;padding:14px 18px;margin:12px 0;background:var(--bg2)}
+.box .bt{font-size:13.5px;font-weight:800;color:var(--pText);margin-bottom:4px}
+.box.wing{background:var(--wingSoft)}
+.box.wing .bt{color:var(--wing)}
+.wingtag{display:inline-block;font-size:12px;font-weight:800;color:var(--wing);background:var(--wingSoft);border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:1px}
+.cbody .h{font-weight:800;margin:18px 0 4px}
+mark{background:linear-gradient(transparent 58%,rgba(11,108,227,.22) 0);color:inherit;padding:0 1px}
+.readbtn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--sub);padding:8px 14px;border-radius:999px;background:var(--bg2)}
+.readbtn.on{color:var(--ok);background:var(--okSoft)}
+
+/* 키워드 세트 */
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mode{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow);font-weight:600;font-size:15.5px;text-align:left;transition:transform .15s}
+.mode:active{transform:scale(.98)}
+.mode .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--pSoft);color:var(--p)}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{display:flex;align-items:center;gap:12px;padding:16px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line);text-align:left;width:100%;font-size:14.5px;transition:box-shadow .2s}
+.stat.on{box-shadow:inset 0 0 0 2px var(--p)}
+.ring{width:44px;height:44px;flex:none;position:relative;display:grid;place-items:center;font-weight:800;font-size:15px}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+@media (max-width:600px){.stat3{grid-template-columns:1fr}}
+.kw{display:grid;grid-template-columns:1fr 1.4fr auto;gap:16px;align-items:center;padding:16px 20px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
+.kw .term{font-weight:700}
+.kw .def{border-left:1px solid var(--line);padding-left:16px}
+.kw .acts{display:flex;gap:2px;align-items:center}
+.ib{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--sub)}
+.ib.on{color:var(--warn)}
+.mk{font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--bg2);color:var(--sub)}
+.mk.known{background:var(--okSoft);color:var(--ok)}
+.mk.conf{background:var(--warnSoft);color:var(--warn)}
+@media (max-width:600px){.kw{grid-template-columns:1fr auto}.kw .def{grid-column:1/-1;grid-row:2;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:8px}}
+.stick{position:sticky;bottom:calc(80px + env(safe-area-inset-bottom,0px));margin-top:18px}
+
+/* 낱말카드 */
+.fc-wrap{perspective:1200px;margin:12px 0 20px}
+.fc{position:relative;height:min(52vh,380px);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+.fc.flip{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;padding:28px;text-align:center;font-size:25px;font-weight:800;letter-spacing:-.03em}
+.fc .back{transform:rotateY(180deg);font-size:21px;font-weight:600;background:var(--pSoft);border-color:transparent;width:auto;height:auto;border-radius:24px}
+.fc .hint{position:absolute;bottom:16px;left:0;right:0;font-size:12.5px;color:var(--faint);font-weight:500;letter-spacing:0}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--sub);font-weight:700}
+.prog .bar{flex:1}
+
+/* 문제 */
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--pSoft);color:var(--pText)}
+.tag.src{background:var(--bg2);color:var(--sub)}
+.qcard{padding:24px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow)}
+.qtext{font-size:17.5px;font-weight:600;line-height:1.65;white-space:pre-line;letter-spacing:-.02em}
+.passage{background:var(--bg2);border:0;border-radius:16px;padding:16px 20px;margin:0 0 18px;font-size:15.5px;white-space:pre-line;line-height:1.75}
+.passage .pl{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;padding:16px 18px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line);width:100%;transition:border-color .15s,background .15s}
+.opt::before{content:"";width:22px;height:22px;border-radius:50%;border:1.8px solid var(--faint);flex:none;box-sizing:border-box;transition:border .15s}
+.opt .no{flex:none;color:var(--sub);font-size:15px;font-weight:600}
+.opt.sel{border-color:var(--p);background:var(--pSoft)}
+.opt.sel::before{border:6.5px solid var(--p)}
+.opt.right{border-color:var(--ok);background:var(--okSoft)}
+.opt.right::before{border:6.5px solid var(--ok)}
+.opt.right .no{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--badSoft)}
+.opt.wrong::before{border:6.5px solid var(--bad)}
+.opt.wrong .no{color:var(--bad)}
+.exp{margin-top:16px;padding:16px 18px;border-radius:14px;background:var(--bg2);font-size:15px;white-space:pre-line}
+.exp .hd{font-weight:800;margin-bottom:6px}
+.exp .hd.ok{color:var(--ok)}.exp .hd.no{color:var(--bad)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.timer.low{color:var(--bad)}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.nav button{width:40px;height:40px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:13px;color:var(--sub)}
+.nav button.done{background:var(--ink);border-color:var(--ink);color:var(--inkT)}
+.nav button.cur{box-shadow:0 0 0 2px var(--p)}
+.big-score{font-size:56px;font-weight:800;letter-spacing:-.045em;line-height:1.1;color:var(--p)}
+.write{display:flex;gap:8px;margin-top:18px}
+.write .inp{flex:1}
+
+/* 맞추기 */
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (min-width:700px){.mgrid{grid-template-columns:repeat(4,1fr)}}
+.mt{min-height:100px;padding:12px;border-radius:16px;background:var(--bg);border:1.5px solid var(--line);font-weight:600;font-size:15px;display:grid;place-items:center;text-align:center;transition:opacity .3s,transform .2s,border-color .15s}
+.mt.sel{border-color:var(--p);background:var(--pSoft)}
+.mt.gone{opacity:0;transform:scale(.85);pointer-events:none}
+.mt.bad{border-color:var(--bad);background:var(--badSoft)}
+
+/* Blast */
+.arena{position:relative;height:min(58vh,460px);border-radius:24px;overflow:hidden;background:radial-gradient(circle at 75% 10%,#1f5fb8,#0c1d3a 55%,#070f1f);touch-action:manipulation}
+.arena .st{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.55}
+.ast{position:absolute;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.4);color:#fff;font-weight:700;font-size:15px;white-space:nowrap}
+.ast.boom{animation:boom .35s forwards}
+@keyframes boom{to{transform:scale(1.6);opacity:0}}
+.ast.miss{border-color:#ff8a80;background:rgba(255,80,70,.35)}
+.prompt{padding:16px 20px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line);font-weight:700;margin-bottom:12px;text-align:center}
+.hearts{display:flex;gap:4px;color:var(--bad)}
+
+/* 블록 */
+.board{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:10px;border-radius:20px;background:var(--bg);border:1px solid var(--line);max-width:420px;margin:0 auto;aspect-ratio:1}
+.cell{border-radius:7px;background:var(--bg2)}
+.cell.prev{background:var(--pSoft);box-shadow:inset 0 0 0 1.5px var(--p)}
+.piece{display:inline-grid;gap:3px}
+.piece i{width:18px;height:18px;border-radius:5px}
+
+/* 보석 */
+.gemrow{display:flex;flex-wrap:wrap;gap:4px;min-height:36px;margin:12px 0}
+.gem{width:26px;height:26px;animation:pop .3s}
+@keyframes pop{from{transform:scale(0)}}
+
+/* 연표 */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.ev{position:relative;padding:10px 0 16px}
+.ev::before{content:"";position:absolute;left:-25px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--page);border:3px solid var(--p)}
+.ev.s::before{border-color:var(--gray)}
+.ev .y{font-weight:800;font-size:17px;letter-spacing:-.02em;display:inline-block}
+.ev .tx{color:var(--text)}
+.ev.s .y,.ev.s .tx{color:var(--gray)}
+.ev .y.hide{color:transparent;background:var(--bg3);border-radius:8px;cursor:pointer;user-select:none;min-width:70px}
+.legend{display:flex;gap:18px;font-size:13.5px;color:var(--sub);margin:12px 0 18px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+
+/* ===== 더보기: 오른쪽 위 떠 있는 패널 ===== */
+.dim{position:fixed;inset:0;background:rgba(10,14,22,.32);z-index:40;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{position:fixed;z-index:41;top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:min(380px,calc(100vw - 44px));max-height:calc(100dvh - 20px - env(safe-area-inset-top,0px));background:var(--bg);border-radius:24px;box-shadow:0 20px 50px -12px rgba(10,20,40,.3);overflow:auto;animation:pop2 .24s cubic-bezier(.2,.7,.2,1);transform-origin:top right}
+@keyframes pop2{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+.sheet .shd{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 16px 26px;border-bottom:1px solid var(--line)}
+.sheet .shd h1{font-size:23px;margin:0}
+.sheet .sbody{padding:6px 22px 18px}
+.sheet .grp{font-size:14px;color:var(--sub);margin:20px 4px 4px;font-weight:500}
+.sheet .grp+.it{margin-top:2px}
+.sheet .sec{border-top:1px solid var(--line);margin-top:14px}
+.sheet .it{display:flex;align-items:center;gap:14px;padding:12px 4px;width:100%;font-size:16.5px;font-weight:500;border-radius:12px;text-align:left}
+.sheet .it .cv2{margin-left:auto;color:var(--sub)}
+.sheet .it:active{background:var(--bg2)}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#24272e;color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:60;white-space:nowrap}
+.quest{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
+.quest .ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;background:var(--bg)}
+.quest.done .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.quest .gr{flex:1}
+.quest .bar{margin-top:8px;height:5px}
+
+/* ===== 계정 ===== */
+.acct{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px;border-radius:16px;background:var(--bg2)}
+.sheet .acct .gbtn{width:100%;justify-content:center}
+.sheet .acct [data-logout]{margin-left:auto}
+.acct .av{width:44px;height:44px}
+.acct .gr{flex:1;min-width:150px;display:flex;flex-direction:column}
+.acct .gr b{font-size:16px}
+.syncp{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub);font-weight:500}
+.syncp::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.syncp[data-s="ok"]::before{background:var(--ok)}
+.syncp[data-s="loading"]::before{background:var(--warn)}
+.syncp[data-s="err"]::before{background:var(--bad)}
+.syncline{padding:0;margin-top:2px}
+.gbtn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#fff;color:#1f1f1f;font-weight:700;font-size:14px;border:1px solid #dfe1e5;white-space:nowrap}
+
+/* ===== 기출 형식 ===== */
+.tlq{margin:0 0 18px;padding:26px 0 4px}
+.tlrow{display:grid;position:relative}
+.tlrow::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:var(--text);opacity:.5}
+.tlev{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:12.5px;line-height:1.35;font-weight:600;padding:0 2px;word-break:keep-all}
+.tlev i{width:11px;height:11px;border-radius:50%;background:var(--bg);border:2.5px solid var(--text);margin-bottom:8px;position:relative;z-index:1}
+.tlev b{position:absolute;right:0;top:-22px;transform:translateX(50%);font-weight:800;color:var(--pText);font-size:13.5px;white-space:nowrap}
+.bogi{position:relative;margin:16px 0 4px;padding:20px 18px 14px;border:1.5px solid var(--line);border-radius:14px;font-size:15.5px;line-height:1.75}
+.bogi .bl{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--bg);padding:0 12px;font-size:13px;font-weight:800;color:var(--sub)}
+.pts{font-size:14px;font-weight:600;color:var(--sub);white-space:nowrap}
+.tmeta{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--sub);margin-top:-2px}
+.top .tbar{margin:0 auto;padding:0 20px 10px}
+.top .tbar .bar{height:5px}
+.top .ttl b{display:block;line-height:1.3}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.qhead .qn{font-size:20px;font-weight:800;color:var(--p)}
+.qhead .ty{font-size:12.5px;font-weight:600;color:var(--sub);background:var(--bg2);padding:4px 10px;border-radius:8px}
+.qhead .sp{flex:1}
+.qhead .rd{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--sub)}
+.qhead .stb{color:var(--text)}
+.qhead .stb.on{color:var(--warn)}
+.qhead .stb.on svg{fill:currentColor}
+.hintbtn{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--pText);font-weight:700}
+.hintbox{margin-top:12px;border-radius:16px;background:var(--bg2);padding:16px 20px}
+.hintbox .hl{color:var(--pText);font-weight:700;font-size:14.5px}
+.hintbox .hx{margin-top:4px;font-size:16px}
+.hintbox .hn{display:block;margin:12px 0 0 auto;color:var(--pText);font-weight:700;font-size:14.5px}
+body.playing .tabs{display:none}
+body.playing main{padding-bottom:120px}
+.qbottom{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));animation:fade .2s}
+.qbottom .in{max-width:840px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.qbottom .pv{flex:1;height:52px;border-radius:14px;border:1px solid var(--line);color:var(--text);font-weight:600}
+.qbottom .pv:disabled{opacity:.4}
+.qbottom .cn{font-size:14.5px;color:var(--sub);font-variant-numeric:tabular-nums}
+.qbottom .ok{flex:1;height:52px;border-radius:14px;color:#fff;font-weight:700;background:var(--p);transition:background .2s,color .2s}
+.qbottom .ok:disabled{background:var(--bg3);color:var(--faint)}
+
+@media (max-width:600px){
+  main{padding:24px 16px 130px}.top .in{padding:0 14px;gap:4px}.top .tbar{padding:0 14px 10px}
+  .top .who{display:none}.brand small{display:none}.brand .mk2{width:34px;height:34px}
+  .qa3{gap:10px}.qa{min-height:108px;font-size:14px}.qa4 button{font-size:13px}
+  .modes{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in" id="topbar"></div></header>
+<aside class="side" id="side"></aside>
+<main id="app"></main>
+<nav class="tabs"><div class="in" id="tabs"></div></nav>
+
+<script>
+/* ============================================================
+   DATA — 배움책·교과서·문제집 파일을 받으면 여기만 채워 넣음
+   ------------------------------------------------------------
+   units:  [{id, name, icon(목록 네모 안 글자), sections:[{id, title, body:[블록]}]}]
+           블록 = {t:'p'|'li'|'h'|'box', x:'내용', title:'상자 제목', wing:true(교과서 날개)}
+           내용 안에서 **굵게**, ==형광펜== 사용 가능
+   keywordSets: [{id, name, unit, cards:[{id, term, def}]}]
+   questions:   [{id, unit, kind:'concept'|'real', q(발문), passage(자료), tl:['사건1','사건2',…](연표형: 사이 칸이 (가)(나)…),
+                  bogi:['ㄱ. …','ㄴ. …'](보기형), choices:[5개], answer:0~4, pts(배점, 예 4.2), exp, source,
+                  hints:['방향','핵심','거의 정답' 순서로 최대 3개]}]
+                kind 'real' = 문제집 문제 → source(출처) 필수
+   timeline:    [{key:정렬값(예 1920.06), year:'1920. 6.', x:'사건', unit, src:'book'|'search'}]
+                src 'book' = 교과서·학습지(검정), 'search' = 찾아본 내용(회색)
+   ============================================================ */
+/* ===== 단원 · 개념 (배움책 31~34쪽 + 교과서 76~83쪽) ===== */
+const UNITS = [
+{id:'t01', name:'8·15 광복과 냉전의 시대를 맞이하다', icon:'01', sections:[
+ {id:'u1s1', title:'냉전 체제의 형성', body:[
+  {t:'h', x:'1. 냉전 체제 (배움책 31쪽 · 교과서 76쪽)'},
+  {t:'li', x:'**형성**: 제2차 세계 대전 후 ==미국과 소련 중심으로 국제 질서 재편== → 자본주의 진영 vs 공산주의 진영이 체제의 우위를 경쟁'},
+  {t:'li', x:'**서유럽**: 미국이 ==트루먼 독트린==(1947) 발표 이후 서유럽에 경제 원조(마셜 플랜) 제공, 군사 동맹 **북대서양 조약 기구(NATO)**'},
+  {t:'li', x:'**동유럽**: 소련의 지원을 받은 공산주의 정권 수립, 소련이 **코민포름**(공산당 정보국)과 **코메콘**(동유럽 경제 상호 원조 회의) 설립, 군사 동맹 **바르샤바 조약 기구**'},
+  {t:'h', x:'2. 냉전 시기 동아시아의 변화'},
+  {t:'li', x:'**중국**: 제2차 국공 내전 발발(1946) → 공산당 승리, ==중화 인민 공화국== 수립(1949)'},
+  {t:'li', x:'**한국·베트남**: 각각 6·25 전쟁과 베트남 전쟁 발발 (강대국이 개입한 국제전 양상)'},
+  {t:'li', x:'**일본**: 미국이 공산주의 확대를 막는 ==반공 거점==으로 삼음 → **샌프란시스코 강화 조약**(1951)으로 일본 주권 회복'},
+  {t:'box', title:'함정 체크', x:'냉전은 ‘직접적인 무력 충돌은 없지만’ 군사·경제·외교적으로 대립하는 상태예요. 그런데 아시아에서는 6·25 전쟁, 베트남 전쟁처럼 **실제 전쟁(열전)**으로 번졌다는 점이 자주 나와요.'}
+ ]},
+ {id:'u1s2', title:'8·15 광복과 건국 준비 활동', body:[
+  {t:'li', x:'**8·15 광복**(1945): 우리 민족의 끈질긴 독립운동 + 연합국 승리의 결과'},
+  {t:'li', x:'**조선 건국 준비 위원회(건준)**: 광복 직후 ==여운형·안재홍== 등이 좌우 합작으로 조직 → 전국에 **지부·치안대** 설치(질서 유지)'},
+  {t:'li', x:'미군 진주 소식 → 건준이 ==조선 인민 공화국== 수립 선포, 전국 각지 지부를 **인민 위원회**로 개편'},
+  {t:'box', title:'필기', x:'“건준이 인민이 되었다” → 건준(1945. 8.) → 조선 인민 공화국(1945. 9.) 순서! 조선 인민 공화국은 미군정이 인정하지 않았어요.'},
+  {t:'h', x:'광복 이후 여러 정치 세력'},
+  {t:'li', x:'==한국 민주당==(송진우·김성수): 조선 인민 공화국 반대, 대한민국 임시 정부 지지 선언, 미군정청과 긴밀'},
+  {t:'li', x:'==독립 촉성 중앙 협의회==(이승만): 미국에서 귀국한 이승만이 조직'},
+  {t:'li', x:'==한국 독립당==(김구): 임시 정부 중심으로 각 정파 통합 시도 (임시 정부 요인은 ‘개인 자격’으로 귀국)'},
+  {t:'li', x:'좌익: 조선 공산당의 **박헌영** 등 → 이후 남조선 노동당(남로당)'},
+  {t:'box', wing:true, x:'교과서 77쪽: 박헌영(좌익), 여운형(중도 좌파), 김성수(우익)의 생각이 정부 수립 방법, 친일파 청산 등에서 서로 달라 갈등을 빚기도 했어요.'}
+ ]},
+ {id:'u1s3', title:'미소 군정의 실시', body:[
+  {t:'li', x:'**38도선 분할**: 미국이 소련의 한반도 단독 점령과 일본 진출을 막으려고 ==38도선을 경계로 분할 점령==을 제안 → 소련 수용'},
+  {t:'li', x:'**남한**: 미국(미군정청)이 ==직접 통치==, 대한민국 임시 정부와 조선 인민 공화국 등 **어떠한 국가나 정부 조직도 인정하지 않음**'},
+  {t:'li', x:'**북한**: 소련이 ==간접 통치== (인민 위원회에 행정권 이양), 김일성 지원'},
+  {t:'box', title:'사료 읽기 · 미국의 38도선 제안 배경', x:'“우리는 38도선을 건의하였다. … 우리는 미군 관할 지역 내에 한국의 수도를 포함하는 것이 중요하다고 생각했기 때문에 해당 안을 내놓았다.” → 핵심은 **서울을 미군 쪽에 넣으려고**!'},
+  {t:'box', title:'함정 체크', x:'“미군정이 인민 위원회에 행정권을 이양했다” ✗ → 그건 **소련(북한)**의 간접 통치예요. 미군정은 **직접** 통치!'}
+ ]},
+ {id:'u1s4', title:'모스크바 3국 외상 회의와 신탁 통치 문제', body:[
+  {t:'li', x:'**모스크바 3국 외상 회의** (==1945. 12.==): ==미국·영국·소련== 외무 장관이 전후 처리 및 한반도 문제 논의 (**중국은 참가 X**)'},
+  {t:'li', x:'**결정 사항**: 민주주의 ==임시 정부 수립== → 이를 위해 ==미소 공동 위원회== 구성 → 최고 ==5년간 신탁 통치== (미·소·영·중 4개국)'},
+  {t:'li', x:'**영향**: 신탁 통치를 둘러싸고 우익과 좌익 세력이 대립'},
+  {t:'li', x:'**우익**(김구·이승만, 한국 민주당 등): 신탁 통치 **반대**(반탁 운동)'},
+  {t:'li', x:'**좌익**: ==처음에는 반대== → 회의의 핵심이 임시 정부 수립이라고 보고 **회의 결정에 대한 총체적 지지**로 입장 바꿈'},
+  {t:'li', x:'→ 좌우 대립 심화, 통일 정부 수립에 걸림돌'},
+  {t:'box', title:'동아일보 오보 (1945. 12. 27.)', x:'“소련은 신탁 통치 주장, 미국은 즉시 독립 주장”이라고 사실과 다르게 보도 → 신탁 통치 논쟁을 더 키움. 실제로 미국은 ‘신탁 통치 이후 정부 수립’, 소련은 ‘임시 정부 먼저 수립, 이후 신탁 통치 논의’를 주장했어요.'},
+  {t:'box', title:'사료 구분법', x:'우익: “3상 회의의 신탁 관리 결의로 (독립이) 물거품이 되었다” → 반대\n좌익: “‘적당한 시기’가 ‘최고 5년’으로 되었고 … 배신행위나 기만이 아니다” → 지지'}
+ ]}
+]},
+{id:'t02', name:'통일 정부를 수립하려고 노력하다', icon:'02', sections:[
+ {id:'u1s5', title:'미소 공동 위원회와 좌우 합작 운동', body:[
+  {t:'h', x:'1. 제1차 미소 공동 위원회 (==1946. 3.==)'},
+  {t:'li', x:'**목적**: 남북의 주요 정당 및 사회단체와 협의하여 임시 정부 구성'},
+  {t:'li', x:'**경과**: 미국은 ==모든 단체==를 협의에 참여시켜야 한다고 주장, 소련은 ==모스크바 3국 외상 회의의 결정에 반대하는 세력은 배제==해야 한다고 주장 → **무기한 휴회**'},
+  {t:'h', x:'2. 좌우 합작 운동'},
+  {t:'li', x:'**배경**: 제1차 미소 공동 위원회 무기한 휴회 + 이승만의 ==정읍 발언==(1946. 6.)'},
+  {t:'box', title:'정읍 발언 (1946. 6.)', x:'“… 우리는 ==남방만이라도 임시 정부 혹은 위원회 같은 것을 조직==하여 38도선 이북에서 소련이 물러나도록 세계 여론에 호소해야 할 것이니 …” → **남한만의 단독 정부** 주장'},
+  {t:'li', x:'**전개**: 중도 세력인 ==김규식·여운형== 등이 좌우 합작 운동, **미군정의 지원**, 대중적 지지 확보 → ==좌우 합작 7원칙== 발표 (**1946. 10. 7.**)'},
+  {t:'box', title:'좌우 합작 7원칙 핵심', x:'1. 모스크바 3국 외상 회의 결정에 따라 좌우 합작으로 임시 정부 수립\n2. 미소 공동 위원회 속개 요청\n3. 토지 개혁: 몰수·유조건 몰수·체감 매상 → 농민에게 무상 분여, 중요 산업 국유화\n4. 친일파·민족 반역자 처리 조례를 입법 기구에 제안'},
+  {t:'li', x:'**결과**: 7원칙을 둘러싼 좌우 의견 충돌(우익 한민당은 친일파 처벌·토지 문제로 반대, 좌익은 무상 몰수·무상 분배 요구하며 반대), 냉전 심화로 ==미군정의 지원 철회==, ==여운형 암살==(1947) → 실패'},
+  {t:'box', title:'7원칙에 대한 반응 (문제집)', x:'김구 → **지지** / 이승만 → **모호** / 한국 민주당 → 반대 / 조선 공산당(박헌영) → 반대'},
+  {t:'box', title:'만평 읽기 · 좌우 합작 (1946. 10. 28.)', x:'여운형과 김규식이 손을 잡으려 하는데 **극좌와 극우가 뒤에서 잡아당기는** 모습 → 좌우 합작 운동이 양 극단의 방해로 어려움을 겪었음을 풍자'},
+  {t:'box', title:'문제집 추가', x:'미군정은 좌우 합작 7원칙을 근거로 김규식을 의장으로 하는 과도적 입법 기관 ==남조선 과도 입법 의원==을 만들었어요(1946. 12.).'},
+  {t:'box', wing:true, x:'교과서 80쪽: 좌우 합작 위원회에는 김구, 이승만, 조선 공산당 등 좌우를 대표하는 세력이 참여하지 않아 큰 영향력을 발휘하기 어려웠어요.'}
+ ]},
+ {id:'u1s6', title:'유엔의 단독 선거 결정과 남북 협상', body:[
+  {t:'h', x:'3. 유엔의 단독 선거 결정'},
+  {t:'li', x:'==2차 미소 공동 위원회==(1947)의 성과 부진 → 미국이 한반도 문제를 ==유엔==에 상정'},
+  {t:'li', x:'유엔 총회: 유엔 감시하에 ==인구 비례에 의한 남북한 총선거== 실시 결의 (**1947. 11.**)'},
+  {t:'li', x:'==유엔 한국 임시 위원단== 파견 (**1948. 1.**) → 소련(북측)이 **입북 거부**'},
+  {t:'li', x:'==유엔 소총회==: 선거가 가능한 지역(= ==남한==)에서 총선거 실시 결정'},
+  {t:'box', title:'함정 체크', x:'유엔 **총회** = 남북한 총선거 결의 / 유엔 **소총회** = 남한만 선거. 둘을 바꿔 놓는 선지가 단골이에요!'},
+  {t:'h', x:'4. 남북 협상'},
+  {t:'li', x:'==김구·김규식== 등이 남북한 정치 지도자 간의 협상을 북측에 제안 → ==1948년 4월== 평양 ==남북 연석 회의== 참석'},
+  {t:'li', x:'단독 정부 수립 반대, ==미소 양군 철수== 등에 합의 → 미국·소련이 합의안 거절, 남북의 단독 정부 수립 절차 진행 → **남북 협상 실패**'},
+  {t:'box', title:'김구 「삼천만 동포에게 읍고(눈물로 고)함」 (1948. 2.)', x:'“마음속의 38도선이 무너지고야 땅 위의 38도선도 철폐될 수 있다. … 나는 통일된 조국을 건설하려다가 38도선을 베고 쓰러질지언정 일신에 구차한 안일을 취하여 ==단독정부를 세우는 데는 협력하지 않겠다.==”'},
+  {t:'box', wing:true, x:'교과서 81쪽: 이승만과 한국 민주당은 유엔의 남한만의 총선거 실시 결정을 **환영**했고, 김구와 김규식 등은 이에 **반대**했어요.'}
+ ]},
+ {id:'u1s7', title:'단독 정부 수립을 둘러싼 갈등', body:[
+  {t:'li', x:'**==제주 4·3 사건==**: ==1947년== 제주도 3·1절 기념행사 중 군중과 경찰 사이의 충돌(경찰 발포로 사상자) → ==1948년== 좌익 세력과 일부 주민들이 **단독 정부 수립 반대**를 내세우며 무장봉기 → 군대와 경찰의 진압 과정에서 다수의 민간인 희생'},
+  {t:'li', x:'제주도에서는 5·10 총선거가 제대로 실시되지 못함 (2개 선거구 무효)'},
+  {t:'li', x:'**==여수·순천 10·19 사건==**(1948): 정부가 여수에 주둔한 군대를 보내 제주 4·3 사건의 잔여 세력 진압 시도 → **군대 내 좌익 세력** 등이 **제주 출동을 거부**하고 여수·순천 지역 장악 → 정부의 진압 과정에서 다수의 민간인 희생'},
+  {t:'box', title:'함정 체크', x:'여수·순천 10·19 사건은 **대한민국 정부 수립(1948. 8. 15.) 이후**에 일어났어요. 제주 4·3 사건(1948. 4.)보다 뒤!'},
+  {t:'box', wing:true, x:'교과서 82쪽: 2000년 ‘제주 4·3 사건 진상 규명 및 희생자 명예 회복에 관한 특별법’ 제정 → 2003년 정부가 국가 권력의 잘못을 인정하고 공식 사과 → 2021년 법 전부 개정으로 희생자·유족 보상 방안 마련'}
+ ]}
+]},
+{id:'t03', name:'대한민국 정부를 수립하다', icon:'03', sections:[
+ {id:'u1s8', title:'5·10 총선거와 대한민국 정부 수립', body:[
+  {t:'li', x:'**==5·10 총선거==**(1948. 5. 10.): 우리나라 ==최초의 보통 선거==, 만 21세 이상 모든 국민에게 투표권, 보통·평등·직접·비밀 선거'},
+  {t:'li', x:'우익 세력은 적극 참여, 김구·김규식 등 ==남북 협상 세력은 불참==, 좌익 세력은 파업·시위로 반대'},
+  {t:'li', x:'제주도 2개 선거구는 4·3 사건으로 무효 → ==제헌 국회 의원 198명== 선출 (임기 2년)'},
+  {t:'li', x:'**제헌 국회**: 국호를 ==‘대한민국’==으로 정함 → ==제헌 헌법== 공포(**1948. 7. 17.**): 3·1 운동으로 건립된 대한민국(임시 정부)을 계승한 민주 공화국, 삼권 분립, 대통령 중심제, **국회에서 대통령 선출(간선제)**'},
+  {t:'li', x:'국회에서 ==이승만(대통령)·이시영(부통령)== 선출 → **1948. 8. 15. 대한민국 정부 수립** 선포'},
+  {t:'li', x:'1948. 12. 유엔 총회: 대한민국 정부를 선거가 가능한 지역에서 수립된 ==유일한 합법 정부==로 승인'},
+  {t:'box', wing:true, x:'교과서 83쪽: 당시는 문맹자가 많아 후보자는 막대기 개수로 자신의 기호를 알리며 선거 유세를 했어요. 투표율은 95.5%였어요.'}
+ ]}
+]},
+{id:'u2', book:'18', name:'대한민국 정부 수립과 6·25 전쟁', icon:'18', sections:[]},
+{id:'u3', book:'19', name:'4·19 혁명과 민주주의를 위한 노력', icon:'19', sections:[]},
+{id:'u5', book:'21', name:'민주주의의 발전과 사회·경제적 변화', icon:'21', sections:[]},
+{id:'u6', book:'22', name:'남북 화해와 동아시아 평화를 위한 노력', icon:'22', sections:[]}
+];
+/* ===== 2025학년도 2학기 2차(기말) 기출 — 김포고 1학년 한국사2 (범위 일치, 원문 그대로) ===== */
+const SRC25 = n => '2025 기말 기출 '+n+'번';
+const Q25 = [
+{id:'g25_01', unit:'t02', kind:'real', source:SRC25(1), pts:4.0,
+ q:'(가)에 들어갈 내용으로 가장 적절한 것은?',
+ passage:'[한국사 인물 카드] (사진)\n▸ 성명: 김규식\n▸ 출생 ~ 사망: 1881년 ~ 1950년\n▸ 호: 우사(尤史)\n▸ 주요 활동\n  • 파리 강화 회의 한국 대표 참여\n  • 임시 정부 국무 위원\n  • (가)',
+ choices:['남북 연석 회의에 참여하였다.','정읍에서 단독 정부 수립을 주장하였다.','조선 건국 준비 위원회 조직을 주도하였다.','미국과 자유 무역 협정(FTA)을 체결하였다.','대통령의 3선을 허용하는 헌법 개정을 주도하였다.'],
+ answer:0, hints:['광복 이후 김규식이 누구와 함께 어떤 활동을 했는지 떠올려 보세요.','김규식은 여운형과 좌우 합작 운동, 김구와 ○○ ○○을 했어요.','1948년 4월 평양에서 열린 회의예요.'],
+ exp:'정답 ① 김규식은 1948년 4월 김구와 함께 평양에서 열린 **남북 연석 회의(남북 협상)**에 참여해 단독 정부 수립에 반대했어요.\n\n① ○ 김구·김규식 → 남북 협상(1948. 4.)\n② ✗ 정읍 발언(1946. 6.)은 **이승만**이에요.\n③ ✗ 조선 건국 준비 위원회는 **여운형·안재홍**이 조직했어요.\n④ ✗ 한·미 FTA는 2000년대 **노무현 정부** 때 체결됐어요. 김규식(1950년 사망)과 시대가 전혀 안 맞아요.\n⑤ ✗ 3선 개헌(1969)은 **박정희** 정부예요.\n\n[유형 공략] 인물 카드 문제는 ‘생몰 연도’부터 보세요. 1950년에 사망했으니 그 뒤의 일(④⑤)은 바로 지울 수 있어요. 광복 직후 인물은 “여운형=건준·좌우 합작 / 김규식=좌우 합작·남북 협상 / 김구=반탁·남북 협상 / 이승만=정읍 발언”으로 짝지어 외워 두세요.'},
+{id:'g25_02', unit:'u5', kind:'real', source:SRC25(2), pts:4.4,
+ q:'다음 사건이 발생한 이후 볼 수 있는 모습으로 가장 적절한 것은?',
+ passage:'(사진: ‘환경청’ 현판을 거는 모습)\n“이 사진은 환경청의 발족식 모습입니다. 서울 종로구 통의동에서 현판식을 갖고 환경청은 업무를 시작했어요.”',
+ choices:['제주도에서 무장 봉기하는 좌익 세력','경부 고속 국도 공사를 마무리하는 노동자','함평 고구마 피해 보상 운동에 참여한 농민','반민족 행위 특별 조사 위원회에 신고하는 시민','저유가, 저금리, 저달러로 호황을 누리는 한국 기업'],
+ answer:4, hints:['환경청은 산업화로 생긴 환경 문제에 대응하려고 만든 기관이에요. 1980년이에요.','1980년 ‘이후’의 일을 고르는 문제예요.','1980년대 중반의 ‘3저 호황’을 떠올려 보세요.'],
+ exp:'정답 ⑤ 환경청은 **1980년**에 발족했어요. 그 이후인 **1986~1988년**에 저유가·저금리·저달러의 **3저 호황**으로 한국 경제가 크게 성장했어요.\n\n① ✗ 제주 4·3 사건은 1948년이에요.\n② ✗ 경부 고속 국도는 1970년에 개통했어요.\n③ ✗ 함평 고구마 피해 보상 운동은 1970년대 후반(1976~1978)이에요.\n④ ✗ 반민 특위는 1948~1949년이에요.\n⑤ ○ 3저 호황(1986~1988)\n\n[유형 공략] ‘이후’ 문제는 기준 사건의 연도를 먼저 정해야 해요. 환경청(1980)처럼 낯선 소재가 나오면 사진 설명 속 단서(환경 문제 = 산업화 이후)로 시대를 잡고, 선지마다 연도를 붙여서 기준보다 뒤인 것만 남기세요.'},
+{id:'g25_03', unit:'u2', kind:'real', source:SRC25(3), pts:4.2,
+ q:'자료가 발표된 시기를 연표에서 옳게 고른 것은?',
+ passage:'[사료로 보는 한국사] 국가 보안법\n제6조 국헌을 위배하여 정부를 참칭하거나 국가를 변란할 목적으로 결사 또는 집단을 구성한 자를 처벌한다.\n제22조 헌법상의 기관에 대한 명예를 훼손한 자는 10년 이하의 징역에 처한다.\n[해설] 간첩 색출을 명분으로 위와 같은 국가 보안법 개정을 주도하였다. 이 정부는 또한 지방 자치 단체장을 선거제에서 임명제로 개정하였으며, 정부에 비판적이었던 경향신문을 폐간하였다.',
+ tl:['5·10 총선거','6·25 전쟁 발발','사사오입 개헌','제3대 대통령 선거','3·15 부정 선거','4·19 혁명'],
+ choices:['(가)','(나)','(다)','(라)','(마)'],
+ answer:3, hints:['국가 보안법 개정, 경향신문 폐간은 어느 정부의 일일까요?','이승만 정부 말기, 1958년 ‘2·4 정치 파동’ 때 국가 보안법이 개정됐어요.','1956년 3대 대선과 1960년 3·15 사이예요.'],
+ exp:'정답 ④ 자료는 이승만 정부가 1958년 12월 국가 보안법을 개정한 **2·4 정치 파동**(실제 국회 통과 1958. 12. 24.) 관련 내용이에요. 경향신문 폐간도 1959년이에요. 따라서 **제3대 대통령 선거(1956)**와 **3·15 부정 선거(1960)** 사이인 (라)예요.\n\n연표 정리: 5·10 총선거(1948) → (가) → 6·25(1950) → (나) → 사사오입 개헌(1954) → (다) → 3대 대선(1956) → (라) → 3·15(1960) → (마) → 4·19(1960)\n\n[유형 공략] 연표 문제는 “자료의 연도 하나”만 정확히 잡으면 끝나요. 이승만 정부 말기 독재 강화(진보당 사건 1958 → 국가 보안법 개정 1958 → 경향신문 폐간 1959)는 묶어서 ‘3대 대선 이후’로 기억하세요.'},
+{id:'g25_04', unit:'u5', kind:'real', source:SRC25(4), pts:3.8,
+ q:'(가)에 들어갈 내용으로 옳은 것은?',
+ passage:'□□일보\n(가) 가/이 폐지되다\n(가) 은/는 남성을 정상적 호주로, 여성을 가족원으로 보는 성별 고정관념을 제도화하였고, 호주승계 순위, 혼인 시 신분 관계 형성, 부가입적(夫家入籍) 등 자녀와의 신분 관계 형성 등에서 여성을 체계적으로 차별하였다. 이에 따라 헌법재판소는 헌법 제10조 인간의 존엄과 자유, 제11조의 평등권, 제36조 1항에 근거하여 헌법불합치 결정을 내리게 되었다. 이에 여성의 지위가 향상되었을 뿐 아니라 다양한 형태의 가족에 대한 사회적 배려가 이루어졌다.',
+ choices:['호주제','긴급조치','금융실명제','브라운 각서','지방자치제'],
+ answer:0, hints:['‘호주’라는 단어가 몇 번 나오는지 세어 보세요.','남성을 집안의 대표로 보는 제도예요.','2005년 헌법불합치 결정 → 2008년 폐지된 제도예요.'],
+ exp:'정답 ① **호주제**는 남성을 가족의 대표(호주)로 삼아 여성을 차별한 제도로, 2005년 헌법재판소의 헌법불합치 결정 이후 폐지(2008 시행)되었어요.\n\n② ✗ 긴급조치는 유신 헌법에 따른 대통령의 비상 권한이에요.\n③ ✗ 금융실명제(1993)는 김영삼 정부의 경제 개혁이에요.\n④ ✗ 브라운 각서(1966)는 베트남 파병 대가로 미국과 맺은 약속이에요.\n⑤ ✗ 지방자치제는 1991년 지방 의회, 1995년 단체장 선거로 전면 실시됐어요.\n\n[유형 공략] 자료 속에 답이 거의 그대로 들어 있는 문제예요. 자료의 반복 키워드(호주, 여성 차별, 헌법불합치)에 밑줄을 긋고 선지와 바로 연결하세요.'},
+{id:'g25_05', unit:'u3', kind:'real', source:SRC25(5), pts:4.2,
+ q:'(가) 정부 시기에 볼 수 있는 모습으로 가장 적절한 것은?',
+ passage:'(사진: 동아일보 백지 광고)\n“이것은 동아일보가 낸 백지 광고입니다. 동아일보 기자들이 자유 언론 실천 선언을 발표하자 (가) 정부는 광고주들에게 압력을 넣어 동아일보에 광고를 싣지 못하게 하였습니다.”',
+ choices:['대학 졸업 정원제가 시행된 대학가','통일벼를 적극적으로 권장하는 공무원','세계무역기구(WTO)와 소통하는 기업체','IMF에 긴급 지원을 요청하는 대한민국 정부','3당 합당으로 민주 자유당이 탄생했음을 알리는 기자'],
+ answer:1, hints:['자유 언론 실천 선언과 백지 광고 사태는 1974~1975년이에요.','1970년대 = 유신 체제의 박정희 정부예요.','1970년대 쌀 자급을 위해 보급한 품종을 떠올려 보세요.'],
+ exp:'정답 ② 동아일보 **백지 광고 사태(1974~1975)**는 유신 체제의 **박정희 정부**가 언론을 탄압한 사건이에요. 박정희 정부는 1970년대 쌀 자급을 위해 **통일벼**를 적극 보급했어요.\n\n① ✗ 대학 졸업 정원제는 **전두환** 정부예요. (‘대학’이 나오면 함정 주의!)\n③ ✗ WTO 출범(1995)은 **김영삼** 정부 시기예요.\n④ ✗ IMF 지원 요청(1997)은 **김영삼** 정부 말이에요.\n⑤ ✗ 3당 합당(1990)은 **노태우** 정부예요.\n\n[유형 공략] (가) 정부를 맞히는 문제는 자료 속 사건의 연도 → 정부 이름 → 그 정부의 대표 정책 순서로 연결하세요. 박정희 정부 키워드: 경제 개발 5개년 계획, 새마을 운동, 통일벼, 7·4 남북 공동 성명, 유신.'},
+{id:'g25_06', unit:'u2', kind:'real', source:SRC25(6), pts:4.4,
+ q:'[6~7] 다음은 시간의 순서대로 작성된 책이다.\n찢어진 부분에 들어갈 수 있는 내용으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?',
+ passage:'[2쪽] 1950년 6월 25일 새벽, 북한은 전면적인 남침을 개시하였다. ‘6·25 전쟁’이 발발한 것이다.\n(… 찢어진 부분 …)\n[7쪽] 한편 7월 27일, 판문점에 관련된 사람들이 모여 정전 협정에 조인하였다. 많은 사람들의 목숨을 앗아간 6·25 전쟁이 이렇게 멈추게 되었다.',
+ bogi:['ㄱ. 애치슨 선언이 발표되었다.','ㄴ. 양원제를 포함한 개헌안이 통과되었다.','ㄷ. 한미 상호 방위 원조 협정이 체결되었다.','ㄹ. 일본과 미국이 샌프란시스코 강화 조약을 체결하였다.'],
+ choices:['ㄱ, ㄷ','ㄱ, ㄹ','ㄴ, ㄹ','ㄱ, ㄴ, ㄷ','ㄴ, ㄷ, ㄹ'],
+ answer:2, hints:['6·25 발발(1950. 6.)과 정전 협정(1953. 7.) 사이를 찾는 문제예요.','애치슨 선언은 전쟁 ‘전’, 한미 상호 방위 조약은 정전 ‘후’예요.','양원제 개헌 = 발췌 개헌(1952)이에요.'],
+ exp:'정답 ③ 찢어진 부분은 **1950. 6. ~ 1953. 7.** 사이예요.\n\nㄱ ✗ 애치슨 선언(1950. 1.)은 전쟁이 일어나기 **전**이에요.\nㄴ ○ 양원제를 포함한 개헌 = **발췌 개헌(1952)**, 전쟁 중 부산에서 통과됐어요.\nㄷ ✗ 한미 상호 방위 조약은 정전 협정 **뒤**인 1953년 10월에 체결됐어요. (협정 이름도 살짝 바꿔 놓은 함정)\nㄹ ○ 샌프란시스코 강화 조약은 1951년, 전쟁 중이에요.\n\n[유형 공략] ‘찢어진 책’ 문제 = 사이 시기 문제예요. 앞뒤 쪽의 날짜를 먼저 적고, 보기마다 연도를 붙여 그 범위 안인지 확인하세요. 전쟁 직전(애치슨 선언)과 직후(한미 상호 방위 조약)는 대표 함정이에요.'},
+{id:'g25_07', unit:'u2', kind:'real', source:SRC25(7), pts:4.0,
+ q:'[6~7] 위 자료의 밑줄 친 ‘6·25 전쟁’의 영향으로 가장 적절한 것은?',
+ passage:'1950년 6월 25일 새벽, 북한은 전면적인 남침을 개시하였다. ‘6·25 전쟁’이 발발한 것이다.',
+ choices:['여수·순천 10·19 사건이 발생하였다.','남한에서 미군 대부분이 철수하였다.','제1차 미소 공동 위원회가 무기한 휴회되었다.','중국이 아시아 공산주의 국가 맹주로 성장하였다.','인구 비례에 의한 남북한 총선거 실시가 결의되었다.'],
+ answer:3, hints:['‘영향’은 전쟁 ‘이후’에 나타난 결과예요.','①②③⑤는 모두 1950년 이전의 일이에요.','전쟁에 참전한 중국의 국제적 위상 변화를 생각해 보세요.'],
+ exp:'정답 ④ 6·25 전쟁에 참전한 **중국**은 미국과 맞서 싸우면서 국제적 위상이 높아져 아시아 공산주의 국가의 맹주로 성장했어요.\n\n① ✗ 여수·순천 10·19 사건은 1948년(전쟁 전)이에요.\n② ✗ 미군 대부분 철수는 1949년(전쟁 전)이에요.\n③ ✗ 제1차 미소 공동 위원회 휴회는 1946년이에요.\n⑤ ✗ 유엔 총회의 남북한 총선거 결의는 1947년 11월이에요.\n\n[유형 공략] ‘영향·결과’를 묻는 문제의 오답은 대부분 ‘배경·원인(이전의 일)’이에요. 선지에 연도를 붙여서 기준 사건보다 앞이면 지우세요.'},
+{id:'g25_08', unit:'t01', kind:'real', source:SRC25(8), pts:4.4,
+ q:'자료에 대한 설명으로 옳지 않은 것은?',
+ passage:'㉠ 카이로 선언, 포츠담 선언과 함께 국제 헌장으로 세계에 공약한 한국의 독립 부여는 금번 ㉡ 모스크바에서 개최한 3상 회의의 신탁 관리 결의로써 수포에 돌아갔으니 다시 우리 3천만은 영예로운 피로써 자주독립을 획득하지 않으면 아니 될 단계에 들어섰다. 동포여! … 3천만의 총역량을 발휘하여서 ㉢ 신탁 관리제를 배격하는 국민운동을 전개하여 자주독립을 완전히 얻기까지 3천만 전 민족의 최후의 피 한 방울까지라도 흘려서 싸우는 항쟁 개시를 선언한다.\n- 중앙신문, 1946. 1. 1. -',
+ choices:['㉠에서 한국의 독립 문제를 논의하였다.','㉡에는 미국, 중국, 소련이 참가하였다.','㉡에서 미소 공동 위원회의 조직을 결정하였다.','㉢을 좌익 세력은 처음에는 반대하였다.','㉢은 ㉡ 회의에서 최대 5년으로 결정되었다.'],
+ answer:1, hints:['‘옳지 않은 것’을 찾는 문제예요.','모스크바 3국 외상 회의의 ‘3국’은 어디어디일까요?','미국·영국·소련! 중국은 없어요.'],
+ exp:'정답 ② 모스크바 3국 외상 회의에는 **미국·영국·소련**이 참가했어요. **중국은 참가하지 않았어요.** (중국은 신탁 통치를 맡을 4개국에만 포함)\n\n① ○ 카이로 선언(1943)에서 처음으로 한국의 독립을 약속했어요.\n③ ○ 임시 정부 수립을 위해 미소 공동 위원회 구성을 결정했어요.\n④ ○ 좌익도 처음에는 반탁 → 이후 ‘총체적 지지’로 바뀌었어요. (맞는 말인데 틀린 것처럼 보이게 만든 함정!)\n⑤ ○ 최고 5년간 신탁 통치를 결정했어요.\n\n[유형 공략] 모스크바 회의는 “3국(미·영·소) 회의 → 4개국(미·영·소·중) 신탁 통치”라는 숫자 차이가 단골 함정이에요. 또 ‘좌익은 처음엔 반대’는 옳은 문장이라는 걸 꼭 기억하세요.'},
+{id:'g25_09', unit:'u2', kind:'real', source:SRC25(9), pts:3.8,
+ q:'자료에 대한 설명으로 옳지 않은 것은?',
+ passage:'[한국사 Q&A]\n질문: 제헌 국회에 대해 알려주세요.\n답변: ㉠ 제헌 국회는 우리나라 최초의 보통 선거인 5·10 총선거로 선출된 국회입니다. 제헌 국회는 ㉡ 반민족 행위 처벌법과 ㉢ 농지 개혁법을 제정하였습니다.',
+ choices:['㉠은 이승만을 대통령으로 선출하였다.','㉠은 국호를 ‘대한민국’으로 결정하였다.','㉡의 법 활동에 이승만 정부는 비협조적이었다.','㉢으로 인해 지주·소작제가 전국으로 확산되었다.','㉢은 한 가구당 3정보로 농지 소유의 상한을 설정하였다.'],
+ answer:3, hints:['농지 개혁의 목적이 무엇이었는지 떠올려 보세요.','농지 개혁은 ‘경자유전(농사짓는 사람이 땅을 가진다)’ 원칙이에요.','결과는 지주제 ‘소멸’, 자작농 ‘증가’예요.'],
+ exp:'정답 ④ 농지 개혁법(1949)은 유상 매수·유상 분배 방식으로 **지주·소작제를 없애고 자작농을 늘렸어요.** 확산된 게 아니라 **소멸(해체)**된 거예요.\n\n① ○ 제헌 헌법은 국회에서 대통령을 뽑는 간선제였고, 이승만을 대통령으로 선출했어요.\n② ○ 제헌 국회가 국호를 ‘대한민국’으로 정했어요.\n③ ○ 이승만 정부는 반공을 앞세워 반민 특위 활동에 비협조적이었어요(반민 특위 습격 사건 등).\n⑤ ○ 1가구당 농지 소유 상한은 3정보였어요.\n\n[유형 공략] ‘옳지 않은 것’ 문제는 결과를 반대로 바꾼 선지(소멸↔확산, 증가↔감소)를 먼저 의심하세요.'},
+{id:'g25_10', unit:'u5', kind:'real', source:SRC25(10), pts:4.6,
+ q:'밑줄 친 ‘이 정부’에서 볼 수 있는 모습으로 옳은 것은?',
+ passage:'[금 모으기 운동] (사진)\n외환 위기를 맞은 대한민국에서 국민들은 금 모으기 운동에 참여하였다. 금 모으기 운동으로 225톤 이상의 금이 모였으며, 정부는 금을 수출하여 외환 보유고를 22억 달러나 늘릴 수 있었다. 이러한 노력으로 이 정부에서 국제 통화 기금의 지원금을 조기 상환하게 되었다.',
+ choices:['전두환과 노태우 등을 처벌하였다.','최초의 남북 정상 회담이 개최되었다.','울진·삼척 무장공비 침투 사건을 진압하였다.','고위 공직자의 재산 등록을 처음으로 의무화하였다.','한민족 공동체 건설을 위한 3단계 통일 방안을 제시하였다.'],
+ answer:1, hints:['IMF 지원금을 ‘조기 상환’한 정부예요.','1998년에 출범해 외환 위기를 극복한 정부, 김대중 정부예요.','2000년 평양에서 열린 회담을 떠올려 보세요.'],
+ exp:'정답 ② IMF 지원금을 조기 상환(2001)한 ‘이 정부’는 **김대중 정부**예요. 김대중 정부 때 2000년 **최초의 남북 정상 회담**이 열려 6·15 남북 공동 선언을 발표했어요.\n\n① ✗ 전두환·노태우 처벌(역사 바로 세우기)은 **김영삼** 정부예요.\n③ ✗ 울진·삼척 무장공비 침투(1968)는 **박정희** 정부예요.\n④ ✗ 공직자 재산 등록 의무화(1993)는 **김영삼** 정부예요.\n⑤ ✗ 한민족 공동체 3단계 통일 방안(1994)은 **김영삼** 정부예요.\n\n[유형 공략] IMF는 ‘요청=김영삼 정부 말(1997)’, ‘극복·조기 상환=김대중 정부’로 구분하세요. 김영삼 정부 선지를 여러 개 섞어 놓는 게 이 문제의 함정이에요.'},
+{id:'g25_11', unit:'u3', kind:'real', source:SRC25(11), pts:4.4,
+ q:'밑줄 친 개헌이 이루어진 시기를 연표에서 옳게 고른 것은?',
+ passage:'A: 대한민국에 어떤 변화가 생겼어?\nB: 과도정부에서 개헌을 단행했지.\nA: 개헌의 내용은 무엇이야?\nB: 양원제와 내각책임제가 주요 내용이야.',
+ tl:['유엔 한국 임시 위원단 파견','사사오입 개헌','3·15 부정 선거','6·3 시위','7·4 남북 공동 성명 발표','제2차 석유 파동'],
+ choices:['(가)','(나)','(다)','(라)','(마)'],
+ answer:2, hints:['과도정부 = 4·19 혁명 이후 허정 과도 정부예요.','내각 책임제·양원제 개헌 = 3차 개헌(1960. 6.)이에요.','3·15(1960. 3.)와 6·3 시위(1964) 사이예요.'],
+ exp:'정답 ③ 4·19 혁명 후 **허정 과도 정부**가 **내각 책임제·양원제** 개헌(3차 개헌, 1960. 6.)을 했어요. 따라서 **3·15 부정 선거(1960. 3.)**와 **6·3 시위(1964)** 사이인 (다)예요.\n\n[개헌 구분 함정] 양원제가 들어간 개헌은 두 번이에요!\n• 발췌 개헌(1952): **대통령 직선제** + 양원제\n• 3차 개헌(1960): **내각 책임제** + 양원제\n‘과도정부’, ‘내각 책임제’가 결정적 단서예요.\n\n[유형 공략] 연표 문제는 자료의 ‘주체(과도 정부)’와 ‘내용(내각 책임제)’ 두 가지를 모두 확인해야 비슷한 사건과 헷갈리지 않아요.'},
+{id:'g25_12', unit:'u6', kind:'real', source:SRC25(12), pts:3.8,
+ q:'(가)에 들어갈 주제로 가장 적절한 것은?',
+ passage:'학습 주제: (가)\n학생 1: 샌프란시스코 강화 조약이 있지.\n학생 2: 안용복의 활약이 있어!\n학생 3: 평화선 선언을 했어.',
+ choices:['중국의 동북 공정 문제','대통령 직선제를 위한 움직임','5·18 광주 민주화 운동의 결과','독도가 대한민국의 영토인 근거','6·25 전쟁의 피해와 회복을 위한 노력'],
+ answer:3, hints:['안용복은 조선 숙종 때 일본에 건너가 어떤 섬이 조선 땅임을 확인받았어요.','평화선(1952)은 이승만 정부가 바다에 그은 경계선이에요.','세 가지 모두 ‘독도’와 연결돼요.'],
+ exp:'정답 ④ 세 학생의 말은 모두 **독도**와 관련돼요.\n• 안용복: 조선 숙종 때 일본에 가서 울릉도·독도가 조선 땅임을 확인받음\n• 평화선(1952): 이승만 정부가 선포, 독도를 안쪽에 포함\n• 샌프란시스코 강화 조약(1951): 일본이 독도가 빠진 것을 근거로 영유권을 주장하는 조약이라 독도 문제에서 꼭 다뤄져요.\n\n① ✗ 동북 공정은 중국의 고구려·발해사 왜곡이에요.\n②③⑤ ✗ 자료와 관련이 없어요.\n\n[유형 공략] 학생 대화형은 공통 키워드를 찾는 문제예요. 한 사람의 말만 보지 말고 세 사람의 말이 모두 들어맞는 주제를 고르세요.'},
+{id:'g25_13', unit:'u3', kind:'real', source:SRC25(13), pts:4.2,
+ q:'㉠~㉣에 대한 설명 중 옳은 것만을 <보기>에서 있는 대로 고른 것은?',
+ passage:'㉠ 박정희를 중심으로 한 군인 세력이 정변을 일으켜 정권을 장악하였다. 이들은 ‘㉡ 혁명 공약’을 발표하고 전국에 비상계엄을 선포하였다. 이후 ㉢ 국가 재건 최고 회의를 통해 군정을 실시하였으며 ㉣ 중앙 정보부를 통해 권력 기반을 강화하였다.',
+ bogi:['ㄱ. ㉠ - 내각 책임제를 골자로 한 개헌을 단행하였다.','ㄴ. ㉡ - 반공을 국시로 내걸었다.','ㄷ. ㉢ - 대통령을 선출하는 기구이다.','ㄹ. ㉣ - 정보를 수집하고 비판 세력을 사찰하였다.'],
+ choices:['ㄱ, ㄴ','ㄱ, ㄷ','ㄴ, ㄹ','ㄱ, ㄷ, ㄹ','ㄴ, ㄷ, ㄹ'],
+ answer:2, hints:['5·16 군사 정변(1961) 이후의 일이에요.','군정은 내각 책임제가 아니라 대통령 중심제로 개헌했어요.','대통령을 뽑는 기구는 유신 때 만든 ‘통일 주체 국민 회의’예요.'],
+ exp:'정답 ③ ㄴ, ㄹ\n\nㄱ ✗ 내각 책임제 개헌은 4·19 후 **허정 과도 정부**(3차 개헌)예요. 박정희 군정은 **대통령 중심제·단원제**로 바꾸는 5차 개헌을 했어요.\nㄴ ○ 혁명 공약 1조가 ‘반공을 국시의 제일의로 삼고’예요.\nㄷ ✗ 국가 재건 최고 회의는 군정의 **최고 통치 기구**예요. 대통령을 뽑는 기구는 유신 헌법의 **통일 주체 국민 회의**예요.\nㄹ ○ 중앙 정보부는 정보 수집과 비판 세력 감시·탄압에 이용됐어요.\n\n[유형 공략] 기구 이름이 비슷한 함정: 국가 재건 최고 회의(5·16 군정) / 통일 주체 국민 회의(유신, 대통령 간선) / 국가 보위 비상 대책 위원회(전두환 신군부). 짝을 지어 외우세요.'},
+{id:'g25_14', unit:'u3', kind:'real', source:SRC25(14), pts:4.6,
+ q:'다음 대통령 담화가 발표된 시기를 연표에서 옳게 고른 것은?',
+ passage:'불순 세력이 소위 전국 민주 청년 학생 총연맹(민청학련)이라는 지하 조직을 결성하여 … 따라서 나는 국가의 안전 보장을 책임지고 있는 대통령으로서 … 이를 신속하고도 강력하게 대처하지 않으면 안 된다고 판단하고, 오늘 헌법 제53조에 의하여 대통령에게 부여되고 있는 긴급 조치권을 불가피하게 발동하게 된 것입니다.',
+ tl:['경향 신문 폐간','이승만 하야 성명 발표','한일 협정 체결','3·1 민주 구국 선언','10·26 사태','서울의 봄'],
+ choices:['(가)','(나)','(다)','(라)','(마)'],
+ answer:2, hints:['긴급 조치권은 어느 헌법에 있던 권한일까요?','유신 헌법(1972) 제53조예요. 민청학련 사건은 1974년이에요.','1965년 한일 협정과 1976년 3·1 민주 구국 선언 사이예요.'],
+ exp:'정답 ③ ‘민청학련’, ‘긴급 조치권’ → **유신 체제의 긴급 조치 4호(1974)**예요. 따라서 **한일 협정(1965)**과 **3·1 민주 구국 선언(1976)** 사이인 (다)예요.\n\n연표 연도: 경향 신문 폐간(1959) → 이승만 하야(1960) → 한일 협정(1965) → 3·1 민주 구국 선언(1976) → 10·26 사태(1979) → 서울의 봄(1980)\n\n[유형 공략] (다) 구간은 1965~1976으로 꽤 길어요. 이렇게 긴 구간에 답이 숨는 경우가 많으니, 유신 관련 사건(1972 유신, 1974 긴급 조치·민청학련, 1976 3·1 민주 구국 선언)의 순서를 확실히 해 두세요.'},
+{id:'g25_15', unit:'u3', kind:'real', source:SRC25(15), pts:4.4,
+ q:'(가), (나)에 대한 설명 중 옳은 것만을 <보기>에서 있는 대로 고른 것은?',
+ passage:'(가)\n제64조 대통령은 국민의 보통·평등·직접·비밀 선거에 의하여 선출한다.\n제69조 대통령의 임기는 4년으로 한다. 대통령의 계속 재임은 3기에 한한다.\n(나)\n제47조 대통령의 임기는 6년으로 한다.\n제53조 대통령은 … 국가의 안전 보장 또는 공공의 안녕 질서가 중대한 위협을 받거나 받을 우려가 있어 신속한 조치를 할 필요가 있다고 판단할 때에는 … 국정 전반에 걸쳐 필요한 ㉠ 긴급 조치를 할 수 있다.',
+ bogi:['ㄱ. (가) 개헌에 반대하여 부마 민주 항쟁이 발생하였다.','ㄴ. (나)의 ㉠ 철회에 대한 내용이 3·1 민주 구국 선언에 담겨 있다.','ㄷ. (나) 헌법 당시 통일 주체 국민 회의에 의한 간접 선거로 대통령을 선출하였다.','ㄹ. (가), (나) 시기 사이에 브라운 각서가 체결되었다.'],
+ choices:['ㄱ, ㄹ','ㄴ, ㄷ','ㄷ, ㄹ','ㄱ, ㄴ, ㄷ','ㄱ, ㄴ, ㄹ'],
+ answer:1, hints:['(가) ‘3기에 한한다’ = 3선 개헌(1969), (나) ‘임기 6년·긴급 조치’ = 유신 헌법(1972).','부마 민주 항쟁(1979)은 유신 체제에 반대한 거예요.','브라운 각서는 1966년이라 3선 개헌보다 앞이에요.'],
+ exp:'정답 ② ㄴ, ㄷ\n(가) = **3선 개헌(1969)**, (나) = **유신 헌법(1972)**\n\nㄱ ✗ 부마 민주 항쟁(1979)은 **유신 체제**에 반대한 항쟁이에요. 3선 개헌 반대 운동과 헷갈리게 만든 함정!\nㄴ ○ 3·1 민주 구국 선언(1976)은 긴급 조치 철폐, 유신 헌법 폐지 등을 요구했어요.\nㄷ ○ 유신 헌법에서는 통일 주체 국민 회의가 대통령을 간선했어요.\nㄹ ✗ 브라운 각서(1966)는 (가) 3선 개헌(1969)보다 **앞**이에요.\n\n[유형 공략] 헌법 조문 문제는 ‘임기’와 ‘선출 방법’으로 몇 차 개헌인지 판별하세요.\n• 4년·3기 한정·직선 → 3선 개헌(1969)\n• 6년·간선(통일 주체 국민 회의)·긴급 조치 → 유신 헌법(1972)\n• 7년 단임·간선(대통령 선거인단) → 8차 개헌(1980)\n• 5년 단임·직선 → 9차 개헌(1987)'},
+{id:'g25_16', unit:'u3', kind:'real', source:SRC25(16), pts:3.8,
+ q:'다음 자료와 관련한 운동에 대한 설명으로 옳은 것은?',
+ passage:'우리는 왜 총을 들 수밖에 없었는가? 그 대답은 너무나 간단합니다. … 정부 당국에서는 17일 야간에 계엄령을 확대 선포하고 일부 학생과 민주 인사, 정치인을 도무지 믿을 수 없는 구실로 불법 연행하였습니다. … 20일 밤부터 계엄 당국은 발포 명령을 내려 무차별 발포를 시작하였던 것입니다. 이 고장을 지키고자 이 자리에 모이신 민주 시민 여러분! 그런 상황에서 우리가 할 수 있는 일이 무엇이었겠습니까?',
+ choices:['신군부 세력의 퇴진을 요구하였다.','대통령 직선제 개헌을 이끌어 냈다.','10·26 사태가 발생하는 배경이 되었다.','허정 과도 정부가 수립되는 계기가 되었다.','굴욕적인 회담 내용에 반대하여 발생하였다.'],
+ answer:0, hints:['‘17일 계엄령 확대’, ‘총을 들 수밖에’ → 1980년 5월의 일이에요.','5·18 광주 민주화 운동이에요.','신군부(전두환)의 계엄 확대에 맞섰어요.'],
+ exp:'정답 ① 1980년 5월 17일 비상계엄 전국 확대 → **5·18 광주 민주화 운동**이에요. 광주 시민들은 계엄 철폐와 **신군부 퇴진**, 민주주의 회복을 요구했어요.\n\n② ✗ 대통령 직선제 개헌 = **6월 민주 항쟁(1987)**\n③ ✗ 10·26 사태의 배경 = **부마 민주 항쟁(1979)**\n④ ✗ 허정 과도 정부 수립 = **4·19 혁명(1960)**\n⑤ ✗ 굴욕적 한일 회담 반대 = **6·3 시위(1964)**\n\n[유형 공략] 민주화 운동은 ‘원인 → 운동 → 결과’를 세트로 외우면 이런 문제가 바로 풀려요.\n• 3·15 부정 선거 → 4·19 혁명 → 허정 과도 정부\n• 유신 → 부마 민주 항쟁 → 10·26 사태\n• 신군부 계엄 확대 → 5·18 → (진압)\n• 4·13 호헌 조치·박종철 → 6월 민주 항쟁 → 6·29 선언·직선제'},
+{id:'g25_17', unit:'u3', kind:'real', source:SRC25(17), pts:4.6,
+ q:'(가), (나) 운동에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?',
+ passage:'(가) 우리 학생들은 이 나라의 민주주의를 수호하기 위하여 궐기하였습니다. 그런데 무장 경찰이 이중 삼중으로 교문을 에워싸고 우리의 호소를 막았습니다. 이에 3·15 부정선거와 김주열의 죽음으로 인해 분노가 극에 달했던 우리는 함성을 지르며 거리로 나아갔습니다.\n(나) 오후 4시 45분경, 을지로2가 로터리에서 대학생 5백여 명이 …… ‘독재 타도’, ‘호헌 철폐’ 등의 구호를 외치자, 맞은 편에 있던 군중들이 태극기를 흔들며 호응하였다. …… 이들은 ‘호헌 책동 분쇄하고 민주 개헌 쟁취하자.’ 등의 구호를 외치며 지나가는 시내버스 안으로 유인물을 던져 넣기도 하였다.',
+ bogi:['ㄱ. (가) 운동 이후 장면 정부가 출범하였다.','ㄴ. (가) 운동 당시 시민들은 긴급 조치 철회를 주장하였다.','ㄷ. (나) 운동은 박종철 고문치사 사건이 도화선이 되었다.','ㄹ. (나) 운동 결과 5년 단임의 대통령 직선제 개헌이 이루어졌다.'],
+ choices:['ㄱ, ㄷ','ㄱ, ㄹ','ㄴ, ㄹ','ㄱ, ㄷ, ㄹ','ㄴ, ㄷ, ㄹ'],
+ answer:3, hints:['(가) ‘3·15, 김주열’ = 4·19 혁명, (나) ‘호헌 철폐’ = 6월 민주 항쟁.','긴급 조치는 유신 체제(1970년대)의 것이에요.','ㄴ만 틀렸어요.'],
+ exp:'정답 ④ ㄱ, ㄷ, ㄹ\n(가) = **4·19 혁명(1960)**, (나) = **6월 민주 항쟁(1987)**\n\nㄱ ○ 4·19 → 허정 과도 정부 → 내각 책임제 개헌 → **장면 정부** 출범\nㄴ ✗ 긴급 조치는 **유신 체제** 때 생겼어요. 4·19 때는 부정 선거 규탄, 이승만 하야를 요구했어요.\nㄷ ○ 박종철 고문치사 사건(1987. 1.)이 6월 민주 항쟁의 도화선이 됐어요.\nㄹ ○ 6·29 선언 → **5년 단임 대통령 직선제** 개헌(9차)\n\n[유형 공략] ‘있는 대로 고르기’는 하나씩 O/X를 확실히 붙이세요. 시대에 안 맞는 제도(4·19 때 긴급 조치)를 섞는 것이 대표 함정이에요.'},
+{id:'g25_18', unit:'u3', kind:'real', source:SRC25(18), pts:4.0,
+ q:'(가) 대통령 임기 중에 있었던 사실로 옳은 것만을 <보기>에서 있는 대로 고른 것은?',
+ passage:'“이 영상은 (가) 대통령의 기자 회견 모습입니다. 정권 장악 과정의 불법성과 폭력성을 감춘 채 자신의 정책만을 미화시키려고 하는 태도를 엿볼 수 있습니다.”\n[대통령 특별 기자 회견] “본인은 자율과 개방의 토대 위에서 신속하게 국가적 과제를 추진하였습니다. 야간 통행금지의 폐지와 해외여행 자유화의 확대 등 밝은 사회 기풍을 이루었습니다. 이 모든 성과는 본인이 제시한 선진조국의 창조라는 국가적 목표를 구현하는 토대가 될 것입니다.”',
+ bogi:['ㄱ. 경제 개발 3개년 계획을 마련하였다.','ㄴ. 언론 통제를 위해 경향 신문을 폐간하였다.','ㄷ. 언론 보도 방향을 통제하기 위해 보도 지침을 내렸다.','ㄹ. 사교육 과열을 막기 위한 과외 금지 조치가 시행되었다.'],
+ choices:['ㄴ','ㄱ, ㄴ','ㄷ, ㄹ','ㄱ, ㄷ, ㄹ','ㄴ, ㄷ, ㄹ'],
+ answer:2, hints:['‘정권 장악 과정의 불법성’, ‘야간 통행금지 폐지’, ‘선진조국의 창조’ → 1980년대 대통령이에요.','전두환 대통령이에요.','전두환 정부는 강압 정책과 유화 정책을 함께 폈어요.'],
+ exp:'정답 ③ ㄷ, ㄹ\n(가) = **전두환** (12·12 사태·5·18 진압으로 집권, 야간 통행금지 폐지(1982), 해외여행 자유화, ‘정의 사회 구현·선진 조국 창조’)\n\nㄱ ✗ 경제 개발 3개년 계획은 **이승만 정부** 말기에 마련했어요.\nㄴ ✗ 경향 신문 폐간(1959)은 **이승만 정부**예요.\nㄷ ○ 전두환 정부는 **보도 지침**으로 언론을 통제했어요.\nㄹ ○ 전두환 정부는 **과외 금지 조치**(7·30 교육 개혁, 1980)를 시행했어요.\n\n[유형 공략] 전두환 정부는 ‘강압(삼청 교육대, 언론 통폐합, 보도 지침)’과 ‘유화(야간 통금 해제, 교복·두발 자율화, 해외여행 자유화, 프로 야구)’ 정책을 함께 외워 두세요.'},
+{id:'g25_19', unit:'u6', kind:'real', source:SRC25(19), pts:4.0,
+ q:'(가)에 들어갈 내용으로 가장 적절한 것은?',
+ passage:'“이것은 7·1 경제 관리 개선 조치의 내용입니다. 북한은 이 조치를 통해 (가)”\n● 임금 인상: 직종에 따라 15~20배까지 차등 인상\n● 공장·기업소의 자율성 및 성과급 확대: 실리 보장의 원칙 아래 공장과 기업소의 수입에 따라 노동자들의 임금도 변동',
+ choices:['김일성 우상화 작업을 진행하였습니다.','나진·선봉 경제 무역 지대를 설치하였습니다.','시장 경제 요소를 제한적으로 도입하였습니다.','개인 상공업을 생산 협동조합으로 바꾸었습니다.','외국 자본과의 합작 및 투자를 적극 추진하였습니다.'],
+ answer:2, hints:['7·1 경제 관리 개선 조치는 2002년 북한의 조치예요.','‘성과급’, ‘수입에 따라 임금 변동’은 어떤 경제 요소일까요?','시장 경제!'],
+ exp:'정답 ③ 7·1 경제 관리 개선 조치(2002)는 기업의 자율성과 성과급을 늘려 **시장 경제 요소를 제한적으로 도입**한 조치예요.\n\n① ✗ 김일성 우상화는 1960~1970년대(주체사상, 유일 체제)예요.\n② ✗ 나진·선봉 경제 무역 지대는 1991년에 설치됐어요. 7·1 조치의 내용이 아니에요.\n④ ✗ 개인 상공업의 협동조합화는 1950년대 사회주의 경제 체제 수립 과정이에요.\n⑤ ✗ 외국 자본 합작은 합영법(1984)이에요.\n\n[유형 공략] 자료에 나온 내용(성과급, 자율성)을 한마디로 요약한 선지를 고르세요. 다른 북한 경제 정책을 섞어 놓은 선지는 ‘시기’와 ‘내용’이 자료와 맞는지 확인하면 지워져요.'},
+{id:'g25_20', unit:'u6', kind:'real', source:SRC25(20), pts:3.8,
+ q:'㉠에 들어갈 (가) 정부의 활동으로 옳은 것은?',
+ passage:'<학생 활동지>\n지난 시간에 학습한 (가)의 외교 정책 및 남북한 통일 노력을 그림으로 표현해 봅시다.\n❶ 헝가리와 수교하다.\n❷ 소련과 수교하다.\n❸ 남북한이 동시에 국제 연합(UN)에 가입하다.\n❹ ㉠',
+ choices:['‘햇볕 정책’을 추진하다.','남북 기본 합의서를 채택하다.','7·4 남북 공동 성명을 발표하다.','6·15 남북 공동 선언을 발표하다.','10·4 남북 공동 선언을 채택하다.'],
+ answer:1, hints:['헝가리·소련 수교, 남북 유엔 동시 가입 → 북방 외교를 편 정부예요.','노태우 정부예요.','1991년 남북이 서로를 인정하고 불가침에 합의한 문서예요.'],
+ exp:'정답 ② (가) = **노태우 정부** (북방 외교: 헝가리 수교 1989, 소련 수교 1990, 남북 유엔 동시 가입 1991). 노태우 정부는 1991년 **남북 기본 합의서**를 채택했어요.\n\n① ✗ 햇볕 정책 = **김대중** 정부\n③ ✗ 7·4 남북 공동 성명(1972) = **박정희** 정부\n④ ✗ 6·15 남북 공동 선언(2000) = **김대중** 정부\n⑤ ✗ 10·4 남북 공동 선언(2007) = **노무현** 정부\n\n[유형 공략] 통일 정책은 정부별로 하나씩 짝을 지어 외우세요.\n박정희 7·4 / 전두환 이산가족 첫 상봉 / 노태우 남북 기본 합의서·한반도 비핵화 공동 선언 / 김영삼 3단계 통일 방안 / 김대중 6·15 / 노무현 10·4'},
+{id:'g25_21', unit:'u6', kind:'real', source:SRC25(21), pts:4.2,
+ q:'다음 자료와 관련한 탐구 활동으로 옳은 것만을 <보기>에서 고른 것은?',
+ passage:'제2차 세계 대전 당시 침략 전쟁을 일으킨 일본의 일부 우익 세력은 아직까지도 우리나라에 대한 식민 지배를 정당화하고 있으며, 침략 전쟁 당시 자행한 비인도적인 행위를 반성하지 않고 있다.',
+ bogi:['ㄱ. 일본 정치가의 야스쿠니 신사 참배를 조사한다.','ㄴ. 일본군 ‘위안부’에 대한 배상 거부 문제를 살펴본다.','ㄷ. 만리장성에 고구려의 산성까지 포함된 사례를 찾아본다.','ㄹ. ‘통일적 다민족 국가론’의 역사적 배경과 내용을 조사한다.'],
+ choices:['ㄱ, ㄴ','ㄱ, ㄷ','ㄱ, ㄹ','ㄴ, ㄷ','ㄴ, ㄹ'],
+ answer:0, hints:['자료는 ‘일본’의 역사 왜곡 이야기예요.','ㄷ, ㄹ은 어느 나라의 역사 왜곡일까요?','중국의 동북 공정이에요.'],
+ exp:'정답 ① ㄱ, ㄴ — 자료는 **일본 우익의 역사 왜곡**이에요.\n\nㄱ ○ 야스쿠니 신사 참배: 전범을 기리는 신사에 정치인이 참배하는 문제\nㄴ ○ 일본군 ‘위안부’ 문제: 사죄와 배상 거부\nㄷ ✗ 만리장성에 고구려 산성 포함 → **중국 동북 공정**\nㄹ ✗ 통일적 다민족 국가론 → **중국 동북 공정**의 이론적 배경\n\n[유형 공략] 동아시아 역사 갈등은 나라별로 분리! 일본 = 교과서 왜곡·야스쿠니·위안부·독도 / 중국 = 동북 공정(고구려·발해사), 통일적 다민족 국가론.'},
+{id:'g25_22', unit:'u6', kind:'real', source:SRC25(22), pts:4.2,
+ q:'밑줄 친 ‘이 성명’을 발표한 정부에 대한 설명으로 옳은 것은?',
+ passage:'남과 북 사이에 대화의 길이 트이기 시작했습니다. 우리나라의 자주적인 평화 통일을 추구하는 이 성명이 서울과 평양에서 동시에 발표됐습니다. 중앙정보부장은 남북 조절 위원회 구성 등 7개 항에 합의했다고 밝혔습니다.',
+ choices:['천리마 운동을 전개하였다.','삼청 교육대를 운영하였다.','초등학교 의무 교육제를 마련하였다.','경제 개발 5개년 계획을 추진하였다.','국가 보위 비상 대책 위원회를 설치하였다.'],
+ answer:3, hints:['‘남북 조절 위원회’, ‘서울과 평양에서 동시에 발표’ → 7·4 남북 공동 성명(1972)이에요.','박정희 정부예요.','1962년부터 추진한 경제 정책!'],
+ exp:'정답 ④ ‘이 성명’ = **7·4 남북 공동 성명(1972)** → **박정희 정부**. 박정희 정부는 **경제 개발 5개년 계획**(1962~)을 추진했어요.\n\n① ✗ 천리마 운동은 **북한**의 노동력 동원 운동이에요.\n② ✗ 삼청 교육대 = **전두환** 신군부\n③ ✗ 초등 의무 교육제 = **이승만** 정부(1950)\n⑤ ✗ 국가 보위 비상 대책 위원회(국보위) = **전두환** 신군부(1980)\n\n[유형 공략] 7·4 남북 공동 성명은 ‘자주·평화·민족적 대단결’ 3대 원칙, 남북 조절 위원회 설치가 핵심 단서예요. 정부를 확정한 뒤 그 정부의 대표 정책을 고르세요.'},
+{id:'g25_23', unit:'u5', kind:'real', source:SRC25(23), pts:4.2,
+ q:'밑줄 친 시기 이후에 볼 수 있는 모습으로 적절하지 않은 것은?',
+ passage:'최근 한국 경제는 대기업 연쇄 부도에 따른 대외 신인도 하락으로 국제 금융 시장에서 단기 자금 만기 연장의 어려움 등 외화 차입의 곤란으로 일시적인 유동성 부족 사태에 직면하게 되었습니다. 정부는 금융 시장의 안정이 확고히 정착되기 위해 국제 통화 기금(IMF)에 자금 지원을 요청하기로 하였습니다.',
+ choices:['근로자 파견제가 실시되었다.','공기업 민영화를 추진하였다.','금 모으기 운동이 전개되었다.','국민 기초 생활 보장법이 제정되었다.','경제 협력 개발 기구(OECD)에 가입하였다.'],
+ answer:4, hints:['IMF 지원 요청은 1997년 말이에요.','‘적절하지 않은 것’ = 1997년 ‘이전’의 일을 찾으세요.','OECD 가입은 1996년이에요.'],
+ exp:'정답 ⑤ IMF 지원 요청은 **1997년 12월**이에요. **OECD 가입은 1996년**(김영삼 정부)으로 그 **이전**의 일이에요.\n\n① ○ 근로자 파견제(1998): 노동 시장 유연화\n② ○ 공기업 민영화: 외환 위기 극복을 위한 구조 조정\n③ ○ 금 모으기 운동(1998)\n④ ○ 국민 기초 생활 보장법(1999): 외환 위기 이후 복지 강화\n\n[유형 공략] OECD 가입(1996) → 외환 위기(1997) 순서는 시험 단골이에요. ‘선진국 클럽에 들어간 직후 위기’라고 묶어서 기억하세요.'},
+{id:'g25_24', unit:'u5', kind:'real', source:SRC25(24), pts:4.0,
+ q:'(가)에 들어갈 내용으로 가장 적절한 것은?',
+ passage:'학생 1: 우리나라는 미국, 중국 등과 자유 무역 협정(FTA)을 체결하였어.\n교사: 그렇지. 그럼 자유 무역 협정(FTA)으로 한국 경제는 어떻게 달라졌을까?\n학생 2: (가)',
+ choices:['삼백 산업이 발달하였어.','새마을 운동이 실시되었어.','국가 간 무역 장벽이 낮아졌어.','1, 2차 석유 파동이 발생하였어.','제1차 경제 개발 5개년 계획이 진행되었어.'],
+ answer:2, hints:['FTA는 ‘자유’ 무역 협정이에요.','관세를 낮추거나 없애는 협정이에요.','무역 장벽!'],
+ exp:'정답 ③ FTA(자유 무역 협정)는 나라끼리 관세 등을 낮추거나 없애는 협정이라 **국가 간 무역 장벽이 낮아졌어요.**\n\n① ✗ 삼백 산업(밀가루·설탕·면직물) = 1950년대 원조 경제\n② ✗ 새마을 운동 = 1970년대\n④ ✗ 1·2차 석유 파동 = 1973, 1979년\n⑤ ✗ 1차 경제 개발 5개년 계획 = 1962년\n\n[유형 공략] FTA는 2000년대 이후(한·칠레 2004, 한·미 2007 체결·2012 발효, 한·중 2015)예요. 다른 선지는 모두 훨씬 이전 시대라 연도만 알아도 지울 수 있어요.'}
+];
+/* ===== 문제집 『한국사 1등급 만들기』 17. 8·15 광복과 통일 정부 수립 운동 (794~823) ===== */
+const SB = n => '1등급 만들기 '+n;
+const QBOOK17 = [
+{id:'b794', unit:'t01', kind:'real', source:SB(794),
+ q:'다음 선언에 따른 외교 정책이 미친 영향으로 옳은 것은?',
+ passage:'오늘날 전 세계의 거의 모든 나라는 두 가지 생활 방식 중 하나를 선택해야 합니다. …… 나(트루먼)는 모든 민족이 자유로운 상황에서 운명을 스스로 개척할 수 있도록 우리가 도와야 한다고 믿습니다.\n- 미국 대통령 의회 연설 -',
+ choices:['세계 평화를 위해 국제 연맹이 창설되었다.','일제의 통치에 맞서 3·1 운동이 전개되었다.','카이로 회담에서 한반도의 독립이 보장되었다.','미국과 일본 사이에 태평양 전쟁이 발발하였다.','체제의 우위를 경쟁하는 냉전 체제가 형성되었다.'],
+ answer:4, hints:['‘트루먼’이 발표한 선언이에요.','트루먼 독트린(1947)은 공산주의 팽창을 막겠다는 선언이에요.','그 결과 미국 진영과 소련 진영이 맞서게 됐어요.'],
+ exp:'정답 ⑤ 자료는 **트루먼 독트린(1947)**이에요. 미국이 소련 공산주의의 팽창을 막는 정책을 펴면서 미국 중심의 자본주의 진영과 소련 중심의 공산주의 진영이 체제의 우위를 다투는 **냉전 체제**가 형성됐어요.\n\n① ✗ 국제 연맹은 제1차 세계 대전 이후(1920)예요.\n② ✗ 3·1 운동은 1919년이에요.\n③ ✗ 카이로 회담(1943)은 트루먼 독트린보다 앞서요.\n④ ✗ 태평양 전쟁(1941)도 앞서요.\n\n[유형 공략] ‘영향’ 문제는 자료 이후의 일을 골라요. 트루먼 독트린(1947) 뒤에 온 것은 냉전 체제 형성뿐이에요.'},
+{id:'b795', unit:'t01', kind:'real', source:SB(795),
+ q:'(가)의 확대가 동아시아에 미친 영향으로 옳은 것을 <보기>에서 고른 것은?',
+ passage:'(가) 이란 직접적인 무력 충돌은 발생하지 않지만, 군사적·경제적·외교적 대립이 이어지는 상태를 일컫는다. 일례로 유럽에서 미국과 서유럽 국가들이 북대서양 조약 기구를 조직하자, 이에 소련도 동유럽 국가들과 바르샤바 조약 기구를 조직하여 이에 맞섰다.',
+ bogi:['ㄱ. 6·25 전쟁이 일어났다.','ㄴ. 베트남 전쟁이 발생하였다.','ㄷ. 소련이 대일전에 본격적으로 참전하였다.','ㄹ. 일본이 하와이 진주만을 기습 공격하였다.'],
+ choices:['ㄱ, ㄴ','ㄱ, ㄷ','ㄴ, ㄷ','ㄴ, ㄹ','ㄷ, ㄹ'],
+ answer:0, hints:['(가)는 냉전이에요.','냉전은 제2차 세계 대전이 ‘끝난 뒤’의 일이에요.','ㄷ, ㄹ은 제2차 세계 대전 중의 일이에요.'],
+ exp:'정답 ① ㄱ, ㄴ — (가)는 **냉전**이에요. 유럽에서 시작된 냉전이 아시아로 확대되면서 한반도에서는 **6·25 전쟁**, 인도차이나에서는 **베트남 전쟁**이 일어났어요.\n\nㄷ ✗ 소련의 대일 참전(1945. 8.)은 제2차 세계 대전 막바지, 냉전 이전이에요.\nㄹ ✗ 진주만 공격(1941)도 제2차 세계 대전 중이에요.\n\n[유형 공략] 냉전 = 제2차 세계 대전 ‘후’. 대전 중의 사건(진주만, 소련 참전, 카이로·포츠담)은 냉전의 영향이 될 수 없어요.'},
+{id:'b796', unit:'t01', kind:'real', source:SB(796),
+ q:'(가)에 들어갈 내용으로 옳은 것은?',
+ passage:'미국은 아시아 지역에서 공산주의 세력의 확대를 막기 위해 일본을 반공 거점으로 삼고자 하였다. 이를 위해 일본과 연합국 사이에 (가) 체결을 주도하여 일본의 주권을 회복시키고 경제 부흥을 적극 지원하였다.',
+ choices:['대서양 헌장','한·일 협정','포츠머스 조약','베르사유 조약','샌프란시스코 강화 조약'],
+ answer:4, hints:['일본의 ‘주권 회복’이 키워드예요.','6·25 전쟁 중인 1951년에 체결됐어요.','강화 조약이에요.'],
+ exp:'정답 ⑤ 미국은 6·25 전쟁 중인 1951년 **샌프란시스코 강화 조약** 체결을 주도해 일본의 주권을 회복시키고 아시아의 반공 거점으로 삼았어요.\n\n① ✗ 대서양 헌장(1941): 루스벨트·처칠의 전후 평화 원칙\n② ✗ 한·일 협정(1965): 한국과 일본의 국교 정상화\n③ ✗ 포츠머스 조약(1905): 러·일 전쟁 후 체결\n④ ✗ 베르사유 조약(1919): 제1차 세계 대전 후 독일과 전승국 사이 조약\n\n[유형 공략] ‘일본 주권 회복 + 반공 거점’ = 샌프란시스코 강화 조약. 이 조약은 독도 문제에도 등장하니 함께 기억하세요.'},
+{id:'b797', unit:'t01', kind:'real', source:SB(797),
+ q:'다음 강령을 내세운 단체에 대한 설명으로 옳은 것은?',
+ passage:'• 우리는 완전한 독립 국가 건설을 기함.\n• 우리는 전 민족의 정치적·경제적·사회적 기본 요구를 실현할 수 있는 민주주의 정권 수립을 기함.\n• 우리는 일시적 과도기에 있어서 국내 질서를 자주적으로 유지하며 대중 생활의 확보를 기함.\n- 『매일신보』, 1945. 9. 3. -',
+ choices:['미군정의 통치에 협조하였다.','좌익 세력에 의해 조직되었다.','좌우 합작 7원칙을 발표하였다.','지부를 두고 치안대를 조직하였다.','삼균주의에 기반한 건국 강령을 발표하였다.'],
+ answer:3, hints:['1945년 9월 초, ‘과도기에 국내 질서를 자주적으로 유지’ → 광복 직후 단체예요.','여운형·안재홍이 만든 단체예요.','조선 건국 준비 위원회의 활동을 떠올려 보세요.'],
+ exp:'정답 ④ 자료는 **조선 건국 준비 위원회(건준)** 강령이에요. 건준은 전국 각지에 **지부를 두고 치안대를 조직**해 질서를 유지했어요.\n\n① ✗ 미군정은 건준을 비롯한 국내 단체를 인정하지 않았어요. 미군정과 긴밀했던 건 **한국 민주당**이에요.\n② ✗ 건준은 좌파 여운형과 우파 안재홍이 함께 참여한 **좌우 합작** 단체로 출발했어요.\n③ ✗ 좌우 합작 7원칙은 **좌우 합작 위원회**가 발표했어요.\n⑤ ✗ 삼균주의 건국 강령은 **대한민국 임시 정부**(1941)예요.\n\n[유형 공략] ‘과도기의 질서 유지’, ‘치안’, 1945년 8~9월 → 건준. 이름이 비슷한 ‘조선 건국 동맹(1944)’은 건준의 모체(비밀 결사)라는 것도 함께 기억하세요.'},
+{id:'b798', unit:'t02', kind:'real', source:SB(798),
+ q:'다음 인물에 대한 설명으로 옳은 것은?',
+ passage:'1. 이름: ○○○ (사진)\n2. 생몰 연도: 1886년~1947년\n3. 주요 약력\n  • 1919년: 상하이 임시 정부 임시 의정원 의원\n  • 1933~36년: 조선 중앙일보사 사장 역임\n  • 1944년: 조선 건국 동맹 위원장',
+ choices:['남북 협상에 참여하였다.','단독 정부 수립을 주장하였다.','「조선 혁명 선언」을 작성하였다.','좌우 합작 위원회를 조직하였다.','5·10 총선거로 국회 의원이 되었다.'],
+ answer:3, hints:['‘조선 건국 동맹 위원장’이 결정적 단서예요.','1947년에 사망(암살)한 인물이에요.','여운형이에요.'],
+ exp:'정답 ④ 조선 건국 동맹 위원장, 1947년 사망 → **여운형**이에요. 여운형은 김규식과 함께 미군정의 지원 아래 **좌우 합작 위원회**를 조직했어요(1946).\n\n① ✗ 남북 협상(1948)은 **김구·김규식**이에요. 여운형은 이미 1947년에 암살됐어요.\n② ✗ 단독 정부 수립 주장(정읍 발언)은 **이승만**이에요.\n③ ✗ 「조선 혁명 선언」은 **신채호**가 작성했어요(의열단).\n⑤ ✗ 5·10 총선거(1948)는 여운형 사망 이후예요.\n\n[유형 공략] 생몰 연도 1947년 → 1948년 일(남북 협상, 5·10 총선거)은 자동으로 제외! 인물 문제에서 사망 연도는 최고의 지우개예요.'},
+{id:'b799', unit:'t01', kind:'real', source:SB(799),
+ q:'다음 연설이 이루어진 시기를 연표에서 옳게 고른 것은?',
+ passage:'우리의 당면 임무는 완전한 독립과 진정한 민주주의의 확립을 위하여 노력하는 데 있다. 일시적으로 국제 세력이 우리를 지배할 것이나, 그것은 우리의 민주주의적 요구를 도와줄지언정 방해하지는 않을 것이다. 새로운 정권은 전국적 인민 대표 회의에서 선출된 인민 위원으로 구성될 것이며, 해외에서 조선 해방 운동에 헌신하여 온 혁명 전사와 그 집결체에 대하여서는 적당한 방법에 의하여 온 마음을 다해 맞이하여야 할 것은 물론이다.\n- 『매일신보』 -',
+ tl:['포츠담 선언','조선 인민 공화국 수립','모스크바 3국 외무 장관 회의','1차 미·소 공동 위원회 결렬','남북 협상','5·10 총선거'],
+ choices:['(가)','(나)','(다)','(라)','(마)'],
+ answer:0, hints:['‘새로운 정권은 … 인민 대표 회의에서 선출된 인민 위원으로’ → 아직 정권이 세워지기 전이에요.','광복 직후 여운형의 연설이에요.','조선 인민 공화국 수립(1945. 9.) ‘이전’이에요.'],
+ exp:'정답 ① 광복 직후 **여운형**이 건준을 이끌며 한 연설이에요. ‘앞으로 세워질 새 정권’을 이야기하므로 **조선 인민 공화국 수립(1945. 9.) 이전**인 (가)예요.\n\n연표: 포츠담 선언(1945. 7.) → (가) → 조선 인민 공화국 수립(1945. 9.) → (나) → 모스크바 회의(1945. 12.) → (다) → 1차 미소 공위 결렬(1946. 5.) → (라) → 남북 협상(1948. 4.) → (마) → 5·10 총선거(1948. 5.)\n\n[유형 공략] ‘~될 것이다’처럼 미래형 표현은 그 일이 아직 일어나지 않았다는 단서예요. 건준 → 조선 인민 공화국 순서를 꼭 기억하세요.'},
+{id:'b800', unit:'t01', kind:'real', source:SB(800),
+ q:'(가), (나) 사이 시기에 있었던 사실로 옳은 것을 <보기>에서 고른 것은?',
+ passage:'(가) 미국과 소련이 일본군의 무장 해제와 치안 유지를 위한 군사적 편의에서 38도선을 기준으로 각각 남과 북에 진주하였다. 이후 미군과 소련군은 각각의 점령 지역에 군정 기관을 설치하고 실질적인 통치권을 행사하였다.\n(나) 한국의 전후 처리 문제를 해결하고자 모스크바에서 미국, 영국, 소련 3국의 외무 장관이 회의를 개최하였다. 그 결과 최대 5년간의 신탁 통치 실시 등의 내용이 결정되었다.',
+ bogi:['ㄱ. 한반도 문제가 유엔으로 이관되었다.','ㄴ. 1차 미·소 공동 위원회가 개최되었다.','ㄷ. 이승만이 독립 촉성 중앙 협의회를 조직하였다.','ㄹ. 김구 등 대한민국 임시 정부의 인사들이 귀국하였다.'],
+ choices:['ㄱ, ㄴ','ㄱ, ㄷ','ㄴ, ㄷ','ㄴ, ㄹ','ㄷ, ㄹ'],
+ answer:4, hints:['(가) 미소 군정 시작(1945. 9.), (나) 모스크바 회의(1945. 12.)예요.','1945년 9~12월 사이에 무슨 일이 있었을까요?','해외 독립운동가들의 귀국!'],
+ exp:'정답 ⑤ ㄷ, ㄹ — (가) 미소 군정 실시(1945. 9.) ~ (나) 모스크바 3국 외무 장관 회의(1945. 12.) 사이\n\nㄱ ✗ 한반도 문제 유엔 이관(1947)은 두 차례 미소 공위가 결렬된 뒤예요.\nㄴ ✗ 1차 미소 공위(1946. 3.)는 모스크바 회의 결정을 실행하려고 열렸으니 (나) 이후예요.\nㄷ ○ 1945년 10월 귀국한 이승만이 독립 촉성 중앙 협의회 조직\nㄹ ○ 1945년 11월 김구 등 임시 정부 요인 개인 자격으로 귀국\n\n[유형 공략] 모스크바 회의 → 미소 공위 순서는 ‘결정 → 실행’이라 절대 바뀌지 않아요.'},
+{id:'b801', unit:'t02', kind:'real', source:SB(801),
+ q:'(가)~(라)에 들어갈 내용으로 옳은 것을 <보기>에서 고른 것은?',
+ passage:'〈광복 이후 국내 정세〉\n1. 주제: 광복 이후 주요 정치인들의 활동\n2. 주요 인물\n  김구 – (가)\n  이승만 – (나)\n  안재홍 – (다)\n  김규식 – (라)',
+ bogi:['ㄱ. (가) – 좌우 합작 7원칙에 반대하였다.','ㄴ. (나) – 한국 민주당을 창당하였다.','ㄷ. (다) – 조선 건국 준비 위원회에 참여하였다.','ㄹ. (라) – 김구와 함께 남북 협상을 추진하였다.'],
+ choices:['ㄱ, ㄴ','ㄱ, ㄷ','ㄴ, ㄷ','ㄴ, ㄹ','ㄷ, ㄹ'],
+ answer:4, hints:['김구는 좌우 합작 7원칙에 어떤 입장이었을까요?','한국 민주당은 송진우·김성수가 만들었어요.','안재홍은 여운형과 건준, 김규식은 김구와 남북 협상!'],
+ exp:'정답 ⑤ ㄷ, ㄹ\n\nㄱ ✗ 김구는 좌우 합작 7원칙에 **지지** 입장을 표명했어요. 반대한 건 한국 민주당, 조선 공산당이에요.\nㄴ ✗ 한국 민주당은 **송진우·김성수**가 창당했어요. 이승만은 독립 촉성 중앙 협의회!\nㄷ ○ 안재홍은 여운형과 함께 건준을 결성했어요.\nㄹ ○ 김규식은 1948년 김구와 함께 평양 남북 협상에 참여했어요.\n\n[유형 공략] 7원칙에 대한 반응: 김구 지지 / 이승만 모호 / 한민당 반대 / 조선 공산당 반대. ‘김구=반탁’이라서 7원칙도 반대했을 거라 짐작하면 틀려요!'},
+{id:'b802', unit:'t01', kind:'real', source:SB(802),
+ q:'다음 주장을 내세운 세력에 대한 설명으로 옳은 것은?',
+ passage:'임시 민주 정부를 조직한다는 국제적 결정은 조선을 위해 가장 정당한 것이라 우리는 인정한다. 문제의 5년 기한은 그 책임이 3국 회의에 있는 것이 아니라, …… 오랜 일본 지배의 해독과 민족적 분열에 있다고 반성하지 않으면 안 된다. …… 이것은 우리가 5년 이내에 통일되고 우리의 발전이 상당한 때에는 단축될 수 있는 것이다. …… 이번 결정은 카이로 결정을 더욱 발전 구체화시킨 것이다. 그러므로 우리의 할 일은 무엇보다도 먼저 통일의 실현에 있다.',
+ choices:['친일 잔재 청산에 미온적이었다.','미군정에 의해 적극 등용되었다.','임시 민주 정부 수립을 중시하였다.','남한만의 단독 정부 수립을 주장하였다.','한국 민주당 계열의 인사들이 주도하였다.'],
+ answer:2, hints:['3국 회의 결정을 ‘정당하다’고 인정하고 있어요.','모스크바 회의 결정을 지지한 세력은 좌익이에요.','좌익은 회의의 핵심이 ‘임시 정부 수립’이라고 봤어요.'],
+ exp:'정답 ③ 모스크바 3국 회의 결정을 지지하는 **좌익 세력**의 주장이에요. 좌익은 처음에는 반대했지만, 회의 결정의 핵심이 **임시 민주 정부 수립**에 있다고 보고 총체적 지지로 입장을 바꿨어요.\n\n① ✗ 친일파 처리에 미온적이었던 건 **이승만 정부**예요.\n② ✗ 미군정이 등용한 건 친일 관료·우익 인사들이에요.\n④ ✗ 단독 정부 수립 주장 = **이승만**의 정읍 발언\n⑤ ✗ 한국 민주당 등 우익은 **신탁 통치 반대** 운동을 했어요.\n\n[유형 공략] 신탁 통치 자료 구별법: “수포로 돌아갔다, 배격하자” = 우익(반탁) / “정당하다, 카이로 결정의 구체화, 5년은 단축될 수 있다” = 좌익(지지).'},
+{id:'b803', unit:'t01', kind:'real', source:SB(803),
+ q:'밑줄 친 ‘회의’에 대한 설명으로 옳은 것을 <보기>에서 고른 것은?',
+ passage:'카이로·포츠담 선언과 국제 헌장으로 세계에 공약한 한국의 독립 부여는 이번 ==회의==의 신탁 관리 결의로써 수포로 돌아갔다. 동포여! 8·15 이전과 이후 피차의 과오와 마찰을 청산하고서 우리 정부 밑에 뭉치자.',
+ bogi:['ㄱ. 남한만의 단독 선거를 결정하였다.','ㄴ. 미국, 영국, 소련의 대표가 참여하였다.','ㄷ. 미국과 소련의 입장 차이로 결렬되었다.','ㄹ. 미·소 공동 위원회의 설치를 결정하였다.'],
+ choices:['ㄱ, ㄴ','ㄱ, ㄷ','ㄴ, ㄷ','ㄴ, ㄹ','ㄷ, ㄹ'],
+ answer:3, hints:['‘신탁 관리 결의’ → 어느 회의일까요?','모스크바 3국 외무 장관 회의예요.','‘결렬’된 건 회의가 아니라 그 뒤의 미소 공동 위원회예요.'],
+ exp:'정답 ④ ㄴ, ㄹ — ‘신탁 관리 결의’ → **모스크바 3국 외무 장관 회의(1945. 12.)**\n\nㄱ ✗ 남한만의 단독 선거 결정은 **유엔 소총회**(1948. 2.)예요.\nㄴ ○ 미국·영국·소련 3국 외무 장관이 참여했어요.\nㄷ ✗ 미·소 입장 차이로 결렬된 건 **미소 공동 위원회**예요.\nㄹ ○ 임시 정부 수립을 위한 미소 공동 위원회 설치를 결정했어요.\n\n[유형 공략] 모스크바 회의 = ‘결정한 회의’, 미소 공위 = ‘결렬된 회의’. 두 회의의 설명을 바꿔치기하는 함정이 아주 자주 나와요.'},
+{id:'b804', unit:'t01', kind:'real', source:SB(804),
+ q:'다음 결정 사항에 대한 학생들의 대화 내용으로 적절하지 않은 것은?',
+ passage:'1. 한국의 독립을 위하여 임시 민주 정부를 수립한다.\n2. 임시 정부 수립을 위하여 미·소 공동 위원회를 설치하고 한국의 정당 및 사회단체와 협의한다.\n3. 미·소 공동 위원회의 제안은 조선 임시 정부와 협의 후 5년 이내를 기한으로 하는 조선에 대한 4개국 신탁 통치(후견)의 협정을 작성하기 위하여 미국·소련·영국·중국 각국 정부의 공동 심의를 받아야 한다.',
+ choices:['처음에는 좌익 진영도 이에 대해 반대하였어.','김구, 이승만 등이 대대적인 반대 운동을 펼쳤어.','모스크바 3국 외무 장관 회의에서 결정된 사항이야.','카이로 회담의 결정 사항을 실현하기 위한 방안이었어.','결정 사항에 반대하여 여수·순천 10·19 사건이 일어났어.'],
+ answer:4, hints:['모스크바 3국 외무 장관 회의 결정문이에요.','여수·순천 10·19 사건은 무엇에 반대해 일어났을까요?','여순 사건은 1948년, 단독 정부·제주 출동에 반대한 거예요.'],
+ exp:'정답 ⑤ 여수·순천 10·19 사건(1948)은 정부가 **제주 4·3 사건 진압**을 위해 출동 명령을 내리자, 군대 내 좌익 세력이 이를 거부하고 **단독 정부에 반대**해 일어난 사건이에요. 신탁 통치 결정에 반대한 사건이 아니에요.\n\n① ○ 좌익도 처음엔 반대 → 이후 지지\n② ○ 김구·이승만 등 우익이 반탁 운동 주도\n③ ○ 모스크바 3국 외무 장관 회의(1945. 12.)의 결정\n④ ○ 카이로 회담에서 ‘적당한 시기’에 독립을 약속 → 그 구체화 방안이라는 시각\n\n[유형 공략] 대화형 ‘적절하지 않은 것’은 사건의 ‘원인’을 엉뚱하게 연결한 선지를 찾으세요. 여순 사건 = 제주 출동 거부 + 단독 정부 반대.'},
+{id:'b805', unit:'t02', kind:'real', source:SB(805),
+ q:'다음 발언이 제기된 시기를 연표에서 옳게 고른 것은?',
+ passage:'(이승만 사진)\n“회의가 결렬된 지금, 우리는 남방만이라도 임시 정부 또는 위원회 같은 것을 조직하여 38도선 이북에서 소련이 물러나도록 세계 여론에 호소해야 될 것이니, 여러분도 결심해야 할 것이다.”',
+ tl:['8·15 광복','조선 인민 공화국 선포','모스크바 3국 외무 장관 회의','1차 미·소 공동 위원회 결렬','남북 협상','대한민국 정부 수립'],
+ choices:['(가)','(나)','(다)','(라)','(마)'],
+ answer:3, hints:['‘남방만이라도’ → 정읍 발언이에요.','‘회의가 결렬된 지금’ → 어떤 회의가 결렬됐을까요?','1차 미소 공위 결렬(1946. 5.) 직후, 1946년 6월이에요.'],
+ exp:'정답 ④ 이승만의 **정읍 발언(1946. 6.)**이에요. 1차 미소 공동 위원회가 결렬된 직후 남한만의 단독 정부 수립을 주장했어요. 따라서 **1차 미소 공위 결렬**과 **남북 협상(1948. 4.)** 사이인 (라)예요.\n\n[유형 공략] 자료 속 ‘회의가 결렬된 지금’이 시기를 알려 주는 결정적 단서예요. 정읍 발언 → 좌우 합작 운동 → 2차 미소 공위 결렬 → 유엔 이관 → 남북 협상 순서를 통째로 외워 두세요.'},
+{id:'b806', unit:'t02', kind:'real', source:SB(806),
+ q:'[806~807] (가) 단체에 대한 설명으로 옳은 것은?',
+ passage:'(가)\n1. 주요 인물: 여운형, 김규식\n2. 결성 배경: (나)\n3. 주요 주장\n  – 남북을 망라한 임시 정부 수립\n  – 친일파 처리를 위한 조례 제정',
+ choices:['남북 협상을 추진하였다.','미군정의 지원을 받았다.','신탁 통치 반대 운동을 주도하였다.','조선 인민 공화국의 수립을 선포하였다.','박헌영 등 좌익 세력에 의해 주도되었다.'],
+ answer:1, hints:['여운형 + 김규식 → 어떤 단체일까요?','좌우 합작 위원회예요.','미군정은 처음에 중도 세력을 키우려고 이 단체를 도왔어요.'],
+ exp:'정답 ② (가)는 **좌우 합작 위원회**예요. 여운형·김규식 등 중도 세력이 **미군정의 지원** 아래 결성했어요.\n\n① ✗ 남북 협상은 김구·김규식이에요. (김규식만 겹쳐서 헷갈리게 한 함정)\n③ ✗ 반탁 운동은 김구·이승만 등 우익이 주도했어요.\n④ ✗ 조선 인민 공화국 수립 선포는 **건준**이에요.\n⑤ ✗ 좌우 합작 위원회는 **중도 세력**이 주도했어요. 박헌영 등 좌익은 7원칙에 반대했어요.\n\n[유형 공략] 미군정의 지원을 받은 것 = 좌우 합작 위원회(초기), 한국 민주당. 지원 ‘철회’로 좌우 합작 운동이 실패했다는 것도 세트!'},
+{id:'b807', unit:'t02', kind:'real', source:SB(807),
+ q:'[806~807] (나)에 들어갈 내용으로 옳은 것을 <보기>에서 고른 것은?',
+ passage:'(가) [좌우 합작 위원회]\n1. 주요 인물: 여운형, 김규식\n2. 결성 배경: (나)\n3. 주요 주장\n  – 남북을 망라한 임시 정부 수립\n  – 친일파 처리를 위한 조례 제정',
+ bogi:['ㄱ. 제주 4·3 사건이 일어났다.','ㄴ. 이승만이 ‘정읍 발언’을 발표하였다.','ㄷ. 1차 미·소 공동 위원회가 결렬되었다.','ㄹ. 유엔 감시하 남북 총선거 실시가 결정되었다.'],
+ choices:['ㄱ, ㄴ','ㄱ, ㄷ','ㄴ, ㄷ','ㄴ, ㄹ','ㄷ, ㄹ'],
+ answer:2, hints:['좌우 합작 위원회는 1946년 7월에 결성됐어요.','그 직전, 1946년 5~6월의 일을 찾아요.','미소 공위 결렬 + 정읍 발언!'],
+ exp:'정답 ③ ㄴ, ㄷ — **1차 미소 공위 결렬(1946. 5.)**과 이승만의 **정읍 발언(1946. 6.)**으로 분단 위기감이 커지자 중도 세력이 좌우 합작 위원회를 결성했어요.\n\nㄱ ✗ 제주 4·3 사건(1948)은 이후의 일이에요.\nㄹ ✗ 유엔 총회 결의(1947. 11.)도 이후예요.\n\n[유형 공략] 배경(원인)은 반드시 결과보다 앞이에요. 1946년 → 1947년 → 1948년 흐름을 연도별로 나눠 두면 배경 문제가 쉬워져요.'},
+{id:'b808', unit:'t02', kind:'real', source:SB(808),
+ q:'다음 원칙에 대한 학생들의 대화 내용으로 적절하지 않은 것은?',
+ passage:'1. 조선의 민주 독립을 보장한 모스크바 3국 외무 장관 회의의 결정에 의하여 남북을 통한 좌우 합작으로 민주주의 임시 정부를 수립할 것.\n2. 미·소 공동 위원회 속개를 요청하는 공동 성명을 발표할 것.\n3. 몰수, 유조건 몰수, 체감 매상 등으로 토지를 회수하여 농민에게 무상으로 분여할 것.\n4. 친일파, 민족 반역자를 처리할 조례를 본 합작 위원회에서 입법 기구에 제안하여 실시하게 할 것.',
+ choices:['김구는 지지 입장을 표명하였어.','이승만은 모호한 태도를 보였어.','여운형, 박헌영 등이 합의하여 발표하였어.','친일파 처리 문제로 한국 민주당이 반대하였어.','토지 개혁에 대한 입장 차로 좌익 세력이 반대하였어.'],
+ answer:2, hints:['좌우 합작 7원칙이에요.','이 원칙을 발표한 건 좌우 합작 위원회예요.','박헌영(좌익)은 오히려 반대했어요.'],
+ exp:'정답 ③ 좌우 합작 7원칙은 **여운형·김규식** 등의 좌우 합작 위원회가 발표했어요. **박헌영** 등 좌익(조선 공산당)은 무상 몰수·무상 분배, 친일파 즉각 청산을 요구하며 **반대**했어요.\n\n① ○ 김구는 지지\n② ○ 이승만은 모호한 태도\n④ ○ 한국 민주당은 친일파 처벌 문제 등으로 반대\n⑤ ○ 좌익은 토지 개혁 방식(유상 매입)에 반대\n\n[유형 공략] 좌우 합작 = 여운형(중도 좌) + 김규식(중도 우). 극좌(박헌영)·극우(한민당)는 모두 반대했다는 걸 만평 이미지와 함께 기억하세요.'},
+{id:'b809', unit:'t02', kind:'real', source:SB(809),
+ q:'다음 주장을 내세운 인물에 대한 설명으로 옳은 것은?',
+ passage:'나는 좌우 합작의 성공을 믿지 않았다. 그러나 현재는 미국 정책이 공산주의와 합작을 단념하였으므로 캄캄하던 우리의 길은 열렸다. 우리 동포는 한데 뭉치어 임시 입법 의원으로 하여금 총선거법 안을 급속히 제정하게 하여 남북 통일을 위한 남조선 과도 정권을 수립해야 한다.\n- 『동아일보』, 1947. 4. 29. -',
+ choices:['좌우 합작 운동을 이끌었다.','단독 정부 수립을 주장하였다.','5·10 총선거에 참여하지 않았다.','북조선 임시 인민 위원회를 조직하였다.','조선 인민 공화국의 부주석으로 선임되었다.'],
+ answer:1, hints:['‘좌우 합작의 성공을 믿지 않았다’, ‘남조선 과도 정권’ → 누구일까요?','트루먼 독트린 이후 미국에 다녀온 인물이에요.','이승만이에요.'],
+ exp:'정답 ② 트루먼 독트린(1947. 3.) 이후 미국에 다녀온 **이승만**의 연설이에요. 정읍 발언(1946)의 연장선에서 남한만의 정부(남조선 과도 정권) 수립, 즉 **단독 정부 수립**을 주장했어요.\n\n① ✗ 좌우 합작 운동 = 여운형·김규식\n③ ✗ 5·10 총선거에 불참한 건 김구·김규식 등 남북 협상파예요. 이승만은 참여해 당선됐어요.\n④ ✗ 북조선 임시 인민 위원회 = 김일성\n⑤ ✗ 조선 인민 공화국 부주석 = 여운형 (주석으로는 이승만이 이름만 올렸지만 취임을 거부했어요.)\n\n[유형 공략] ‘남쪽만이라도’, ‘남조선 과도 정권’, ‘좌우 합작 불신’ → 이승만. 정읍 발언과 같은 흐름이에요.'},
+{id:'b810', unit:'t02', kind:'real', source:SB(810),
+ q:'다음 연설을 한 인물에 대한 설명으로 옳은 것을 <보기>에서 고른 것은?',
+ passage:'마음속의 38도선이 무너지고야 땅위의 38선도 철폐될 수 있다. …… 나는 통일된 조국을 건설하려다 38도선을 베고 쓰러질지언정, 일신에 구차한 안일을 위하여 단독 정부를 세우는 데는 협력하지 아니하겠다.\n- 삼천만 동포에게 읍고함, 1948. 2. -',
+ bogi:['ㄱ. 유엔 한국 임시 위원단의 입북을 거부하였다.','ㄴ. 좌우 합작 7원칙에 대해 지지 입장을 표명하였다.','ㄷ. 모스크바 3국 외무 장관 회의의 결정을 지지하였다.','ㄹ. 남한 단독 선거에 반대하는 공동 성명을 발표하였다.'],
+ choices:['ㄱ, ㄴ','ㄱ, ㄷ','ㄴ, ㄷ','ㄴ, ㄹ','ㄷ, ㄹ'],
+ answer:3, hints:['「삼천만 동포에게 읍고함」 → 김구예요.','김구는 신탁 통치에 찬성했을까요, 반대했을까요?','입북을 거부한 건 소련(북측)이에요.'],
+ exp:'정답 ④ ㄴ, ㄹ — **김구**의 연설이에요.\n\nㄱ ✗ 유엔 한국 임시 위원단의 입북을 거부한 건 **소련과 북측**이에요.\nㄴ ○ 김구는 좌우 합작 7원칙을 지지했어요.\nㄷ ✗ 김구는 모스크바 회의의 신탁 통치 결정에 **반대**(반탁 운동 주도)했어요.\nㄹ ○ 남북 협상에서 김규식, 김두봉 등과 단독 선거 반대 공동 성명을 발표했어요.\n\n[유형 공략] 김구의 입장 정리: 반탁(○) / 7원칙 지지(○) / 남북 협상(○) / 5·10 총선거 불참.'},
+{id:'b811', unit:'t02', kind:'real', source:SB(811),
+ q:'다음 성명서가 발표된 회의에 대한 설명으로 옳은 것은?',
+ passage:'1. 남과 북에서 외국 군대는 즉시 철수해야 한다.\n2. 외국군 철수 후 남북은 내전과 무질서를 반대한다.\n3. 남북 정당 사회단체 협의회를 소집하여 임시 정부를 수립하고 총선거를 통해 입법 기관을 선출한 다음 헌법을 제정하고 통일 정부를 수립한다.',
+ choices:['미국, 영국, 소련의 대표들이 모였다.','미·소 공동 위원회 개최의 배경이 되었다.','6·25 전쟁 중 정전 협상을 위해 개최되었다.','유엔의 남한만의 단독 선거 결정에 반대하였다.','좌우 진영을 아우르는 7가지 원칙에 합의하였다.'],
+ answer:3, hints:['‘외국 군대 즉시 철수’, ‘남북 정당 사회단체 협의회’ → 어느 회의일까요?','1948년 4월 평양에서 열린 회의예요.','남북 협상은 단독 선거에 반대하려고 열렸어요.'],
+ exp:'정답 ④ 1948년 4월 **남북 협상(남북 연석 회의)**의 공동 성명서예요. 유엔 소총회가 **남한만의 단독 선거**를 결정하자 김구·김규식 등이 이에 반대하며 남북 협상을 추진했어요.\n\n①② ✗ 모스크바 3국 외무 장관 회의에 해당해요.\n③ ✗ 6·25 전쟁은 남북에 각각 정부가 수립된 뒤(1950)에 일어났어요.\n⑤ ✗ 7가지 원칙 = 좌우 합작 7원칙(좌우 합작 위원회)\n\n[유형 공략] ‘외국군 철수 + 통일 정부’ = 남북 협상 공동 성명. ‘미소 공위 속개 + 토지·친일파’ = 좌우 합작 7원칙. 비슷해 보여도 핵심 단어가 달라요.'},
+{id:'b816', unit:'t01', kind:'real', source:SB(816)+' (정답률 40%)',
+ q:'다음 결정을 발표한 회의에 대한 설명으로 옳은 것은?',
+ passage:'1. 한국이 독립하고 민주주의 국가로 발전하는 동시에 가혹한 일제 지배의 잔재를 청산하기 위하여 민주주의 임시 정부를 수립한다.\n2. 한국 민주주의 임시 정부 구성을 도울 적절한 방안을 연구하고 작성하기 위하여 미합중국 관할 구역과 소련 관할 구역의 대표자들로 구성된 공동 위원회를 설치한다. 공동 위원회는 그 제안서를 작성할 때에 한국의 민주적인 정당 및 사회단체들과 협의해야 한다.',
+ choices:['냉전 체제의 형성에 영향을 주었다.','카이로 회담이 개최되는 배경이 되었다.','조선 건국 준비 위원회 결성의 배경이 되었다.','한국에 대한 최대 5년간의 신탁 통치가 결의되었다.','미국과 소련 군대가 한반도에 진주하는 결과를 가져왔다.'],
+ answer:3, hints:['임시 정부 수립 + 미·소 공동 위원회 설치 → 어떤 회의일까요?','모스크바 3국 외무 장관 회의(1945. 12.)예요.','자료에는 안 나왔지만 이 회의에서 함께 결의된 것을 떠올려 보세요.'],
+ exp:'정답 ④ 임시 민주 정부 수립, 미소 공동 위원회 설치 → **모스크바 3국 외무 장관 회의(1945. 12.)** 결정서예요. 이 회의에서 **최대 5년간 4개국 신탁 통치**도 결의됐어요.\n\n① ✗ 냉전 체제는 트루먼 독트린(1947)을 계기로 형성됐어요.\n② ✗ 카이로 회담(1943)은 모스크바 회의보다 앞서요.\n③ ✗ 건준은 광복 직후(1945. 8.) 결성됐어요.\n⑤ ✗ 미소 군대의 진주는 광복 직후 38도선 분할 점령 때예요.\n\n[유형 공략] 정답률 40%인 이유: 자료에 ‘신탁 통치’라는 말이 직접 안 나와요. 결정서의 일부만 주고 나머지 내용을 묻는 고난도 유형이에요. 모스크바 회의 결정 3가지(임시 정부·미소 공위·5년 신탁)는 한 세트로 외우세요.'},
+{id:'b817', unit:'t01', kind:'real', source:SB(817)+' (정답률 40%)',
+ q:'다음 신문 기사가 끼친 영향으로 옳은 것은?',
+ passage:'이번 회의를 계기로 조선 독립 문제가 표면화하지 않을까 하는 관측이 농후해지고 있다. 즉 번즈 미 국무 장관은 출발 당시 소련의 신탁 통치안에 반대하여 즉시 독립을 주장하는 훈령을 받았다고 하며, 삼국 간에 어떠한 협정이 있었는지는 불분명하지만, 미국이 카이로 선언에 따라 조선은 국민 투표로써 그 정부 형태를 결정할 것을 약속한 것에 비해 소련은 남북 양 지역을 일괄한 일국 신탁 통치를 주장하여 38도선에 의한 분할이 계속되는 한 국민 투표는 불가능하다고 하고 있다.\n- 『동아일보』 -',
+ choices:['김규식이 남북 협상을 추진하였다.','조선 인민 공화국 수립이 선포되었다.','한국 독립당이 반탁 운동을 전개하였다.','미국이 한반도 문제를 유엔으로 이관하였다.','한국 민주당이 대한민국 임시 정부 지지를 선언하였다.'],
+ answer:2, hints:['‘소련은 신탁 통치 주장, 미국은 즉시 독립’ → 1945년 12월 동아일보 보도예요.','이 보도로 신탁 통치 소식이 국내에 알려졌어요.','소식을 들은 우익의 반응!'],
+ exp:'정답 ③ 1945년 12월 27일 **동아일보 보도**예요. 신탁 통치 소식이 알려지자 김구의 **한국 독립당** 등 우익 세력이 즉시 **신탁 통치 반대 운동**을 전개했어요. (실제로는 미국이 신탁 통치를 먼저 구상했는데, 동아일보가 사실과 다르게 보도해 반소·반탁 여론을 키웠어요.)\n\n① ✗ 남북 협상(1948)은 단독 선거 결정에 대한 반응이에요.\n② ✗ 조선 인민 공화국(1945. 9.)은 이 보도보다 앞서요.\n④ ✗ 유엔 이관(1947)은 두 차례 미소 공위 결렬 뒤예요.\n⑤ ✗ 한민당의 임시 정부 지지 선언은 조선 인민 공화국에 반대하며 1945년 9월에 했어요.\n\n[유형 공략] 배움책 32쪽 동아일보 지면(1945. 12. 27.)과 연결되는 문제예요. ‘오보 → 반탁 운동 확산’ 흐름을 기억하세요.'},
+{id:'b818', unit:'t01', kind:'real', source:SB(818)+' (정답률 30%)',
+ q:'(가), (나) 운동에 대한 설명으로 옳은 것은?',
+ passage:'(가) (사진) 현수막: ‘신탁 통치 절대 반대’\n(나) (사진) 현수막: ‘3상 결정 절대 지지’',
+ choices:['(가) – 좌익 세력에 의해 주도되었다.','(가) – 한국 독립당과 한국 민주당이 참여하였다.','(나) – 여운형이 암살된 이후 약화되었다.','(나) – 좌우 합작 7원칙의 지지를 선언하였다.','(가), (나) – 미·소 공동 위원회 결렬 이후 전개되었다.'],
+ answer:1, hints:['(가) 반탁 운동, (나) 모스크바 3상 결정 지지 운동이에요.','반탁 운동을 주도한 건 좌익일까요, 우익일까요?','우익 정당 두 개!'],
+ exp:'정답 ② (가) **신탁 통치 반대 운동** – 한국 독립당(김구)과 한국 민주당 등 **우익**이 대대적으로 전개했어요.\n\n① ✗ 반탁 운동은 **우익**이 주도했어요.\n③ ✗ 여운형 암살(1947)과 약화는 **좌우 합작 운동** 이야기예요.\n④ ✗ (나)는 **좌익**이 주도했고, 좌익은 좌우 합작 7원칙에 **반대**했어요.\n⑤ ✗ (가), (나)는 모스크바 회의(1945. 12.) 직후, 미소 공위(1946. 3.)가 **열리기 전**부터 전개됐어요.\n\n[유형 공략] 정답률 30%의 함정: ⑤번처럼 ‘그럴듯한 시기’를 슬쩍 바꾼 선지예요. 반탁·찬탁 운동은 1945년 말~1946년 초, 미소 공위보다 먼저라는 걸 기억하세요.'},
+{id:'b819', unit:'t02', kind:'real', source:SB(819)+' (정답률 20%)',
+ q:'다음 만평을 이해하기 위한 탐구 활동으로 적절한 것을 <보기>에서 고른 것은?',
+ passage:'(만평: 「左右合作(좌우 합작)」 – 가운데 두 사람이 손을 잡으려 하는데, 왼쪽의 ‘극좌’와 오른쪽의 ‘극우’가 각각 뒤에서 허리끈을 잡아당기고 있다.)',
+ bogi:['ㄱ. 친일파 처리에 대한 주장을 조사한다.','ㄴ. 5·10 총선거에 참여한 주요 인물을 파악한다.','ㄷ. 토지 문제에 대한 정치 세력들의 입장을 정리한다.','ㄹ. 평양에서 열린 남북 지도자 연석 회의의 목적을 알아본다.'],
+ choices:['ㄱ, ㄴ','ㄱ, ㄷ','ㄴ, ㄷ','ㄴ, ㄹ','ㄷ, ㄹ'],
+ answer:1, hints:['손을 잡으려는 두 사람은 여운형과 김규식이에요.','좌우 합작 7원칙에서 좌우가 가장 크게 부딪친 문제 두 가지는?','친일파 처리 + 토지 개혁!'],
+ exp:'정답 ② ㄱ, ㄷ — 만평은 **좌우 합작 운동**(여운형·김규식)을 극좌와 극우가 방해하는 모습이에요. 좌우 합작 7원칙 중 **친일파 처리**, **토지 개혁** 문제에서 좌우의 입장이 크게 달랐어요.\n\nㄴ ✗ 좌우 합작 운동은 1947년 여운형 암살로 실패했고, 5·10 총선거(1948)와는 직접 관련이 없어요.\nㄹ ✗ 평양 남북 연석 회의(1948)는 남북 협상이에요.\n\n[유형 공략] 정답률 20% 문제지만 원리는 간단해요. 만평의 주제(좌우 합작)를 먼저 정하고, ‘그 운동을 이해하는 데 직접 필요한 것’만 고르세요. 시기가 다른 사건(5·10, 남북 협상)은 탐구 대상이 아니에요.'},
+{id:'b820', unit:'t02', kind:'real', source:SB(820)+' (정답률 20%)',
+ q:'(가), (나) 사이 시기에 있었던 사실로 옳은 것은?',
+ passage:'(가) 미국과 소련 양측의 의견 대립이 계속되는 가운데 미국 측은 임시 정부 수립 문제에 대해 논의를 중지하고 다른 사안들을 다루자고 제안하였다. 그러나 소련 측은 이를 거부하였고, 미·소 양측의 이견은 끝내 좁혀지지 않았다. 결국 첫 번째 위원회는 휴전 상태에서 결렬되었다.\n(나) 미군정은 김규식을 의장으로 하는 과도적 성격의 입법 기관인 남조선 과도 입법 의원을 조직하였다.',
+ choices:['좌우 합작 7원칙이 발표되었다.','유엔 한국 임시 위원단이 파견되었다.','조선 건국 준비 위원회가 조직되었다.','김구와 김규식이 남북 협상을 추진하였다.','송진우, 김성수 등이 한국 민주당을 결성하였다.'],
+ answer:0, hints:['(가) 1차 미소 공위 결렬(1946. 5.)이에요.','(나) 남조선 과도 입법 의원은 1946년 12월이에요.','1946년 하반기 = 좌우 합작 운동이 한창!'],
+ exp:'정답 ① (가) **1차 미소 공위 결렬(1946. 5.)** ~ (나) **남조선 과도 입법 의원(1946. 12.)** 사이 → **좌우 합작 7원칙 발표(1946. 10.)**\n\n② ✗ 유엔 한국 임시 위원단 파견은 1948년 1월이에요.\n③ ✗ 건준 조직은 1945년 8월이에요.\n④ ✗ 남북 협상은 1948년 4월이에요.\n⑤ ✗ 한국 민주당 결성은 1945년 9월이에요.\n\n[유형 공략] 남조선 과도 입법 의원은 미군정이 7원칙을 근거로 만든 기관이라, ‘7원칙 → 입법 의원’ 순서가 정해져 있어요. 김규식이 의장이었다는 것도 단서예요.'},
+{id:'b822', unit:'t02', kind:'real', source:SB(822)+' (정답률 30%)',
+ q:'다음 두 인물의 공통점으로 옳은 것은?',
+ passage:'(인물 1 사진) “자주독립적 통일 정부를 수립하려는 이때 어찌 개인이나 집단의 사리사욕을 탐하여 국가 민족의 백년대계를 그르칠 수 있으랴?”\n(인물 2 사진) “나는 항상 조선 문제는 조선 사람 스스로 해결해야 한다고 주장해 왔다. 남북 지도자 회의는 잘 진행되었다. …… 지금부터는 조선의 장단에 맞춰 춤을 추겠다.”',
+ choices:['좌우 합작 위원회를 조직하였다.','제헌 국회 의원으로 활동하였다.','통일 정부 수립을 위해 노력하였다.','한국 민주당을 결성하여 주도하였다.','모스크바 3국 외무 장관 회의의 결정을 지지하였다.'],
+ answer:2, hints:['‘자주독립적 통일 정부’, ‘남북 지도자 회의’ → 남북 협상에 간 두 사람이에요.','김구와 김규식이에요.','두 사람 모두 단독 정부에 반대했어요.'],
+ exp:'정답 ③ 두 인물은 **김구**와 **김규식**이에요. 둘 다 남북 협상에 참여하며 **통일 정부 수립**을 위해 노력했어요.\n\n① ✗ 좌우 합작 위원회는 김규식(+여운형)만 해당해요. 김구 ✗\n② ✗ 두 사람 모두 5·10 총선거에 불참해 제헌 국회 의원이 아니었어요.\n④ ✗ 한국 민주당 = 송진우·김성수\n⑤ ✗ 김구는 신탁 통치(모스크바 결정)에 반대했어요.\n\n[유형 공략] ‘공통점’ 문제는 두 사람 모두에게 맞는 것만 정답이에요. 한 명에게만 맞는 선지(①)가 가장 그럴듯한 함정이에요.'},
+{id:'b823', unit:'t02', kind:'real', source:SB(823)+' (정답률 20%)',
+ q:'다음 성명이 발표된 배경으로 옳은 것은?',
+ passage:'인민의 적들은 우리를 보내어, 조국 독립을 위해 싸우고 또한 미국인과 모든 애국인민들을 죽이려는 사악한 집단과 싸우기 위해 자신의 목숨을 바치는 애국적 인민과 싸우도록 우리에게 강요하였다. 모든 동포들이여! 조선 인민의 아들인 우리는 우리 형제를 죽이는 것을 거부하고 제주도 출병을 거부한다. 우리는 조선 인민의 이익과 행복을 위해 싸우는 인민의 진정한 군대가 되려고 봉기하였다. …… 우리 인민과 독립을 위해 끝까지 싸우자.',
+ choices:['미군정이 실시되었다.','6·25 전쟁이 일어났다.','1차 미·소 공동 위원회가 결렬되었다.','유엔 한국 임시 위원단이 파견되었다.','단독 선거에 반대하는 무장봉기가 일어났다.'],
+ answer:4, hints:['‘제주도 출병을 거부한다’ → 어떤 사건일까요?','여수·순천 10·19 사건(1948)이에요.','군대가 진압하러 가야 했던 제주의 사건을 떠올려 보세요.'],
+ exp:'정답 ⑤ ‘제주도 출병 거부’ → **여수·순천 10·19 사건(1948)**의 성명이에요. 그 배경은 제주도에서 **단독 선거에 반대하는 무장봉기**, 즉 **제주 4·3 사건**이에요. 정부가 이를 진압하려고 여수의 군부대에 출동을 명령하자 부대 내 좌익 세력이 봉기했어요.\n\n① ✗ 미군정은 정부 수립과 함께 끝났어요. 여순 사건은 정부 수립 이후예요.\n② ✗ 6·25 전쟁은 1950년, 이후의 일이에요.\n③ ✗ 1차 미소 공위 결렬은 정읍 발언·좌우 합작 운동의 배경이에요.\n④ ✗ 유엔 한국 임시 위원단 파견은 소련의 입북 거부로 이어진 일이에요.\n\n[유형 공략] ‘제주 출병 거부’ 한 구절로 사건을 특정하는 문제예요. 제주 4·3(원인) → 여수·순천 10·19(결과)의 인과 관계를 꼭 기억하세요.'}
+];
+/* ===== 개념 확인 문제 (배움책 31~34쪽 · 교과서 76~83쪽 범위, 김포고 기출 형식) ===== */
+const QCHK = [
+{id:'c01', unit:'t01', kind:'concept',
+ q:'밑줄 친 ‘이 단체’에 대한 설명으로 옳은 것은?',
+ passage:'광복 직후 여운형과 안재홍 등은 치안 유지와 건국 사업을 주도할 ==이 단체==를 조직하였다. 이 단체는 전국에 지부를 두고 치안대를 설치하여 질서를 유지하였다.',
+ choices:['미군정의 지원을 받아 좌우 합작 7원칙을 발표하였다.','미군 진주 소식이 알려지자 조선 인민 공화국 수립을 선포하였다.','대한민국 임시 정부를 지지하고 미군정청과 긴밀한 관계를 맺었다.','모스크바 3국 외상 회의의 결정에 반대하여 반탁 운동을 주도하였다.','유엔 감시하의 총선거에 참여하여 제헌 국회 의원을 다수 배출하였다.'],
+ answer:1, hints:['여운형·안재홍, 치안대 → 조선 건국 준비 위원회예요.','배움책 필기: “건준이 ○○이 되었다”','건준 → 조선 인민 공화국!'],
+ exp:'정답 ② **조선 건국 준비 위원회(건준)**는 북위 38도선 이남에 미군이 진주한다는 소식이 알려지자 **조선 인민 공화국** 수립을 선포하고, 전국 지부를 인민 위원회로 개편했어요.\n\n① ✗ 좌우 합작 7원칙 = 좌우 합작 위원회(여운형·김규식, 1946)\n③ ✗ 임시 정부 지지 + 미군정청과 긴밀 = 한국 민주당(송진우·김성수)\n④ ✗ 반탁 운동 주도 = 김구·이승만 등 우익\n⑤ ✗ 건준은 1945년 활동한 단체라 1948년 5·10 총선거와 관계없어요.\n\n[유형 공략] 여운형이 나오면 시기를 먼저 확인! 1945년 = 건준·조선 인민 공화국 / 1946년 = 좌우 합작 위원회.'},
+{id:'c02', unit:'t01', kind:'concept',
+ q:'광복 직후 미국과 소련의 통치 방식을 비교한 내용으로 옳은 것은?',
+ choices:['미국은 조선 인민 공화국을 남한의 정부로 인정하였다.','소련은 군정청을 설치하여 북한 지역을 직접 통치하였다.','미국은 인민 위원회에 행정권을 넘겨 간접 통치하였다.','미국은 대한민국 임시 정부를 포함한 어떠한 정부 조직도 인정하지 않았다.','소련은 한반도 단독 점령을 막기 위해 38도선 분할 점령을 먼저 제안하였다.'],
+ answer:3, hints:['남한 = 미군정청의 ○○ 통치, 북한 = 인민 위원회를 통한 ○○ 통치','미군정은 임시 정부도, 조선 인민 공화국도 인정하지 않았어요.','38도선 분할은 누가 제안했을까요?'],
+ exp:'정답 ④ 미국은 남한에 **미군정청**을 설치해 **직접 통치**하면서 대한민국 임시 정부와 조선 인민 공화국 등 **어떠한 국가나 정부 조직도 인정하지 않았어요.**\n\n① ✗ 미군정은 조선 인민 공화국을 인정하지 않았어요.\n② ✗ 소련은 인민 위원회에 행정권을 넘기는 **간접 통치**를 했어요.\n③ ✗ 인민 위원회를 통한 간접 통치는 **소련**이에요. (주체 바꾸기 함정)\n⑤ ✗ 38도선 분할 점령은 **미국**이 소련의 한반도 단독 점령을 막으려고 제안했어요.\n\n[유형 공략] 미·소 비교 문제는 ‘주체를 바꿔 놓은 선지’가 대부분이에요. 남=미국=직접, 북=소련=간접(인민 위원회)으로 짝지어 두세요.'},
+{id:'c03', unit:'t01', kind:'concept',
+ q:'다음 사료에 나타난 제안의 배경으로 가장 적절한 것은?',
+ passage:'우리는 38도선을 건의하였다. 물론 소련이 동의하지 않을 경우 미국은 38도선까지 진출할 능력이 없었다. 그러나 우리는 미군 관할 지역 내에 한국의 수도를 포함하는 것이 중요하다고 생각했기 때문에 해당 안을 내놓았다.\n-「미국의 대외 관계」 6 -',
+ choices:['한국의 즉시 독립을 보장하기 위해서였다.','일본군의 재침략에 대비한 방어선을 만들기 위해서였다.','소련의 한반도 단독 점령과 일본 진출을 막기 위해서였다.','유엔 감시하의 남북한 총선거를 준비하기 위해서였다.','좌우 합작 운동을 지원하여 통일 정부를 세우기 위해서였다.'],
+ answer:2, hints:['소련군은 1945년 8월 이미 한반도 북부에 들어와 있었어요.','미국은 소련이 한반도 전체를 차지할까 봐 걱정했어요.','“수도(서울)를 미군 관할에 포함” → 소련 견제!'],
+ exp:'정답 ③ 미국은 **소련의 한반도 단독 점령과 일본 진출을 막으려고** 38도선을 경계로 한 분할 점령을 제안했고, 소련이 이를 받아들였어요.\n\n① ✗ 분할 점령은 즉시 독립과 거리가 멀어요.\n② ✗ 명분은 일본군 무장 해제였지만, 사료의 핵심은 소련 견제예요.\n④ ✗ 유엔 총선거 결의는 1947년이에요.\n⑤ ✗ 좌우 합작 운동은 1946년이에요.\n\n[유형 공략] 사료 문제는 사료 속 ‘이유를 말하는 문장(때문에)’에 밑줄을 치세요. 여기서는 “수도를 미군 관할 내에 포함”이 핵심이에요.'},
+{id:'c04', unit:'t01', kind:'concept',
+ q:'(가), (나) 자료에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?',
+ passage:'(가) 카이로, 포츠담 선언과 국제 헌장으로 세계에 약속한 한국의 독립은 이번 모스크바에서 개최한 3상 회의의 신탁 관리 결의로 물거품이 되었다. 다시 우리 3천만은 영예로운 피로써 자주독립을 획득하지 아니하면 아니 될 단계에 들어섰다.\n-「중앙신문」, 1946. 1. 1.\n(나) 그것이 카이로, 포츠담 양 회담의 구체화라는 점에 역사적 의의가 있는 것이다. …… 즉, ‘적당한 시기’가 ‘최고 5년’으로 되었고, ‘적당한 순서’가 ‘신탁 통치를 거치게’ 된 것이다. 따라서 그것은 소위 배신행위나 기만이 아니요, 어떠한 국제법 위반도 아니다.\n-「조선일보」, 1946. 1. 5.',
+ bogi:['ㄱ. (가)는 김구, 이승만 등 우익 세력의 입장이다.','ㄴ. (나)를 주장한 세력은 처음부터 회의 결정을 지지하였다.','ㄷ. (가), (나)의 대립은 통일 정부 수립의 걸림돌이 되었다.','ㄹ. (가), (나)는 제1차 미소 공동 위원회 결렬 이후에 나타났다.'],
+ choices:['ㄱ, ㄴ','ㄱ, ㄷ','ㄴ, ㄹ','ㄱ, ㄷ, ㄹ','ㄴ, ㄷ, ㄹ'],
+ answer:1, hints:['(가) 반탁 = 우익, (나) 회의 결정 지지 = 좌익이에요.','좌익은 ‘처음부터’ 지지했을까요?','두 신문의 날짜(1946. 1.)와 미소 공위(1946. 3.)를 비교해 보세요.'],
+ exp:'정답 ② ㄱ, ㄷ\n\nㄱ ○ (가)는 신탁 통치 반대 = 김구·이승만 등 **우익**\nㄴ ✗ 좌익은 **처음에는 반대**했다가 회의 결정에 대한 총체적 지지로 입장을 바꿨어요. ‘처음부터’가 함정!\nㄷ ○ 좌우 대립이 심해져 통일 정부 수립에 걸림돌이 되었어요.\nㄹ ✗ 두 신문은 1946년 1월, 제1차 미소 공위는 1946년 3월에 열렸어요. 결렬 ‘이후’가 아니라 ‘이전’이에요.\n\n[유형 공략] 자료에 날짜가 있으면 꼭 활용하세요. 날짜 하나로 ㄹ처럼 ‘시기 함정’을 지울 수 있어요.'},
+{id:'c05', unit:'t01', kind:'concept',
+ q:'모스크바 3국 외상 회의(1945. 12.)에 대한 설명으로 옳지 않은 것은?',
+ choices:['미국, 영국, 소련의 외무 장관이 참석하였다.','한반도에 민주주의 임시 정부를 수립하기로 하였다.','임시 정부 수립을 돕기 위한 미소 공동 위원회 구성을 결정하였다.','최고 5년간 4개국에 의한 신탁 통치를 실시하기로 하였다.','유엔 감시하에 인구 비례에 의한 남북한 총선거 실시를 결정하였다.'],
+ answer:4, hints:['‘옳지 않은 것’을 찾아요.','유엔이 등장하는 건 언제부터일까요?','유엔 총회 결의는 1947년 11월이에요.'],
+ exp:'정답 ⑤ 유엔 감시하 인구 비례 남북한 총선거는 **유엔 총회(1947. 11.)**의 결의예요. 모스크바 회의 때는 유엔이 등장하지 않아요.\n\n① ○ 미·영·소 3국 (중국 ✗)\n② ○ 민주주의 임시 정부 수립\n③ ○ 미소 공동 위원회 구성\n④ ○ 최고 5년간 신탁 통치 (미·영·소·중 4개국)\n\n[유형 공략] ‘3국 회의, 4개국 신탁’ 숫자를 헷갈리지 말고, 유엔은 2차 미소 공위 결렬(1947) 이후에 등장한다는 것을 기억하세요.'},
+{id:'c06', unit:'t02', kind:'concept',
+ q:'제1차 미소 공동 위원회(1946. 3.)가 무기한 휴회된 이유로 가장 적절한 것은?',
+ choices:['남한에서 좌우 합작 운동이 실패하였기 때문이다.','유엔이 한반도 문제를 미국에 넘겼기 때문이다.','소련이 유엔 한국 임시 위원단의 입북을 거부하였기 때문이다.','김구와 김규식이 남북 협상을 추진하며 반대하였기 때문이다.','협의 대상 단체의 범위를 두고 미국과 소련이 대립하였기 때문이다.'],
+ answer:4, hints:['미소 공위는 임시 정부 수립을 위해 ‘누구와 협의할지’를 정해야 했어요.','소련: 모스크바 결정 반대 세력(반탁 세력)은 빼야 한다.','미국: 모든 단체를 참여시켜야 한다.'],
+ exp:'정답 ⑤ 소련은 **모스크바 3국 외상 회의 결정에 반대하는 세력(반탁 세력)은 배제**해야 한다고 했고, 미국은 **모든 단체를 참여**시켜야 한다고 주장했어요. 협의 대상을 두고 대립해 무기한 휴회됐어요.\n\n① ✗ 좌우 합작 운동은 1차 미소 공위 휴회 ‘이후’ 시작됐어요.\n② ✗ 오히려 미국이 한반도 문제를 유엔에 넘겼어요(1947).\n③ ✗ 입북 거부는 1948년 1월이에요.\n④ ✗ 남북 협상은 1948년 4월이에요.\n\n[유형 공략] 원인 문제는 ‘결과보다 먼저 일어난 일’이어야 해요. ①③④는 모두 뒤의 일이라 원인이 될 수 없어요.'},
+{id:'c07', unit:'t02', kind:'concept',
+ q:'다음 발언이 나온 이후의 사실로 옳은 것만을 <보기>에서 있는 대로 고른 것은?',
+ passage:'이제 우리는 무기 휴회된 미소 공동 위원회가 다시 열릴 기색도 보이지 않으며, 통일 정부를 고대하나 여의찮게 되었다. 우리는 남방만이라도 임시 정부 혹은 위원회 같은 것을 조직하여 38도선 이북에서 소련이 물러나도록 세계 여론에 호소해야 할 것이니, 여러분도 결심해야 할 것이다.\n-「서울신문」, 1946. 6. 5.',
+ bogi:['ㄱ. 미군정이 남한을 직접 통치하기 시작하였다.','ㄴ. 좌우 합작 위원회가 좌우 합작 7원칙을 발표하였다.','ㄷ. 미국이 한반도 문제를 유엔 총회에 상정하였다.','ㄹ. 송진우, 김성수 등이 한국 민주당을 결성하였다.'],
+ choices:['ㄱ, ㄴ','ㄱ, ㄹ','ㄴ, ㄷ','ㄴ, ㄹ','ㄷ, ㄹ'],
+ answer:2, hints:['자료는 이승만의 정읍 발언(1946. 6.)이에요.','1946년 6월 ‘이후’를 찾아요.','ㄱ, ㄹ은 1945년의 일이에요.'],
+ exp:'정답 ③ ㄴ, ㄷ — 이승만의 **정읍 발언(1946. 6.)** 이후\n\nㄱ ✗ 미군정은 1945년 9월부터 실시됐어요.\nㄴ ○ 좌우 합작 7원칙(1946. 10.)\nㄷ ○ 한반도 문제 유엔 상정(1947)\nㄹ ✗ 한국 민주당 결성은 1945년 9월이에요.\n\n[유형 공략] 1945년(광복·군정·정당 결성) / 1946년(미소 공위·정읍 발언·좌우 합작) / 1947년(2차 미소 공위·유엔 상정) / 1948년(위원단·남북 협상·4·3·5·10·정부 수립) 이렇게 연도별 칸을 머릿속에 만들어 두세요.'},
+{id:'c08', unit:'t02', kind:'concept',
+ q:'다음 원칙을 발표한 단체에 대한 설명으로 옳은 것은?',
+ passage:'1. 모스크바 3국 외상 회의의 결정에 따라 남북을 통한 좌우 합작으로 민주주의 임시 정부를 수립한다.\n2. 미소 공동 위원회의 속개를 요청하는 공동 성명을 발표한다.\n3. 토지 개혁은 몰수, 유조건 몰수, 체감 매상 등으로 토지를 농민에게 무상으로 분여하여 적정 처리하고, 중요 산업을 국유화한다.',
+ choices:['김구와 김규식이 평양에 가서 결성하였다.','여운형이 암살된 이후 본격적으로 활동하였다.','미군정의 지원을 받았으나 결국 지원이 철회되었다.','신탁 통치 반대를 최우선 과제로 내세운 우익 단체였다.','조선 공산당과 한국 민주당의 적극적인 지지를 받았다.'],
+ answer:2, hints:['좌우 합작 7원칙 → 좌우 합작 위원회예요.','배움책: “냉전의 심화로 ○○○의 지원 철회”','미군정!'],
+ exp:'정답 ③ **좌우 합작 위원회**는 처음에 **미군정의 지원**을 받았지만, 냉전이 심해지면서 **미군정의 지원 철회**, 여운형 암살(1947) 등으로 실패했어요.\n\n① ✗ 김구·김규식의 평양행은 남북 협상(1948)이에요.\n② ✗ 여운형 암살(1947)로 좌우 합작 운동은 사실상 끝났어요.\n④ ✗ 7원칙 1조가 ‘모스크바 결정에 따라’라고 하듯 반탁이 최우선인 우익 단체가 아니에요. 중도 세력 중심이에요.\n⑤ ✗ 조선 공산당, 한국 민주당 모두 반대했어요.\n\n[유형 공략] 좌우 합작 운동의 실패 원인 3가지(좌우 의견 충돌, 미군정 지원 철회, 여운형 암살)를 세트로 외우세요.'},
+{id:'c09', unit:'t02', kind:'concept',
+ q:'(가)~(마)를 일어난 순서대로 옳게 나열한 것은?',
+ passage:'(가) 유엔 소총회에서 선거가 가능한 지역에서의 총선거 실시를 결정하였다.\n(나) 유엔 총회에서 인구 비례에 의한 남북한 총선거 실시를 결의하였다.\n(다) 제2차 미소 공동 위원회가 성과 없이 끝났다.\n(라) 유엔 한국 임시 위원단이 파견되었으나 소련이 입북을 거부하였다.\n(마) 김구·김규식이 평양에서 열린 남북 연석 회의에 참석하였다.',
+ choices:['(나) - (다) - (라) - (가) - (마)','(다) - (나) - (라) - (가) - (마)','(다) - (나) - (가) - (라) - (마)','(다) - (라) - (나) - (가) - (마)','(나) - (라) - (다) - (마) - (가)'],
+ answer:1, hints:['미국이 유엔에 넘긴 이유가 맨 앞이에요.','총회(1947. 11.) → 위원단(1948. 1.) → 소총회 순이에요.','소총회 결정 → 남북 협상(1948. 4.)!'],
+ exp:'정답 ② (다) 2차 미소 공위 성과 부진(1947) → (나) 유엔 총회 결의(1947. 11.) → (라) 유엔 한국 임시 위원단 파견·소련 입북 거부(1948. 1.) → (가) 유엔 소총회 결정(1948. 2.) → (마) 남북 협상(1948. 4.)\n\n[유형 공략] 이 흐름은 ‘원인 → 결과’로 이어져 있어서 외우기 쉬워요.\n공위 실패 → 유엔으로! → 총회는 남북 총선거 → 소련이 거부 → 소총회는 남한만 → 단독 선거 반대해 남북 협상'},
+{id:'c10', unit:'t02', kind:'concept',
+ q:'다음 연설을 한 인물에 대한 설명으로 옳은 것은?',
+ passage:'마음속의 38도선이 무너지고야 땅 위의 38도선도 철폐될 수 있다. 내가 불초하나 일생을 독립운동에 희생하였다. 내 나이 일흔셋이니 나에게 남은 것은 오늘내일하는 여생이 있을 뿐이다. …… 나는 통일된 조국을 건설하려다가 38도선을 베고 쓰러질지언정 일신에 구차한 안일을 취하여 단독정부를 세우는 데는 협력하지 않겠다.\n-「경향신문」, 1948. 2. 11.',
+ choices:['정읍에서 남한만의 정부 수립을 주장하였다.','미군정의 지원을 받아 좌우 합작 위원회를 이끌었다.','5·10 총선거에 참여하여 제헌 국회 의장이 되었다.','모스크바 3국 외상 회의의 결정을 총체적으로 지지하였다.','남북 협상을 위해 김규식과 함께 평양을 방문하였다.'],
+ answer:4, hints:['「삼천만 동포에게 눈물로 고함」의 주인공이에요.','김구예요.','배움책 34쪽 사진: 38도선을 넘는 ○○ 일행(1948. 4.)'],
+ exp:'정답 ⑤ **김구**는 단독 정부 수립에 반대하며 1948년 4월 **김규식과 함께 평양**의 남북 연석 회의에 참석했어요.\n\n① ✗ 정읍 발언 = 이승만\n② ✗ 좌우 합작 위원회 = 여운형·김규식 (김구는 7원칙 지지만 표명)\n③ ✗ 김구는 5·10 총선거에 **불참**했어요. 제헌 국회 의장은 이승만이었어요.\n④ ✗ 김구는 **반탁 운동**을 주도했어요. 총체적 지지는 좌익의 입장이에요.\n\n[유형 공략] 김구는 ‘반탁·남북 협상·5·10 불참’, 이승만은 ‘반탁·정읍 발언·5·10 참여’. 반탁까지는 같고 그 뒤가 갈린다는 게 포인트예요.'},
+{id:'c11', unit:'t02', kind:'concept',
+ q:'다음 사건에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?',
+ passage:'1947년 제주도에서 3·1절 기념행사 중 군중과 경찰 사이에 충돌이 벌어졌고, 이때 경찰의 발포로 사상자가 발생하였다. …… 1948년 제주도의 좌익 세력과 일부 주민은 ==단독 정부 수립 반대==를 내세우며 무장봉기하였다.',
+ bogi:['ㄱ. 이 사건으로 제주도 일부 선거구에서 5·10 총선거가 제대로 치러지지 못하였다.','ㄴ. 이 사건의 잔여 세력 진압에 동원되던 군대 내 좌익 세력이 여수·순천 지역을 장악하였다.','ㄷ. 진압 과정에서 군인과 경찰만 희생되었을 뿐 민간인 피해는 없었다.','ㄹ. 2000년 진상 규명과 희생자 명예 회복을 위한 특별법이 제정되었다.'],
+ choices:['ㄱ, ㄷ','ㄴ, ㄹ','ㄱ, ㄴ, ㄷ','ㄱ, ㄴ, ㄹ','ㄴ, ㄷ, ㄹ'],
+ answer:3, hints:['제주 4·3 사건이에요.','진압 과정에서 다수의 민간인이 희생됐어요.','교과서 82쪽: 2000년 특별법 → 2003년 정부 사과'],
+ exp:'정답 ④ ㄱ, ㄴ, ㄹ — **제주 4·3 사건**\n\nㄱ ○ 제주도 2개 선거구는 5·10 총선거가 무효 처리됐어요.\nㄴ ○ 정부가 제주 진압을 위해 여수 주둔 부대에 출동을 명령하자, 군대 내 좌익 세력이 거부하고 여수·순천을 장악했어요(여수·순천 10·19 사건).\nㄷ ✗ 진압 과정에서 **다수의 민간인**이 희생됐어요(2만 5천~3만 명 추정).\nㄹ ○ 2000년 특별법 제정 → 2003년 정부 공식 사과 → 2021년 법 전부 개정(보상)\n\n[유형 공략] 제주 4·3은 ‘1947년 3·1절 충돌(시작) → 1948년 4·3 무장봉기 → 5·10 선거 차질 → 여순 사건으로 연결 → 2000년 특별법’ 순서로 정리하세요.'},
+{id:'c12', unit:'t03', kind:'concept',
+ q:'5·10 총선거에 대한 설명으로 옳지 않은 것은?',
+ choices:['우리나라 최초의 보통 선거였다.','만 21세 이상의 모든 국민에게 투표권이 주어졌다.','김구, 김규식 등 남북 협상 세력은 선거에 참여하지 않았다.','제주도의 일부 선거구는 4·3 사건으로 선거가 무효 처리되었다.','선거로 뽑힌 국회 의원들이 국민 투표를 거쳐 대통령을 직접 선출하였다.'],
+ answer:4, hints:['제헌 헌법에서 대통령은 누가 뽑았을까요?','국민 직선이 아니었어요.','국회에서 간선!'],
+ exp:'정답 ⑤ 제헌 헌법은 **국회에서 대통령을 선출**하는 간선제였어요. ‘국민 투표’, ‘직접 선출’은 틀린 말이에요.\n\n① ○ 최초의 보통 선거(보통·평등·직접·비밀)\n② ○ 만 21세 이상 모든 국민\n③ ○ 남북 협상 세력은 불참, 좌익은 파업·시위로 반대\n④ ○ 제주도 2개 선거구 무효 → 198명 선출\n\n[유형 공략] 5·10 총선거는 ‘국회 의원’을 뽑은 선거예요. 대통령은 그 국회가 뽑았어요(1차 개헌인 발췌 개헌(1952)에서 직선제로 바뀜).'},
+{id:'c13', unit:'t03', kind:'concept',
+ q:'밑줄 친 ‘헌법’에 대한 설명으로 옳은 것은?',
+ passage:'제헌 국회는 국호를 ‘대한민국’으로 정하고, 1948년 7월 17일 ==헌법==을 공포하였다. 이후 국회는 이승만을 대통령으로, 이시영을 부통령으로 선출하였다.',
+ choices:['대통령의 임기를 6년으로 정하였다.','국민이 직접 대통령을 선출하도록 하였다.','내각 책임제와 양원제 국회를 규정하였다.','3·1 운동으로 건립된 대한민국을 계승함을 밝혔다.','대통령에게 긴급 조치권과 국회 해산권을 부여하였다.'],
+ answer:3, hints:['제헌 헌법이에요.','교과서 83쪽: “3·1 운동으로 건립된 대한민국을 재건한 민주 공화국”','임시 정부 계승!'],
+ exp:'정답 ④ **제헌 헌법**은 대한민국이 **3·1 운동으로 건립된 대한민국(임시 정부)을 재건(계승)**한 민주 공화국임을 밝혔어요. 삼권 분립, 대통령 중심제, 국회에서 대통령 선출(간선)이 특징이에요.\n\n① ✗ 임기 6년 = 유신 헌법(1972)\n② ✗ 제헌 헌법은 국회 간선이에요.\n③ ✗ 내각 책임제·양원제 = 3차 개헌(1960)\n⑤ ✗ 긴급 조치권·국회 해산권 = 유신 헌법\n\n[유형 공략] 헌법 문제는 ‘선출 방식 + 임기 + 특이 권한’으로 판별하세요. 제헌 헌법 = 국회 간선, 임기 4년, 대통령 중심제.'},
+{id:'c14', unit:'t01', kind:'concept',
+ q:'다음 연표의 (가) 시기에 있었던 사실로 옳은 것은?',
+ tl:['8·15 광복','모스크바 3국 외상 회의','제1차 미소 공동 위원회'],
+ passage:'※ (가) = 8·15 광복 ~ 모스크바 3국 외상 회의, (나) = 모스크바 3국 외상 회의 ~ 제1차 미소 공동 위원회',
+ choices:['이승만이 정읍 발언을 하였다.','좌우 합작 7원칙이 발표되었다.','건준이 조선 인민 공화국 수립을 선포하였다.','유엔 한국 임시 위원단이 한국에 파견되었다.','좌익 세력이 회의 결정에 대한 총체적 지지를 선언하였다.'],
+ answer:2, hints:['(가)는 1945년 8월~12월이에요.','모스크바 회의보다 ‘앞’의 일을 찾아요.','1945년 9월의 일!'],
+ exp:'정답 ③ (가) = 1945. 8. ~ 1945. 12. → **건준의 조선 인민 공화국 수립 선포(1945. 9.)**\n\n① ✗ 정읍 발언(1946. 6.) – 1차 미소 공위 이후\n② ✗ 좌우 합작 7원칙(1946. 10.) – 1차 미소 공위 이후\n④ ✗ 유엔 한국 임시 위원단(1948. 1.)\n⑤ ✗ 좌익의 ‘총체적 지지’는 모스크바 회의 결정이 알려진 **이후**(1946. 1.)이므로 (나) 시기예요.\n\n[유형 공략] ⑤가 가장 헷갈리는 함정이에요. 회의 결정을 ‘지지’하려면 회의가 먼저 열렸어야 하니 당연히 (가)가 아니에요.'},
+{id:'c15', unit:'t01', kind:'concept',
+ q:'다음 대화의 (가)에 들어갈 내용으로 가장 적절한 것은?',
+ passage:'학생 1: 냉전이 시작되자 동아시아에도 큰 변화가 있었어.\n학생 2: 맞아. 중국에서는 국공 내전 끝에 1949년에 중화 인민 공화국이 수립되었지.\n학생 3: 그래서 미국은 (가)',
+ choices:['일본을 공산주의 확대를 막는 반공 거점으로 삼으려 하였어.','소련과 함께 코민포름을 만들어 동유럽을 지원하였어.','바르샤바 조약 기구를 조직하여 공산권과 동맹을 맺었어.','한반도에서 미군을 모두 철수시키고 중국을 지원하였어.','카이로 회담을 열어 한국의 독립을 처음으로 약속하였어.'],
+ answer:0, hints:['중국이 공산화되자 미국은 아시아에서 새로운 거점이 필요했어요.','배움책 31쪽 (3)-③을 떠올려 보세요.','일본!'],
+ exp:'정답 ① 중국이 공산화되자 미국은 **일본을 반공 거점**으로 삼아 공산주의 확대를 막으려 했어요. 그래서 샌프란시스코 강화 조약(1951)으로 일본의 주권을 회복시켰어요.\n\n② ✗ 코민포름은 **소련**이 만든 공산당 정보국이에요.\n③ ✗ 바르샤바 조약 기구는 **소련**과 동유럽의 군사 동맹이에요. 미국은 NATO!\n④ ✗ 미국은 중국 공산당과 대립했어요.\n⑤ ✗ 카이로 회담은 1943년, 냉전 이전이에요.\n\n[유형 공략] 냉전 기구는 진영별로 나누어 외우세요. 미국: 트루먼 독트린·마셜 플랜·NATO / 소련: 코민포름·코메콘·바르샤바 조약 기구.'},
+{id:'c16', unit:'t01', kind:'concept',
+ q:'광복 이후 정치 세력과 그 활동을 바르게 연결한 것은?',
+ choices:['박헌영 – 독립 촉성 중앙 협의회를 조직하였다.','이승만 – 한국 독립당을 중심으로 활동하였다.','송진우·김성수 – 한국 민주당을 결성하였다.','김구 – 조선 건국 준비 위원회를 이끌었다.','여운형 – 미군정청과 긴밀한 관계를 맺고 임시 정부 지지를 선언하였다.'],
+ answer:2, hints:['배움책 31쪽 (3) 광복 이후 여러 정치 세력','한국 민주당(송진우·김성수), 독립 촉성 중앙 협의회(이승만), 한국 독립당(김구)','필기: “이승만이 독촉 만들었다”'],
+ exp:'정답 ③ **한국 민주당**은 송진우·김성수 등이 결성했어요.\n\n① ✗ 독립 촉성 중앙 협의회 = **이승만** (박헌영은 조선 공산당)\n② ✗ 한국 독립당 = **김구**\n④ ✗ 조선 건국 준비 위원회 = **여운형·안재홍**\n⑤ ✗ 미군정청과 긴밀, 임시 정부 지지 = **한국 민주당**\n\n[유형 공략] 배움책 필기 그대로! “독촉 = 이승만, 한독 = 김구, 한민 = 송진우·김성수, 건준 = 여운형”'},
+{id:'c17', unit:'t03', kind:'concept',
+ q:'(가)~(라) 사건을 일어난 순서대로 옳게 나열한 것은?',
+ passage:'(가) 제헌 국회가 이승만을 대통령으로 선출하였다.\n(나) 여수 주둔 군대 내 좌익 세력이 제주도 출동을 거부하였다.\n(다) 제주도에서 단독 정부 수립 반대를 내세운 무장봉기가 일어났다.\n(라) 우리나라 최초의 보통 선거로 국회 의원 198명을 선출하였다.',
+ choices:['(다) - (라) - (가) - (나)','(다) - (가) - (라) - (나)','(라) - (다) - (가) - (나)','(라) - (가) - (다) - (나)','(다) - (라) - (나) - (가)'],
+ answer:0, hints:['제주 4·3(1948. 4.)과 5·10 총선거(1948. 5.) 중 무엇이 먼저일까요?','대통령 선출(1948. 7.)은 국회가 생긴 다음이에요.','여순 사건은 정부 수립 ‘이후’(1948. 10.)!'],
+ exp:'정답 ① (다) 제주 4·3 사건(1948. 4. 3.) → (라) 5·10 총선거(1948. 5. 10.) → (가) 국회의 대통령 선출(1948. 7.) → (나) 여수·순천 10·19 사건(1948. 10.)\n\n[유형 공략] 1948년은 한 해에 사건이 몰려 있어서 날짜까지 외우는 게 좋아요.\n1월 위원단 → 2월 소총회·김구 연설 → 4월 4·3, 남북 협상 → 5월 5·10 → 7월 헌법·대통령 → 8월 15일 정부 수립 → 9월 9일 북한 정권 → 10월 여순 → 12월 유엔 승인'},
+{id:'c18', unit:'t03', kind:'concept',
+ q:'다음 결의안에 대한 설명으로 옳은 것은?',
+ passage:'유엔 한국 임시 위원단이 총선거를 감시하고 협의할 수 있었던 남한 지역에서 효과적인 통제 및 관할권을 보유하는 합법 정부가 수립되었으며 …… 이 정부는 선거가 가능하였던 한반도 내에서 유일한 합법 정부임을 승인한다.\n- 유엔 총회 결의 제195(III)호, 1948. 12. -',
+ choices:['대한민국 정부 수립 이전에 채택되었다.','남북한 총선거 실시를 처음으로 결의한 문서이다.','대한민국 정부가 국제 사회의 승인을 받는 계기가 되었다.','소련의 요구로 북한 정부를 함께 승인하였다.','모스크바 3국 외상 회의의 결정을 그대로 따른 것이다.'],
+ answer:2, hints:['1948년 12월이면 정부 수립(8. 15.) 이후예요.','교과서 83쪽: “이후 대한민국은 여러 나라로부터 승인을 받아…”','국제 사회의 일원!'],
+ exp:'정답 ③ 1948년 12월 유엔 총회는 대한민국 정부를 선거가 가능한 지역에서 수립된 **유일한 합법 정부**로 승인했고, 이후 대한민국은 여러 나라의 승인을 받아 **국제 사회의 일원**이 되었어요.\n\n① ✗ 정부 수립(1948. 8. 15.) **이후**예요.\n② ✗ 남북한 총선거 결의는 1947년 11월 유엔 총회예요.\n④ ✗ 남한 지역의 정부만 승인했어요.\n⑤ ✗ 모스크바 결정(신탁 통치)과는 다른 유엔 차원의 결의예요.\n\n[유형 공략] 유엔 결의 3단계: 1947. 11. 남북 총선거 결의 → 1948. 2. 소총회 남한 선거 → 1948. 12. 대한민국 정부 승인.'}
+];
+
+/* ===== 키워드 세트 ===== */
+const KSETS = [
+{id:'k1', name:'광복 직후 정치 세력', unit:'t01', cards:[
+ {id:'k1_1', term:'조선 건국 준비 위원회', def:'광복 직후 여운형·안재홍 등이 조직, 전국에 지부·치안대 설치'},
+ {id:'k1_2', term:'조선 인민 공화국', def:'미군 진주 소식에 건준이 수립을 선포, 지부를 인민 위원회로 개편'},
+ {id:'k1_3', term:'한국 민주당', def:'송진우·김성수, 임시 정부 지지 선언, 미군정청과 긴밀'},
+ {id:'k1_4', term:'독립 촉성 중앙 협의회', def:'미국에서 귀국한 이승만이 조직'},
+ {id:'k1_5', term:'한국 독립당', def:'김구 중심, 임시 정부를 중심으로 각 정파 통합 시도'},
+ {id:'k1_6', term:'조선 건국 동맹', def:'1944년 여운형이 조직한 비밀 결사, 건준의 모체'},
+ {id:'k1_7', term:'남조선 노동당(남로당)', def:'박헌영 등 좌익 세력이 결성'},
+ {id:'k1_8', term:'인민 위원회', def:'소련이 행정권을 넘긴 북한의 기구(간접 통치)'}
+]},
+{id:'k2', name:'냉전과 신탁 통치', unit:'t01', cards:[
+ {id:'k2_1', term:'트루먼 독트린', def:'1947년 미국이 공산주의 팽창 저지를 선언 → 냉전 체제 형성'},
+ {id:'k2_2', term:'마셜 플랜', def:'미국의 서유럽 경제 원조 계획'},
+ {id:'k2_3', term:'코민포름', def:'소련이 설립한 공산당 정보국'},
+ {id:'k2_4', term:'코메콘', def:'소련 중심의 동유럽 경제 상호 원조 회의'},
+ {id:'k2_5', term:'북대서양 조약 기구(NATO)', def:'미국·서유럽의 군사 동맹'},
+ {id:'k2_6', term:'바르샤바 조약 기구', def:'소련·동유럽의 군사 동맹'},
+ {id:'k2_7', term:'중화 인민 공화국', def:'제2차 국공 내전에서 공산당이 승리해 1949년 수립'},
+ {id:'k2_8', term:'샌프란시스코 강화 조약', def:'1951년, 미국 주도로 일본의 주권 회복 → 반공 거점화'},
+ {id:'k2_9', term:'38도선 분할 점령', def:'미국이 소련의 한반도 단독 점령을 막으려고 제안'},
+ {id:'k2_10', term:'미군정', def:'남한을 직접 통치, 어떤 정부 조직도 인정하지 않음'},
+ {id:'k2_11', term:'모스크바 3국 외상 회의', def:'1945. 12. 미·영·소, 임시 정부 수립·미소 공위·최고 5년 신탁 통치 결정'},
+ {id:'k2_12', term:'반탁 운동', def:'김구·이승만 등 우익이 주도한 신탁 통치 반대 운동'},
+ {id:'k2_13', term:'총체적 지지', def:'좌익이 처음엔 반대하다가 바꾼 모스크바 회의 결정에 대한 입장'}
+]},
+{id:'k3', name:'통일 정부 수립 운동', unit:'t02', cards:[
+ {id:'k3_1', term:'제1차 미소 공동 위원회', def:'1946. 3. 협의 대상 단체를 두고 미·소 대립 → 무기한 휴회'},
+ {id:'k3_2', term:'정읍 발언', def:'1946. 6. 이승만, 남방만이라도 임시 정부 수립 주장'},
+ {id:'k3_3', term:'좌우 합작 위원회', def:'여운형·김규식 등 중도 세력, 미군정의 지원'},
+ {id:'k3_4', term:'좌우 합작 7원칙', def:'1946. 10. 발표, 토지 무상 분여·친일파 처리 조례 등'},
+ {id:'k3_5', term:'남조선 과도 입법 의원', def:'7원칙을 근거로 미군정이 만든 입법 기관, 의장 김규식'},
+ {id:'k3_6', term:'유엔 한국 임시 위원단', def:'1948. 1. 파견, 소련이 입북 거부'},
+ {id:'k3_7', term:'유엔 소총회', def:'선거가 가능한 지역(남한)에서 총선거 실시 결정'},
+ {id:'k3_8', term:'남북 협상', def:'1948. 4. 김구·김규식, 평양 남북 연석 회의, 단독 정부 반대·외국군 철수'},
+ {id:'k3_9', term:'삼천만 동포에게 읍고함', def:'1948. 2. 김구, 38도선을 베고 쓰러질지언정 단독 정부에 협력 안 해'},
+ {id:'k3_10', term:'제주 4·3 사건', def:'1948. 단독 정부 반대 무장봉기, 진압 중 다수 민간인 희생'},
+ {id:'k3_11', term:'여수·순천 10·19 사건', def:'1948. 군대 내 좌익 세력이 제주 출동 거부, 여수·순천 장악'},
+ {id:'k3_12', term:'5·10 총선거', def:'1948. 최초의 보통 선거, 만 21세 이상, 제헌 국회 의원 198명'},
+ {id:'k3_13', term:'제헌 헌법', def:'1948. 7. 17. 공포, 3·1 운동으로 건립된 대한민국 계승, 국회 간선'},
+ {id:'k3_14', term:'대한민국 정부 수립', def:'1948. 8. 15. 대통령 이승만, 부통령 이시영'}
+]},
+{id:'k4', name:'연도 · 날짜', unit:'', cards:[
+ {id:'k4_1', term:'1945. 8. 15.', def:'8·15 광복'},
+ {id:'k4_2', term:'1945. 9.', def:'조선 인민 공화국 수립 선포, 미군정 실시'},
+ {id:'k4_3', term:'1945. 12.', def:'모스크바 3국 외상 회의'},
+ {id:'k4_4', term:'1946. 3.', def:'제1차 미소 공동 위원회 개최'},
+ {id:'k4_5', term:'1946. 6.', def:'이승만의 정읍 발언'},
+ {id:'k4_6', term:'1946. 10.', def:'좌우 합작 7원칙 발표'},
+ {id:'k4_7', term:'1947', def:'트루먼 독트린, 2차 미소 공위 결렬, 여운형 암살'},
+ {id:'k4_8', term:'1947. 11.', def:'유엔 총회, 인구 비례 남북한 총선거 결의'},
+ {id:'k4_9', term:'1948. 1.', def:'유엔 한국 임시 위원단 파견'},
+ {id:'k4_10', term:'1948. 4.', def:'남북 협상(남북 연석 회의), 제주 4·3 무장봉기'},
+ {id:'k4_11', term:'1948. 7. 17.', def:'제헌 헌법 공포'},
+ {id:'k4_12', term:'1948. 8. 15.', def:'대한민국 정부 수립'},
+ {id:'k4_13', term:'1948. 10.', def:'여수·순천 10·19 사건'},
+ {id:'k4_14', term:'1949', def:'중화 인민 공화국 수립'}
+]}
+];
+
+/* ===== 연표 (배움책·교과서·문제집에 나온 것만) ===== */
+const TLINE = [
+ {key:1943.11, year:'1943. 11.', x:'카이로 회담 – 한국의 독립을 처음 약속', unit:'t01', src:'book'},
+ {key:1945.07, year:'1945. 7.', x:'포츠담 선언', unit:'t01', src:'book'},
+ {key:1945.0815, year:'1945. 8. 15.', x:'**8·15 광복** → 조선 건국 준비 위원회 조직(여운형·안재홍)', unit:'t01', src:'book'},
+ {key:1945.09, year:'1945. 9.', x:'**조선 인민 공화국** 수립 선포, 한국 민주당 결성, 미군정 실시(직접 통치)', unit:'t01', src:'book'},
+ {key:1945.10, year:'1945. 10.~11.', x:'이승만 귀국(독립 촉성 중앙 협의회), 김구 등 임시 정부 요인 개인 자격 귀국', unit:'t01', src:'book'},
+ {key:1945.12, year:'1945. 12.', x:'**모스크바 3국 외상 회의** – 임시 정부 수립, 미소 공위, 최고 5년 신탁 통치 → 반탁·찬탁 대립', unit:'t01', src:'book'},
+ {key:1946.03, year:'1946. 3.', x:'**제1차 미소 공동 위원회** → 협의 대상 대립, 무기한 휴회(5월)', unit:'t02', src:'book'},
+ {key:1946.06, year:'1946. 6.', x:'이승만의 **정읍 발언** – 남한만의 정부 주장', unit:'t02', src:'book'},
+ {key:1946.07, year:'1946. 7.', x:'좌우 합작 위원회 결성(여운형·김규식, 미군정 지원)', unit:'t02', src:'book'},
+ {key:1946.10, year:'1946. 10. 7.', x:'**좌우 합작 7원칙** 발표', unit:'t02', src:'book'},
+ {key:1946.12, year:'1946. 12.', x:'남조선 과도 입법 의원 개원(의장 김규식)', unit:'t02', src:'book'},
+ {key:1947.03, year:'1947. 3.', x:'트루먼 독트린 → 냉전 체제 형성 / 제주 3·1절 기념행사 중 경찰 발포', unit:'t02', src:'book'},
+ {key:1947.05, year:'1947.', x:'제2차 미소 공동 위원회 결렬 → 한반도 문제 유엔 상정 / 여운형 암살', unit:'t02', src:'book'},
+ {key:1947.11, year:'1947. 11.', x:'**유엔 총회** – 인구 비례 남북한 총선거 결의', unit:'t02', src:'book'},
+ {key:1948.01, year:'1948. 1.', x:'유엔 한국 임시 위원단 파견 → 소련의 입북 거부', unit:'t02', src:'book'},
+ {key:1948.0210, year:'1948. 2.', x:'김구 「삼천만 동포에게 읍고함」 / **유엔 소총회** – 남한만의 총선거 결정', unit:'t02', src:'book'},
+ {key:1948.04, year:'1948. 4.', x:'**제주 4·3 사건**(4. 3.) / **남북 협상**(평양 남북 연석 회의, 김구·김규식)', unit:'t02', src:'book'},
+ {key:1948.0510, year:'1948. 5. 10.', x:'**5·10 총선거** – 최초의 보통 선거, 제헌 국회 의원 198명', unit:'t03', src:'book'},
+ {key:1948.0717, year:'1948. 7. 17.', x:'**제헌 헌법** 공포 → 국회에서 이승만 대통령·이시영 부통령 선출', unit:'t03', src:'book'},
+ {key:1948.0815, year:'1948. 8. 15.', x:'**대한민국 정부 수립**', unit:'t03', src:'book'},
+ {key:1948.1019, year:'1948. 10. 19.', x:'**여수·순천 10·19 사건**', unit:'t02', src:'book'},
+ {key:1948.12, year:'1948. 12.', x:'유엔 총회 – 대한민국을 유일한 합법 정부로 승인', unit:'t03', src:'book'},
+ {key:1949.10, year:'1949.', x:'중화 인민 공화국 수립', unit:'t01', src:'book'},
+ {key:1951.09, year:'1951.', x:'샌프란시스코 강화 조약 – 일본 주권 회복', unit:'t01', src:'book'},
+ {key:2000.01, year:'2000.', x:'제주 4·3 사건 진상 규명 및 희생자 명예 회복 특별법 제정 (2003 정부 사과)', unit:'t02', src:'book'}
+];
+
+const DATA = {
+  examStart: '2026-12-09',
+  examEnd: '2026-12-15',
+  units: UNITS,
+  keywordSets: KSETS,
+  questions: [...Q25, ...QBOOK17, ...QCHK],
+  timeline: TLINE
+};
+
+/* ---------------- storage ---------------- */
+const KEY = 'chrono-history-v1';
+let mem = null;
+function load(){
+  try{ const s = localStorage.getItem(KEY); if(s) return JSON.parse(s); }catch(e){}
+  return mem;
+}
+function save(){
+  S.updated = Date.now();
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ mem = JSON.parse(JSON.stringify(S)); }
+  cloudPush();
+}
+const S = Object.assign({
+  qstar:{}, name:'', theme:'auto', big:false, examStart:null, examEnd:null,
+  read:{}, cards:{}, qs:{}, wrong:{}, review:{}, log:{}, streak:{last:null,n:0}
+}, load() || {});
+
+/* ---------------- helpers ---------------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/==(.+?)==/g,'<mark>$1</mark>');
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pick = (a,n) => shuffle(a).slice(0,n);
+const DAY = 864e5;
+const todayKey = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const startOfDay = (t=Date.now()) => { const d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); };
+const cntB = n => `<em class="cnt ${n?'':'z'}">${n}</em>`;
+const NO = ['①','②','③','④','⑤'];
+const norm = s => String(s).replace(/[\s·.,()\-]/g,'').toLowerCase();
+
+const ICON = {
+  home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  book:'<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/>',
+  cards:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/>',
+  quiz:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  chev:'<path d="m9 5 7 7-7 7"/>',
+  close:'<path d="M6 6l12 12M18 6 6 18"/>',
+  repeat:'<path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  line:'<path d="M12 3v18"/><circle cx="12" cy="7" r="2"/><circle cx="12" cy="15" r="2"/><path d="M14 7h6M4 15h6"/>',
+  note:'<path d="M6 3h12v18l-6-4-6 4z"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+  sound:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+  learn:'<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>',
+  test:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+  match:'<rect x="3" y="4" width="11" height="7" rx="2"/><rect x="10" y="13" width="11" height="7" rx="2"/>',
+  rocket:'<path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2"/><path d="M9 15 6 12c1-4 4.5-8 12-9-1 7.5-5 11-9 12z"/><circle cx="14.5" cy="9.5" r="1.5"/>',
+  blocks:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
+  gem:'<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6z"/>',
+  flame:'<path d="M12 22c4 0 7-2.7 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8 0 4.3 3 7 7 7z"/>',
+  check:'<path d="m5 12 5 5 9-10"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  heart:'<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>',
+  shuffle:'<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+  swap:'<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
+  up:'<path d="M12 19V5M5 12l7-7 7 7"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'
+};
+const ic = (n, s=22) => `<svg class="i" viewBox="0 0 24 24" style="width:${s}px;height:${s}px">${ICON[n]}</svg>`;
+
+/* ---------------- derived ---------------- */
+const allCards = () => DATA.keywordSets.flatMap(s => s.cards.map(c => ({...c, setId:s.id, setName:s.name, unit:s.unit})));
+const cardById = id => allCards().find(c => c.id === id);
+const qById = id => DATA.questions.find(q => q.id === id);
+const unitName = id => (DATA.units.find(u => u.id === id) || {}).name || '';
+function cardStatus(id){
+  const c = S.cards[id];
+  if(!c || !c.h || !c.h.length) return 'new';
+  const h = c.h.slice(-2);
+  return (h.length === 2 && h[0] && h[1]) ? 'done' : 'ing';
+}
+function cs(id){ return S.cards[id] || (S.cards[id] = {h:[], mark:null, star:false}); }
+
+/* log & streak */
+function logIt(field, n=1){
+  const k = todayKey();
+  const L = S.log[k] || (S.log[k] = {solved:0, correct:0, cards:0, read:0, review:0});
+  L[field] = (L[field]||0) + n;
+  if(S.streak.last !== k){
+    const y = new Date(Date.now()-DAY); const yk = y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
+    S.streak.n = (S.streak.last === yk) ? S.streak.n + 1 : 1;
+    S.streak.last = k;
+  }
+}
+const today = () => S.log[todayKey()] || {solved:0, correct:0, cards:0, read:0, review:0};
+
+/* spaced review: 1 → 3 → 7 days */
+const GAPS = [1,3,7];
+function schedule(key){ S.review[key] = {stage:0, due:startOfDay() + GAPS[0]*DAY}; }
+function reviewResult(key, ok){
+  const r = S.review[key]; if(!r) return;
+  if(ok){ r.stage++; if(r.stage >= GAPS.length) delete S.review[key]; else r.due = startOfDay() + GAPS[r.stage]*DAY; }
+  else { r.stage = 0; r.due = startOfDay() + GAPS[0]*DAY; }
+}
+const dueKeys = () => Object.keys(S.review).filter(k => S.review[k].due <= Date.now()).filter(k => k[0]==='q' ? qById(k.slice(2)) : cardById(k.slice(2)));
+
+/* record a keyword answer (not used by games) */
+function recordCard(id, ok){
+  const c = cs(id); c.h.push(!!ok); if(c.h.length > 6) c.h = c.h.slice(-6);
+  if(!ok && !S.review['k:'+id]) schedule('k:'+id);
+  logIt('cards');
+}
+function recordQ(id, ok){
+  const r = S.qs[id] || (S.qs[id] = {tries:0, ok:0});
+  r.tries++; if(ok) r.ok++; r.last = ok;
+  if(!ok){ S.wrong[id] = Date.now(); if(!S.review['q:'+id]) schedule('q:'+id); }
+  logIt('solved'); if(ok) logIt('correct');
+}
+
+/* progress */
+function progress(){
+  const secs = DATA.units.flatMap(u => u.sections);
+  const read = secs.length ? secs.filter(s => S.read[s.id]).length / secs.length : 0;
+  const cards = allCards();
+  const mem = cards.length ? cards.filter(c => cardStatus(c.id) === 'done').length / cards.length : 0;
+  const qs = DATA.questions.length ? DATA.questions.filter(q => S.qs[q.id]).length / DATA.questions.length : 0;
+  const parts = [secs.length && read, cards.length && mem, DATA.questions.length && qs].filter((v,i) => [secs.length, cards.length, DATA.questions.length][i]);
+  const total = parts.length ? parts.reduce((a,b)=>a+b,0)/parts.length : 0;
+  return {read, mem, qs, total};
+}
+function dday(){
+  const st = new Date((S.examStart||DATA.examStart)+'T00:00:00').getTime();
+  const en = new Date((S.examEnd||DATA.examEnd)+'T00:00:00').getTime();
+  const t = startOfDay();
+  if(t < st) return {label:'D-'+Math.round((st-t)/DAY), state:'before'};
+  if(t <= en) return {label:'시험 기간', state:'during'};
+  return {label:'시험 끝', state:'after'};
+}
+const fmtDate = s => { const d = new Date(s+'T00:00:00'); return (d.getMonth()+1)+'월 '+d.getDate()+'일'; };
+
+/* ---------------- router ---------------- */
+let R = {name:'home', p:{}};
+let cleanup = null;
+const stack = [];
+function go(name, p={}, push=true){
+  if(cleanup){ cleanup(); cleanup = null; }
+  if(push && R.name !== name) stack.push(R);
+  R = {name, p};
+  render(); window.scrollTo(0,0);
+}
+function goBack(){
+  if(cleanup){ cleanup(); cleanup = null; }
+  R = stack.pop() || {name:'home', p:{}}; render(); window.scrollTo(0,0);
+}
+const TABS = [['home','홈','home'],['concept','단원','folder'],['keywords','키워드','cards'],['review','복습','repeat'],['more','더보기','menu']];
+const TAB_OF = {home:'home',concept:'concept',unit:'concept',keywords:'keywords',set:'keywords',review:'review'};
+const ROOTS = ['home','concept','keywords','review'];
+const FAB_ON = ['home','concept','unit'];
+function render(){
+  if(S.theme === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = S.theme;
+  document.body.classList.toggle('big', !!S.big);
+  document.body.classList.toggle('playing', ['solve','exam'].includes(R.name));
+  document.querySelectorAll('.qbottom').forEach(e => e.remove());
+  const V = VIEWS[R.name] || VIEWS.home;
+  const out = V(R.p);
+  $('#app').innerHTML = `<div class="view">${out.html}</div>`;
+  const d = dday();
+  const ddPill = `<button class="pill" data-go="settings">${ic('cal',16)} 기말 ${d.label}</button>`;
+  const nm = AUTH.user && AUTH.user.displayName ? AUTH.user.displayName.split(' ')[0] : S.name;
+  $('#topbar').innerHTML = ROOTS.includes(R.name)
+    ? `<button class="brand" data-tab="home">${BRAND}<span><span class="bn">Epoch</span><small>한국사 기말 대비</small></span></button><span class="sp"></span>${nm?`<span class="who"><b>${esc(nm)}</b> 님</span>`:''}<button class="bell" data-go="quest" aria-label="퀘스트">${ic('bell',23)}</button><button class="bell" data-go="settings" aria-label="설정">${ic('gear',23)}</button>${ddPill}`
+    : `<button class="back" data-back aria-label="뒤로">${ic('back',18)}</button><div class="ttl" style="min-width:0"><b>${esc(out.title||'')}</b>${out.meta?`<div class="tmeta">${out.meta}</div>`:''}</div><span class="sp"></span>${out.right||ddPill}`;
+  renderSide(nm, d);
+  const oldBar = document.querySelector('.top .tbar'); if(oldBar) oldBar.remove();
+  if(out.meta) $('.top').insertAdjacentHTML('beforeend', '<div class="tbar"><div class="bar"><i id="pb" style="width:0"></i></div></div>');
+  const cur = TAB_OF[R.name];
+  $('#tabs').innerHTML = TABS.map(([k,l,i]) => `<button class="${cur===k?'on':''}" data-tab="${k}">${ic(i)}<span>${l}</span></button>`).join('');
+  const old = document.querySelector('.fab'); if(old) old.remove();
+  if(FAB_ON.includes(R.name) && DATA.questions.length){
+    const f = document.createElement('button'); f.className = 'fab'; f.innerHTML = `${ic('plus',20)} 섞어 풀기`;
+    f.onclick = () => { QZ.units = R.name==='unit' ? [R.p.id] : []; go('quiz'); }; document.body.appendChild(f);
+  }
+  if(out.mount) out.mount();
+  save();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab],[data-back],[data-go]');
+  if(!t) return;
+  if(t.dataset.back !== undefined) return goBack();
+  if(t.dataset.tab){ if(t.dataset.tab === 'more') return openMore(); stack.length = 0; return go(t.dataset.tab, {}, false); }
+  if(t.dataset.go){ const [n, a] = t.dataset.go.split('|'); go(n, a ? JSON.parse(a) : {}); }
+});
+function toast(m){ const d = document.createElement('div'); d.className='toast'; d.textContent=m; document.body.appendChild(d); setTimeout(()=>d.remove(),1600); }
+const emptyBox = (icon, title, msg) => `<div class="empty"><div class="ic">${ic(icon,28)}</div><b>${title}</b>${msg}</div>`;
+
+const BRAND = `<span class="mk2" aria-hidden="true"><img class="lm" src="icons/mark-blue.png" alt=""><img class="dm" src="icons/mark-white.png" alt=""></span>`;
+const SIDE = [['home','홈','home'],['concept','단원','folder'],['keywords','키워드','cards'],['review','복습','repeat'],['quiz','문제 풀기','quiz'],['examset','시험 모드','clock'],['wrongnote','오답노트','note'],['timeline','연표','line'],['quest','퀘스트','target'],['settings','설정','gear']];
+const SIDE_OF = {home:'home',concept:'concept',unit:'concept',keywords:'keywords',set:'keywords',review:'review',kreview:'review',quiz:'quiz',solve:'quiz',examset:'examset',exam:'examset',wrongnote:'wrongnote',timeline:'timeline',quest:'quest',settings:'settings'};
+const avatarHtml = nm => AUTH.user && AUTH.user.photoURL ? `<img src="${esc(AUTH.user.photoURL)}" alt="" referrerpolicy="no-referrer">` : (nm ? esc(nm.slice(0,1)) : ic('user',22));
+function renderSide(nm, d){
+  const cur = SIDE_OF[R.name] || (R.name.startsWith('m_') ? 'keywords' : '');
+  $('#side').innerHTML = `<div class="pcard"><span class="av">${avatarHtml(nm)}</span><div style="min-width:0"><div class="nm">${esc(nm||'Epoch')}</div><div class="s1">한국사 기말 · ${d.label}</div></div></div>
+  <div class="div"></div><div class="navs">${SIDE.map(([k,l,i]) => `<button class="navi ${cur===k?'on':''}" data-side="${k}">${ic(i,24)}<span>${l}</span><span class="cv2">${ic('chev',18)}</span></button>`).join('')}</div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-side]'); if(!b) return; stack.length = 0; go(b.dataset.side, {}, false); });
+function openMore(){
+  const items = [
+    ['공부',[['quiz','문제 풀기','quiz'],['examset','시험 모드','clock'],['wrongnote','오답노트','note']]],
+    ['정리',[['timeline','연표 보기','line'],['confused','헷갈림만 암기','cards']]],
+    ['기록',[['quest','퀘스트','target'],['settings','설정','gear']]]
+  ];
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `<div class="dim"></div><aside class="sheet"><div class="shd"><h1>더보기</h1><button class="ib" data-x aria-label="닫기" style="color:var(--text)">${ic('close',26)}</button></div>
+  <div class="sbody"><div data-acct style="margin-top:14px">${authCard()}</div>
+  ${items.map(([g,arr],gi) => `<div class="${gi?'sec':''}"><div class="grp">${g}</div>` + arr.map(([k,l,i]) => `<button class="it" data-m="${k}">${ic(i)}${l}<span class="cv2">${ic('chev',18)}</span></button>`).join('')+'</div>').join('')}</div></aside>`;
+  document.body.appendChild(wrap); bindAuth(wrap);
+  const close = () => wrap.remove();
+  wrap.querySelector('.dim').onclick = close;
+  wrap.querySelector('[data-x]').onclick = close;
+  wrap.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { close(); const m = b.dataset.m; if(m==='confused') return startConfused(); go(m); });
+}
+
+/* ---------------- 로그인 · 폰/패드 동기화 (VOCAP과 같은 Firebase) ---------------- */
+const AUTH = {user:null, sync:'local'};
+const SYNC_TXT = {ok:'폰·패드 동기화 켜짐', loading:'동기화 연결 중', local:'로그인하면 폰·패드 동기화돼요', err:'동기화 끊김, 이 기기엔 저장됨'};
+const SYNC_KEYS = ['name','theme','big','examStart','examEnd','read','cards','qs','qstar','wrong','review','log','streak'];
+let uref = null, pushTimer = null, writing = Promise.resolve(), cloudUnsub = null;
+function setSync(k){ AUTH.sync = k; document.querySelectorAll('[data-sync]').forEach(el => { el.dataset.s = k; el.textContent = SYNC_TXT[k]; }); }
+function snapshotState(){ const o = {}; SYNC_KEYS.forEach(k => o[k] = S[k]); o.updated = S.updated || Date.now(); return JSON.parse(JSON.stringify(o)); }
+function cloudPush(){
+  if(!uref) return; clearTimeout(pushTimer);
+  pushTimer = setTimeout(() => { const d = snapshotState(); writing = writing.then(() => uref.set(d)).then(() => setSync('ok')).catch(() => setSync('err')); }, 1000);
+}
+function mergeInto(base, extra){ // 기록은 base 우선, 나머지는 합치기
+  const out = {...extra, ...base};
+  ['read','cards','qs','qstar','wrong','review'].forEach(k => out[k] = {...(extra[k]||{}), ...(base[k]||{})});
+  const log = {...(extra.log||{})};
+  for(const [d,v] of Object.entries(base.log||{})){ const o = log[d] || {}; log[d] = {}; new Set([...Object.keys(o), ...Object.keys(v)]).forEach(f => log[d][f] = Math.max(o[f]||0, v[f]||0)); }
+  out.log = log;
+  const a = base.streak||{}, b = extra.streak||{};
+  out.streak = (a.last||'') >= (b.last||'') ? a : b;
+  return out;
+}
+function applyRemote(d){
+  SYNC_KEYS.forEach(k => { if(d[k] !== undefined) S[k] = d[k]; });
+  S.updated = d.updated || Date.now();
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+  if(!['solve','exam','m_flash','m_learn','m_test','m_match','m_blast','m_blocks','m_gems','kreview'].includes(R.name)) render();
+}
+async function connectCloud(ref){
+  if(cloudUnsub){ cloudUnsub(); cloudUnsub = null; }
+  uref = ref; setSync('loading');
+  try{
+    const snap = await uref.get();
+    if(snap.exists){
+      const d = snap.data();
+      const merged = (d.updated||0) >= (S.updated||0) ? mergeInto(d, snapshotState()) : mergeInto(snapshotState(), d);
+      merged.updated = Date.now(); applyRemote(merged); cloudPush();
+    } else cloudPush();
+    setSync('ok');
+    cloudUnsub = uref.onSnapshot(sn => { if(!sn.exists) return; const d = sn.data(); if((d.updated||0) > (S.updated||0)) applyRemote(d); setSync('ok'); }, () => setSync('err'));
+  }catch(e){ console.error(e); setSync('err'); }
+}
+function disconnectCloud(){ if(cloudUnsub){ cloudUnsub(); cloudUnsub = null; } uref = null; setSync('local'); }
+window.epochCloud = {connect:connectCloud, disconnect:disconnectCloud};
+const GLOGO = '<svg viewBox="0 0 48 48" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.2-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
+function authCard(){
+  const u = AUTH.user;
+  const nm = u ? ((u.displayName||'').split(' ')[0] || '내 계정') : (S.name || '로그인 안 됨');
+  return `<div class="acct"><span class="av">${avatarHtml(u ? nm : S.name)}</span>
+    <div class="gr"><b>${esc(nm)}</b><span class="syncp" data-sync data-s="${AUTH.sync}">${SYNC_TXT[AUTH.sync]}</span></div>
+    ${u ? `<button class="chip" data-logout>로그아웃</button>` : `<button class="gbtn" data-login>${GLOGO}구글로 로그인</button>`}</div>`;
+}
+function bindAuth(root=document){
+  root.querySelectorAll('[data-login]').forEach(b => b.onclick = () => window.epochLogin ? window.epochLogin() : toast('로그인을 불러오는 중이에요. 잠시 후 다시 눌러 주세요'));
+  root.querySelectorAll('[data-logout]').forEach(b => b.onclick = () => { if(confirm('로그아웃할까요? 이 기기의 기록은 그대로 남아요.')) window.epochLogout && window.epochLogout(); });
+}
+window.epochAuthChanged = user => {
+  AUTH.user = user;
+  if(user && !S.name && user.displayName) S.name = user.displayName.split(' ')[0];
+  document.querySelectorAll('[data-acct]').forEach(el => { el.innerHTML = authCard(); bindAuth(el); });
+  if(!['solve','exam'].includes(R.name)) renderSide(AUTH.user && AUTH.user.displayName ? AUTH.user.displayName.split(' ')[0] : S.name, dday());
+};
+
+/* ============================================================ VIEWS */
+const VIEWS = {};
+
+/* ---------- HOME ---------- */
+VIEWS.home = () => {
+  const d = dday(), p = progress(), due = dueKeys(), T = today();
+  const pct = v => Math.round(v*100);
+  const qs = quests(), qd = qs.filter(q => q.v >= q.n).length;
+  const wn = Object.keys(S.wrong).filter(qById).length;
+  const nm = AUTH.user && AUTH.user.displayName ? AUTH.user.displayName.split(' ')[0] : S.name;
+  const wk = [...Array(7)].map((_,i) => { const t = new Date(); t.setDate(t.getDate() - t.getDay() + i); const k = t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'); const L = S.log[k]; return {k, on: L && ((L.solved||0)+(L.cards||0) > 0), today: i === new Date().getDay()}; });
+  const qa = (go, icon, label, badge) => `<button class="qa" data-go="${go}">${badge?`<span class="bd">${badge}</span>`:''}<span class="ic2">${ic(icon,24)}</span>${label}</button>`;
+  return {html:`
+  <div class="prof"><span class="av">${avatarHtml(nm)}</span><div style="min-width:0"><div class="nm">${esc(nm || '오늘 공부')}</div>
+    <div class="sub">${fmtDate(S.examStart||DATA.examStart)}~${fmtDate(S.examEnd||DATA.examEnd)} 기말 · 배운 범위만</div>
+    <button class="syncline" data-go="settings"><span class="syncp" data-sync data-s="${AUTH.sync}">${SYNC_TXT[AUTH.sync]}</span></button></div></div>
+  <div class="qa3">
+    ${qa('review','repeat','오늘 복습', due.length)}
+    ${qa('quest','target','오늘 퀘스트', '')}
+    ${qa('wrongnote','note','오답노트', wn)}
+  </div>
+  <div class="qa4">
+    <button data-go="quiz">${ic('quiz',24)}문제 풀기</button>
+    <button data-go="examset">${ic('clock',24)}시험 모드</button>
+    <button data-go="timeline">${ic('line',24)}연표</button>
+    <button data-go="keywords">${ic('cards',24)}키워드</button>
+  </div>
+  <div class="sh"><h2>이번 주 공부</h2><button class="more" data-go="quest">퀘스트 ${qd}/${qs.length}</button></div>
+  <div class="panel">
+    <div class="week">${wk.map((w,i) => `<div class="d ${w.on?'on':''} ${w.today?'today':''}"><span class="c">${w.on?ic('check',16):w.today?ic('target',16):''}</span>${'일월화수목금토'[i]}</div>`).join('')}</div>
+  </div>
+  <div class="sh"><h2>진도율</h2></div>
+  <div class="panel">
+    ${[['전체',p.total],['개념 읽음',p.read],['키워드 외움',p.mem],['문제 풀이',p.qs]].map(([l,v],i) => `<div style="padding:${i?'14px':'0'} 0 0"><div class="between" style="font-size:15px"><span class="${i?'muted':''}" style="${i?'':'font-weight:800'}">${l}</span><b>${pct(v)}%</b></div><div class="bar" style="margin-top:8px;${i?'height:5px':''}"><i style="width:${pct(v)}%"></i></div></div>`).join('')}
+  </div>
+  <div class="sh"><h2>기록</h2></div>
+  <div class="panel rows">
+    <div class="r"><span>오늘 푼 문제</span><b>${T.solved}개</b></div>
+    <div class="r"><span>오늘 정답률</span><b>${T.solved ? Math.round(T.correct/T.solved*100)+'%' : '-'}</b></div>
+    <div class="r"><span>오늘 넘긴 키워드</span><b>${T.cards}개</b></div>
+    <div class="r"><span>오답노트</span><b>${wn}문제</b></div>
+    <div class="r"><span>연속 공부</span><b>${S.streak.n||0}일</b></div>
+  </div>
+  `};
+};
+
+/* ---------- QUEST ---------- */
+function quests(){
+  const T = today(), due = dueKeys().length;
+  return [
+    {t:'문제 20개 풀기', v:T.solved, n:20},
+    {t:'키워드 30개 넘기기', v:T.cards, n:30},
+    {t:'개념 1단원 읽음 표시', v:T.read, n:1},
+    {t:'오늘 복습 끝내기', v:due ? T.review||0 : 1, n:due ? (T.review||0)+due : 1},
+    {t:'정답률 80% 넘기기 (10문제 이상)', v:T.solved>=10 && T.correct/T.solved>=.8 ? 1 : 0, n:1}
+  ];
+}
+const questRow = q => { const done = q.v >= q.n; const w = Math.min(100, Math.round(q.v/q.n*100));
+  return `<div class="quest ${done?'done':''}"><span class="ck">${done?ic('check',16):''}</span><div class="gr"><div class="between"><b>${q.t}</b><span class="muted" style="font-size:13px">${Math.min(q.v,q.n)}/${q.n}</span></div><div class="bar p"><i style="width:${w}%"></i></div></div></div>`; };
+VIEWS.quest = () => {
+  const qs = quests(), done = qs.filter(q => q.v >= q.n).length;
+  return {title:'퀘스트', html:`<h1>오늘 퀘스트</h1><p class="sub">${done}/${qs.length} 완료 · ${S.streak.n||0}일 연속 공부 중</p>
+  <div class="list" style="margin-top:18px">${qs.map(questRow).join('')}</div>
+  <h2>최근 7일</h2>${weekChart()}`};
+};
+function weekChart(){
+  const days = [...Array(7)].map((_,i) => { const d = new Date(Date.now()-(6-i)*DAY); const k = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); return {d, L:S.log[k]||{}}; });
+  const mx = Math.max(1, ...days.map(x => (x.L.solved||0)+(x.L.cards||0)));
+  return `<div class="panel" style="display:flex;align-items:flex-end;gap:10px;height:170px">${days.map(x => { const v=(x.L.solved||0)+(x.L.cards||0);
+    return `<div style="flex:1;text-align:center;font-size:12px;color:var(--sub)"><div style="height:110px;display:flex;align-items:flex-end"><div style="width:100%;height:${Math.max(4,v/mx*100)}%;border-radius:8px;background:linear-gradient(var(--p2),var(--p))"></div></div>${'일월화수목금토'[x.d.getDay()]}<br><b style="color:var(--text)">${v}</b></div>`;}).join('')}</div>
+  <p class="sub" style="margin-top:8px">막대 = 푼 문제 + 넘긴 키워드</p>`;
+}
+
+/* ---------- CONCEPT ---------- */
+VIEWS.concept = () => {
+  if(!DATA.units.length) return {html:`<h1>단원</h1>${emptyBox('folder','아직 정리된 단원이 없어요','배움책 필기 파일을 보내면 여기에 단원별로 채워져요.')}`};
+  const total = DATA.units.reduce((a,u)=>a+u.sections.length,0);
+  return {html:`<h1>단원</h1><p class="sub">단원 ${DATA.units.length}개 · 개념 ${total}개 · 문제 ${DATA.questions.length}개</p>
+  <div class="list" style="margin-top:22px">${DATA.units.map((u,k) => { const n=u.sections.length, r=u.sections.filter(s=>S.read[s.id]).length;
+    const qc = DATA.questions.filter(q=>q.unit===u.id), c1 = qc.filter(q=>q.kind==='concept').length, c2 = qc.length - c1;
+    return `<button class="li" data-go='unit|${JSON.stringify({id:u.id})}'><span class="sq">${esc(u.icon || (k+1))}</span><div class="gr"><div class="t">${esc(u.name)}</div><div class="s">${u.book?'문제집 '+u.book+'단원 · ':''}개념 ${n}개 · 확인 ${c1}문제 · 실전 ${c2}문제</div><div class="bar"><i style="width:${n?r/n*100:0}%"></i></div></div><span class="chev">${ic('chev',20)}</span></button>`;}).join('')}</div>`};
+};
+let UT = 'concept', UK = ['concept','real'];
+VIEWS.unit = ({id}) => {
+  const u = DATA.units.find(x => x.id === id); if(!u) return VIEWS.concept();
+  const seg = `<div class="seg">${[['concept','개념'],['q','문제']].map(([k,l])=>`<button data-ut="${k}" class="${UT===k?'on':''}">${l}</button>`).join('')}</div>`;
+  if(UT !== 'concept'){
+    const all = DATA.questions.filter(q => q.unit === id);
+    const pool = all.filter(q => UK.includes(q.kind));
+    const solved = pool.filter(q => S.qs[q.id]).length, okN = pool.filter(q => S.qs[q.id]?.last).length;
+    return {title:u.name, html:`${seg}${kindChips(UK, all)}<div style="margin-top:18px">${pool.length ? `
+      <div class="panel"><div class="rows"><div class="r"><span>문제</span><b>${pool.length}개</b></div><div class="r"><span>풀어 본 문제</span><b>${solved}개</b></div><div class="r"><span>최근에 맞힌 문제</span><b>${okN}개</b></div></div></div>
+      <button class="btn block" style="margin-top:16px" id="go">${pool.length}문제 풀기</button>` : emptyBox('quiz','아직 문제가 없어요','이 단원에 고른 종류의 문제가 없어요.')}</div>`,
+      mount(){ bindUT(id); bindKindChips(UK, () => go('unit',{id},false)); const g = $('#go'); if(g) g.onclick = () => go('solve', {ids:shuffle(pool).map(q=>q.id), title:u.name}); }};
+  }
+  const block = b => {
+    if(b.t === 'h') return `<div class="h">${b.wing?'<span class="wingtag">교과서 날개</span>':''}${rich(b.x)}</div>`;
+    if(b.t === 'box') return `<div class="box ${b.wing?'wing':''}"><div class="bt">${b.wing?'교과서 날개':esc(b.title||'')}</div>${rich(b.x)}</div>`;
+    if(b.wing) return `<div class="box wing"><div class="bt">교과서 날개</div>${rich(b.x)}</div>`;
+    if(b.t === 'li') return `<ul><li>${rich(b.x)}</li></ul>`;
+    return `<p>${rich(b.x)}</p>`;
+  };
+  if(!u.sections.length) return {title:u.name, html:`${seg}${emptyBox('book','정리된 개념이 없어요','이 단원은 배움책을 받으면 개념을 채울게요. 지금은 위의 ‘문제’에서 풀 수 있어요.')}`, mount(){ bindUT(id); }};
+  return {title:u.name, html:`${seg}<div style="margin-top:18px">${u.sections.map((s,k) => `<section class="ccard" data-sec="${s.id}">
+    <button class="chead"><span class="no">개념 ${k+1}</span><span class="tt">${esc(s.title)}</span><span class="cv">${ic('down',18)}</span></button>
+    <div class="cbody">${s.body.map(block).join('')}
+      <div style="text-align:right;margin-top:14px"><button class="readbtn ${S.read[s.id]?'on':''}" data-read="${s.id}">${ic('check',15)} ${S.read[s.id]?'읽었어요':'읽음 표시'}</button></div></div></section>`).join('')}</div>`,
+  mount(){
+    bindUT(id);
+    document.querySelectorAll('.chead').forEach(h => h.onclick = () => h.parentElement.classList.toggle('closed'));
+    document.querySelectorAll('[data-read]').forEach(b => b.onclick = () => {
+      const k = b.dataset.read; if(S.read[k]) delete S.read[k]; else { S.read[k] = Date.now(); logIt('read'); }
+      save(); b.classList.toggle('on', !!S.read[k]); b.innerHTML = `${ic('check',15)} ${S.read[k]?'읽었어요':'읽음 표시'}`; });
+  }};
+};
+function bindUT(id){ document.querySelectorAll('[data-ut]').forEach(b => b.onclick = () => { UT = b.dataset.ut; go('unit', {id}, false); }); }
+
+/* ---------- KEYWORDS ---------- */
+VIEWS.keywords = () => {
+  const sets = DATA.keywordSets;
+  if(!sets.length) return {html:`<h1>키워드 암기</h1>${emptyBox('cards','아직 키워드 세트가 없어요','외워야 하는 연도·인물·조직이 세트로 정리되면 여기에 생겨요.')}`};
+  const conf = allCards().filter(c => cs(c.id).mark === 'conf').length;
+  const stars = allCards().filter(c => cs(c.id).star).length;
+  return {html:`<h1>키워드 암기</h1><p class="sub">세트 ${sets.length}개 · 키워드 ${allCards().length}개</p>
+  <div class="grid2" style="margin-top:22px">
+    <button class="li" ${conf?'':'disabled style="opacity:.5"'} id="conf"><span class="sq" style="color:var(--warn)">${ic('repeat',21)}</span><div class="gr"><div class="t">헷갈림만</div><div class="s">${conf}개</div></div></button>
+    <button class="li" ${stars?'':'disabled style="opacity:.5"'} id="stars"><span class="sq">${ic('star',21)}</span><div class="gr"><div class="t">별표만</div><div class="s">${stars}개</div></div></button>
+  </div>
+  <h2>세트</h2>
+  <div class="list">${sets.map(s => { const d = s.cards.filter(c => cardStatus(c.id)==='done').length;
+    return `<button class="li" data-go='set|${JSON.stringify({id:s.id})}'><span class="sq">${ic('cards',21)}</span><div class="gr"><div class="t">${esc(s.name)}</div><div class="s">${s.cards.length}개${s.unit?' · '+esc(unitName(s.unit)):''} · 외움 ${d}</div></div><span class="chev">${ic('chev')}</span></button>`;}).join('')}</div>`,
+  mount(){ const c=$('#conf'); if(c) c.onclick = startConfused; const s=$('#stars'); if(s) s.onclick = () => openSet({name:'별표한 키워드', cards:allCards().filter(c=>cs(c.id).star)}); }};
+};
+function startConfused(){
+  const cards = allCards().filter(c => cs(c.id).mark === 'conf');
+  if(!cards.length) return toast('헷갈림 표시한 키워드가 없어요');
+  openSet({name:'헷갈림만 모음', cards});
+}
+let VSET = null; // virtual set
+function openSet(v){ VSET = v; go('set', {id:'__v'}); }
+function getSet(id){ if(id === '__v') return VSET; const s = DATA.keywordSets.find(x => x.id === id); return s && {...s, cards:s.cards.map(c => ({...c, setId:s.id}))}; }
+
+const MODES = [
+  ['flash','낱말카드','cards','#5b6cff'],['learn','학습하기','learn','#3b9bff'],
+  ['test','테스트','test','#5b6cff'],['match','카드 맞추기','match','#2fb8d6'],
+  ['blast','Blast','rocket','#6b5cf6'],['blocks','블록','blocks','#3b7bff'],
+  ['gems','보석','gem','#8f65ff']
+];
+function ringSvg(v, n, color){
+  const r = 20, C = 2*Math.PI*r, f = n ? v/n : 0;
+  return `<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="${r}" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="23" cy="23" r="${r}" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C*f} ${C}"/></svg>`;
+}
+VIEWS.set = ({id, filter='', sort='orig'}) => {
+  const set = getSet(id); if(!set) return VIEWS.keywords();
+  const st = {new:[], ing:[], done:[]};
+  set.cards.forEach(c => st[cardStatus(c.id)].push(c));
+  let list = filter ? st[filter] : set.cards.slice();
+  if(sort === 'conf') list.sort((a,b) => (cs(b.id).mark==='conf') - (cs(a.id).mark==='conf'));
+  if(sort === 'star') list = list.filter(c => cs(c.id).star);
+  const n = set.cards.length;
+  const statBox = (k,l,col) => `<button class="stat ${filter===k?'on':''}" data-f="${k}"><span class="ring">${ringSvg(st[k].length,n,col)}<span>${st[k].length}</span></span><span style="flex:1;font-weight:700">${l}</span>${ic('chev',18)}</button>`;
+  return {title:set.name, html:`
+  <h1>${esc(set.name)}</h1><p class="sub">${n}개</p>
+  <div class="modes" style="margin-top:18px">${MODES.map(([k,l,i,c]) => `<button class="mode" data-mode="${k}"><span class="ic">${ic(i,21)}</span>${l}</button>`).join('')}</div>
+  <h2>학습 현황</h2>
+  <p class="sub" style="margin:-6px 0 12px">게임을 뺀 모든 모드에서 각 키워드를 마지막으로 두 번 푼 결과로 정해요.</p>
+  <div class="stat3">${statBox('new','학습하지 않음','var(--faint)')}${statBox('ing','학습 중','#f2994a')}${statBox('done','완전히 외움','var(--ok)')}</div>
+  <div class="between" style="margin:26px 0 12px"><h2 style="margin:0">키워드${filter?' · '+({new:'학습하지 않음',ing:'학습 중',done:'완전히 외움'})[filter]:''}</h2>
+    <select class="inp" style="width:auto;height:40px" id="sort"><option value="orig">원래 순서</option><option value="conf">헷갈림 먼저</option><option value="star">별표만</option></select></div>
+  <div class="list" id="kwl">${list.map(kwRow).join('') || '<p class="muted">해당하는 키워드가 없어요.</p>'}</div>
+  <div class="stick"><button class="btn block" data-mode="learn">세트 학습하기</button></div>`,
+  mount(){
+    $('#sort').value = sort;
+    $('#sort').onchange = e => go('set', {id, filter, sort:e.target.value}, false);
+    document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => go('set', {id, filter: filter===b.dataset.f ? '' : b.dataset.f, sort}, false));
+    document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+      const pool = filter ? list : set.cards;
+      if(!pool.length) return toast('키워드가 없어요');
+      go('m_'+b.dataset.mode, {cards:pool.map(c=>c.id), name:set.name});
+    });
+    bindKw();
+  }};
+};
+const kwRow = c => { const s = cs(c.id);
+  return `<div class="kw" data-id="${c.id}"><div class="term">${esc(c.term)}</div><div class="def">${esc(c.def)}</div>
+  <div class="acts"><button class="mk ${s.mark==='known'?'known':s.mark==='conf'?'conf':''}" data-mk>${s.mark==='known'?'외움':s.mark==='conf'?'헷갈림':'표시'}</button>
+  <button class="ib" data-say aria-label="읽기">${ic('sound',19)}</button><button class="ib ${s.star?'on':''}" data-star aria-label="별표">${ic('star',19)}</button></div></div>`; };
+function bindKw(){
+  document.querySelectorAll('.kw').forEach(row => {
+    const id = row.dataset.id, c = cardById(id) || {}, s = cs(id);
+    row.querySelector('[data-say]').onclick = () => say(c.term + '. ' + c.def);
+    row.querySelector('[data-star]').onclick = e => { s.star = !s.star; e.currentTarget.classList.toggle('on', s.star); save(); };
+    row.querySelector('[data-mk]').onclick = e => { setMark(id, s.mark === null ? 'known' : s.mark === 'known' ? 'conf' : null); const b=e.currentTarget; b.className='mk '+(s.mark==='known'?'known':s.mark==='conf'?'conf':''); b.textContent = s.mark==='known'?'외움':s.mark==='conf'?'헷갈림':'표시'; save(); };
+  });
+}
+function setMark(id, m){ const s = cs(id); s.mark = m; if(m === 'conf' && !S.review['k:'+id]) schedule('k:'+id); }
+function say(t){ try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang='ko-KR'; u.rate=.95; speechSynthesis.speak(u); }catch(e){ toast('이 기기에선 읽기를 지원하지 않아요'); } }
+
+/* multiple choice builder for a keyword card: 설명 보고 키워드 고르기 */
+function kwMC(card, poolCards){
+  let terms = [...new Set(poolCards.map(c => c.term))].filter(t => t !== card.term);
+  if(terms.length < 3) terms = [...new Set([...terms, ...allCards().map(c => c.term)])].filter(t => t !== card.term);
+  if(terms.length >= 1){
+    const opts = shuffle([card.term, ...pick(terms, Math.min(3, terms.length))]);
+    return {prompt:card.def, opts, ans:opts.indexOf(card.term), dir:'def'};
+  }
+  let defs = [...new Set(allCards().map(c => c.def))].filter(d => d !== card.def);
+  const opts = shuffle([card.def, ...pick(defs, Math.min(3, defs.length))]);
+  return {prompt:card.term, opts, ans:opts.indexOf(card.def), dir:'term'};
+}
+const cardsOf = ids => ids.map(cardById).filter(Boolean);
+
+/* ---------- MODE: flashcards ---------- */
+VIEWS.m_flash = ({cards, name}) => {
+  let deck = cardsOf(cards), i = 0, flip = false, dirTerm = true, known = 0, conf = 0;
+  const html = `<div class="prog"><span id="cnt"></span><div class="bar p"><i id="pb"></i></div></div>
+  <div class="fc-wrap"><div class="fc" id="fc"><div class="face front"><span id="f1"></span><span class="hint">눌러서 뒤집기</span></div><div class="face back"><span id="f2"></span></div></div></div>
+  <div class="grid2"><button class="btn ghost" id="no" style="color:var(--warn)">헷갈림</button><button class="btn" id="yes">외움</button></div>
+  <div class="row" style="justify-content:center;margin-top:16px;gap:8px"><button class="chip" id="shuf">${ic('shuffle',16)} 섞기</button><button class="chip" id="dir">${ic('swap',16)} 앞뒤 바꾸기</button><button class="chip" id="spk">${ic('sound',16)} 읽기</button></div>
+  <div id="done"></div>`;
+  return {title:name+' · 낱말카드', html, mount(){
+    const draw = () => {
+      if(i >= deck.length){ $('.fc-wrap').style.display='none'; document.querySelectorAll('.grid2,.row').forEach(e=>e.style.display='none');
+        $('#done').innerHTML = `<div class="card" style="text-align:center"><div class="big-score">${known}/${deck.length}</div><p class="sub" style="margin:10px 0 18px">외움 ${known} · 헷갈림 ${conf}</p><div class="grid2"><button class="btn ghost" id="again">처음부터</button><button class="btn" id="cf">헷갈림만 다시</button></div></div>`;
+        $('#again').onclick = () => go('m_flash', {cards, name}, false);
+        $('#cf').onclick = () => { const ids = deck.filter(c => cs(c.id).mark==='conf').map(c=>c.id); ids.length ? go('m_flash',{cards:ids,name},false) : toast('헷갈림이 없어요'); };
+        return; }
+      const c = deck[i]; flip = false; $('#fc').classList.remove('flip');
+      $('#f1').textContent = dirTerm ? c.term : c.def; setTimeout(()=>{ const f=$('#f2'); if(f) f.textContent = dirTerm ? c.def : c.term; }, 150);
+      $('#cnt').textContent = (i+1)+' / '+deck.length; $('#pb').style.width = (i/deck.length*100)+'%';
+    };
+    $('#fc').onclick = () => { flip = !flip; $('#fc').classList.toggle('flip', flip); };
+    const ans = ok => { const c = deck[i]; recordCard(c.id, ok); setMark(c.id, ok ? 'known' : 'conf'); ok ? known++ : conf++; i++; save(); draw(); };
+    $('#yes').onclick = () => ans(true); $('#no').onclick = () => ans(false);
+    $('#shuf').onclick = () => { deck = shuffle(deck); i = 0; known = conf = 0; draw(); toast('섞었어요'); };
+    $('#dir').onclick = () => { dirTerm = !dirTerm; draw(); };
+    $('#spk').onclick = () => { const c = deck[i]; if(c) say(flip ? (dirTerm?c.def:c.term) : (dirTerm?c.term:c.def)); };
+    draw();
+  }};
+};
+
+/* ---------- MODE: learn (객관식 → 직접 쓰기) ---------- */
+VIEWS.m_learn = ({cards, name}) => {
+  const deck = cardsOf(cards);
+  const lv = {}; deck.forEach(c => lv[c.id] = cardStatus(c.id)==='done' ? 1 : 0); // 0: 객관식 단계, 1: 쓰기 단계, 2: 끝
+  let round = [], ri = 0, rightN = 0;
+  return {title:name+' · 학습하기', html:`<div class="prog"><span id="cnt"></span><div class="bar p"><i id="pb"></i></div></div><div id="q" style="margin-top:14px"></div>`, mount(){
+    const left = () => deck.filter(c => lv[c.id] < 2);
+    const newRound = () => { round = shuffle(left()).slice(0,7); ri = 0; };
+    const upd = () => { const d = deck.filter(c=>lv[c.id]===2).length; $('#cnt').textContent = `끝낸 키워드 ${d} / ${deck.length}`; $('#pb').style.width = (d/deck.length*100)+'%'; };
+    const next = () => {
+      upd();
+      if(!left().length){ $('#q').innerHTML = `<div class="card" style="text-align:center"><div class="big-score">완료</div><p class="sub" style="margin:10px 0 18px">${deck.length}개 모두 객관식과 쓰기를 통과했어요.</p><button class="btn block" data-back>돌아가기</button></div>`; return; }
+      if(ri >= round.length) newRound();
+      const c = round[ri++];
+      if(lv[c.id] === 0){
+        const m = kwMC(c, deck);
+        $('#q').innerHTML = `<div class="qcard"><div class="qmeta"><span class="tag">객관식</span></div><div class="qtext">${esc(m.prompt)}</div><div class="opts">${m.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="no">${NO[k]}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="fb"></div></div>`;
+        document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+          const k = +b.dataset.k, ok = k === m.ans;
+          document.querySelectorAll('.opt').forEach(x => { x.disabled = true; if(+x.dataset.k===m.ans) x.classList.add('right'); });
+          if(!ok) b.classList.add('wrong');
+          recordCard(c.id, ok); if(ok) lv[c.id] = 1; else round.push(c);
+          $('#fb').innerHTML = `<button class="btn block" style="margin-top:16px" id="nx">${ok?'계속':'다음'}</button>`;
+          $('#nx').onclick = next; save();
+        });
+      } else {
+        $('#q').innerHTML = `<div class="qcard"><div class="qmeta"><span class="tag">직접 쓰기</span></div><div class="qtext">${esc(c.def)}</div><div class="write"><input class="inp" id="w" placeholder="키워드를 써 보세요" autocomplete="off"><button class="btn" id="ok">확인</button></div><div id="fb"></div></div>`;
+        const w = $('#w'); w.focus();
+        const check = () => {
+          const ok = norm(w.value) === norm(c.term) && w.value.trim();
+          w.disabled = true; $('#ok').disabled = true;
+          $('#fb').innerHTML = `<div class="exp"><div class="hd ${ok?'ok':'no'}">${ok?'정답':'정답: '+esc(c.term)}</div>${ok?'':'띄어쓰기나 표기만 다르면 맞은 걸로 바꿀 수 있어요.'}</div>
+            <div class="grid2" style="margin-top:12px">${ok?'':'<button class="btn ghost" id="ovr">맞은 걸로 하기</button>'}<button class="btn" id="nx" ${ok?'style="grid-column:1/-1"':''}>다음</button></div>`;
+          const fin = r => { recordCard(c.id, r); if(r) lv[c.id] = 2; else { lv[c.id] = 0; round.push(c); } save(); next(); };
+          $('#nx').onclick = () => fin(!!ok);
+          const o = $('#ovr'); if(o) o.onclick = () => { fin(true); };
+        };
+        $('#ok').onclick = check; w.onkeydown = e => { if(e.key === 'Enter' && !w.disabled) check(); };
+      }
+    };
+    newRound(); next();
+  }};
+};
+
+/* ---------- MODE: test ---------- */
+VIEWS.m_test = ({cards, name, n}) => {
+  const deck = cardsOf(cards);
+  if(!n) return {title:name+' · 테스트', html:`<h1>테스트</h1><p class="sub">객관식과 O/X가 섞여서 나와요. 끝나고 한 번에 채점해요.</p>
+    <label class="f">문항 수</label><div class="chips" id="ns">${[10,20,deck.length].filter((v,i,a)=>v<=deck.length&&a.indexOf(v)===i).map(v=>`<button class="chip" data-n="${v}">${v===deck.length?'전부 ('+v+')':v+'개'}</button>`).join('') || `<button class="chip" data-n="${deck.length}">${deck.length}개</button>`}</div>`,
+    mount(){ document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => go('m_test', {cards, name, n:+b.dataset.n}, false)); }};
+  const sel = pick(deck, n);
+  const items = sel.map(c => {
+    if(Math.random() < .35 && deck.length > 1){
+      const truth = Math.random() < .5; const other = pick(deck.filter(x => x.term !== c.term), 1)[0];
+      if(!other) return {c, ...kwMC(c, deck), type:'mc'};
+      return {c, type:'ox', prompt:`${(truth?c:other).def}\n→ ${c.term}`, opts:['O','X'], ans: truth ? 0 : 1};
+    }
+    return {c, ...kwMC(c, deck), type:'mc'};
+  });
+  const pickd = {};
+  return {title:name+' · 테스트', html:`<div id="tl" class="list">${items.map((it,i) => `<div class="qcard"><div class="qmeta"><span class="tag">${i+1}번 · ${it.type==='ox'?'O/X':'객관식'}</span></div><div class="qtext">${esc(it.prompt)}</div><div class="opts">${it.opts.map((o,k)=>`<button class="opt" data-i="${i}" data-k="${k}"><span class="no">${it.type==='ox'?o:k+1}</span><span>${it.type==='ox'?(k?'틀림':'맞음'):esc(o)}</span></button>`).join('')}</div></div>`).join('')}</div>
+  <div class="stick"><button class="btn block" id="sub">제출하고 채점</button></div><div id="res"></div>`,
+  mount(){
+    document.querySelectorAll('.opt').forEach(b => b.onclick = () => { const i = b.dataset.i; pickd[i] = +b.dataset.k; document.querySelectorAll(`.opt[data-i="${i}"]`).forEach(x => x.classList.toggle('sel', x===b)); });
+    $('#sub').onclick = () => {
+      let ok = 0;
+      items.forEach((it,i) => { const r = pickd[i] === it.ans; if(r) ok++; recordCard(it.c.id, r);
+        document.querySelectorAll(`.opt[data-i="${i}"]`).forEach(x => { x.disabled = true; x.classList.remove('sel'); const k=+x.dataset.k; if(k===it.ans) x.classList.add('right'); else if(k===pickd[i]) x.classList.add('wrong'); }); });
+      save(); $('#sub').parentElement.remove();
+      $('#res').innerHTML = `<div class="card" style="text-align:center;margin-top:16px"><div class="big-score">${Math.round(ok/items.length*100)}점</div><p class="sub" style="margin:10px 0 18px">${items.length}문제 중 ${ok}개 맞음 · 틀린 키워드는 복습에 들어갔어요</p><button class="btn block" id="re">다시 보기</button></div>`;
+      $('#re').onclick = () => go('m_test', {cards, name}, false);
+      $('#res').scrollIntoView({behavior:'smooth'});
+    };
+  }};
+};
+
+/* ---------- MODE: match ---------- */
+VIEWS.m_match = ({cards, name}) => {
+  const deck = cardsOf(cards);
+  const seenT = new Set(), seenD = new Set(), sel = [];
+  shuffle(deck).forEach(c => { if(sel.length < 6 && !seenT.has(c.term) && !seenD.has(c.def)){ seenT.add(c.term); seenD.add(c.def); sel.push(c); } });
+  if(sel.length < 2) return {title:'카드 맞추기', html:emptyBox('match','맞출 카드가 부족해요','키워드가 서로 다른 카드가 2개 이상 있어야 해요.')};
+  const tiles = shuffle(sel.flatMap(c => [{id:c.id, x:c.term}, {id:c.id, x:c.def}]));
+  let t0 = 0, timer = null, first = null, left = sel.length, pen = 0;
+  return {title:name+' · 카드 맞추기', html:`<div class="between" style="margin-bottom:14px"><b>키워드와 설명을 짝지어 보세요</b><span class="timer pill" id="tm">0.0초</span></div>
+  <div class="mgrid">${tiles.map((t,i)=>`<button class="mt" data-i="${i}">${esc(t.x)}</button>`).join('')}</div><div id="res"></div>`,
+  mount(){
+    const tick = () => { $('#tm').textContent = ((Date.now()-t0)/1000 + pen).toFixed(1)+'초'; };
+    document.querySelectorAll('.mt').forEach(b => b.onclick = () => {
+      if(!t0){ t0 = Date.now(); timer = setInterval(tick, 100); }
+      if(!first){ first = b; b.classList.add('sel'); return; }
+      if(first === b){ b.classList.remove('sel'); first = null; return; }
+      const a = tiles[first.dataset.i], c = tiles[b.dataset.i];
+      if(a.id === c.id){ [first,b].forEach(x => x.classList.add('gone')); left--; }
+      else { pen += 1; [first,b].forEach(x => { x.classList.remove('sel'); x.classList.add('bad'); setTimeout(()=>x.classList.remove('bad'),400); }); }
+      first.classList.remove('sel'); first = null;
+      if(!left){ clearInterval(timer); tick(); const t = ((Date.now()-t0)/1000+pen).toFixed(1);
+        $('#res').innerHTML = `<div class="card" style="text-align:center;margin-top:16px"><div class="big-score">${t}초</div><p class="sub" style="margin:10px 0 18px">틀릴 때마다 1초씩 더해져요</p><button class="btn block" id="re">한 판 더</button></div>`;
+        $('#re').onclick = () => go('m_match', {cards, name}, false); }
+    });
+    cleanup = () => clearInterval(timer);
+  }};
+};
+
+/* ---------- MODE: blast ---------- */
+VIEWS.m_blast = ({cards, name}) => {
+  const deck = cardsOf(cards);
+  return {title:name+' · Blast', html:`<div class="between" style="margin-bottom:10px"><div class="hearts" id="hp"></div><span class="pill" id="sc">0점</span></div>
+  <div class="prompt" id="pr">설명에 맞는 키워드를 맞혀서 터뜨리세요</div>
+  <div class="arena" id="ar"></div><div id="res"></div>`, mount(){
+    const ar = $('#ar'); for(let k=0;k<40;k++){ const s = document.createElement('i'); s.className='st'; s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%'; ar.appendChild(s); }
+    let hp = 3, score = 0, speed = 45, rocks = [], q = null, raf = 0, last = 0, over = false;
+    const drawHp = () => $('#hp').innerHTML = [0,1,2].map(k => `<span style="opacity:${k<hp?1:.2}">${ic('heart',20)}</span>`).join('');
+    const spawn = () => {
+      rocks.forEach(r => r.el.remove()); rocks = [];
+      const c = deck[Math.random()*deck.length|0]; q = kwMC(c, deck); q.card = c;
+      $('#pr').textContent = q.prompt;
+      const W = ar.clientWidth, n = q.opts.length;
+      q.opts.forEach((o,k) => { const el = document.createElement('button'); el.className='ast'; el.textContent=o; ar.appendChild(el);
+        const w = el.offsetWidth; const x = Math.max(6, Math.min(W-w-6, (W/n)*k + (W/n - w)/2 + (Math.random()-.5)*20));
+        const r = {el, x, y:-50 - Math.random()*90, k}; el.style.transform=`translate(${x}px,${r.y}px)`;
+        el.onclick = () => hit(r); rocks.push(r); });
+    };
+    const hit = r => {
+      if(over) return;
+      if(r.k === q.ans){ r.el.classList.add('boom'); score += 10; speed += 3; $('#sc').textContent = score+'점'; setTimeout(spawn, 280); rocks = rocks.filter(x=>x!==r); rocks.forEach(x=>x.el.style.opacity=.3); rocks.forEach(x=>x.dead=1); }
+      else { r.el.classList.add('miss'); lose(); }
+    };
+    const lose = () => { hp--; drawHp(); if(hp <= 0) end(); };
+    const end = () => { over = true; cancelAnimationFrame(raf);
+      $('#res').innerHTML = `<div class="card" style="text-align:center;margin-top:16px"><div class="big-score">${score}점</div><p class="sub" style="margin:10px 0 18px">마지막 문제 정답: ${esc(q.opts[q.ans])}</p><button class="btn block" id="re">다시 하기</button></div>`;
+      $('#re').onclick = () => go('m_blast', {cards, name}, false); };
+    const loop = t => { if(over) return; const dt = last ? (t-last)/1000 : 0; last = t; const H = ar.clientHeight;
+      let fell = false;
+      rocks.forEach(r => { if(r.dead) return; r.y += speed*dt; r.el.style.transform = `translate(${r.x}px,${r.y}px)`; if(r.y > H) fell = true; });
+      if(fell && rocks.some(r => r.k===q.ans && !r.dead)){ lose(); if(!over) spawn(); }
+      raf = requestAnimationFrame(loop); };
+    drawHp(); spawn(); raf = requestAnimationFrame(loop);
+    cleanup = () => { over = true; cancelAnimationFrame(raf); };
+  }};
+};
+
+/* ---------- MODE: blocks ---------- */
+const SHAPES = [[[0,0]],[[0,0],[0,1]],[[0,0],[1,0]],[[0,0],[0,1],[0,2]],[[0,0],[1,0],[2,0]],[[0,0],[0,1],[1,0],[1,1]],[[0,0],[1,0],[1,1]],[[0,1],[1,0],[1,1]],[[0,0],[0,1],[1,1]]];
+const BCOL = ['#0b6ce3','#3b8cf0','#d9861a','#3b7bff','#14a06b','#6d4ef6'];
+VIEWS.m_blocks = ({cards, name}) => {
+  const deck = cardsOf(cards);
+  return {title:name+' · 블록', html:`<div class="between" style="margin-bottom:10px"><span class="pill" id="sc">0점</span><span class="muted" style="font-size:14px" id="st">문제를 맞히면 블록을 받아요</span></div>
+  <div class="board" id="bd"></div><div id="area" style="margin-top:16px"></div>`, mount(){
+    const N = 8; let g = [...Array(N)].map(() => Array(N).fill(null)), score = 0, piece = null, over = false;
+    const bd = $('#bd');
+    const fits = (sh, r, c) => sh.every(([dr,dc]) => r+dr<N && c+dc<N && !g[r+dr][c+dc]);
+    const anyFit = sh => { for(let r=0;r<N;r++) for(let c=0;c<N;c++) if(fits(sh,r,c)) return true; return false; };
+    const draw = () => { bd.innerHTML = g.map((row,r) => row.map((v,c) => `<button class="cell ${v?'f':''}" data-r="${r}" data-c="${c}" style="${v?'background:'+v:''}" aria-label="칸"></button>`).join('')).join('');
+      bd.querySelectorAll('.cell').forEach(el => { el.onclick = () => place(+el.dataset.r, +el.dataset.c);
+        el.onmouseenter = () => { if(!piece) return; const r=+el.dataset.r,c=+el.dataset.c; if(fits(piece.sh,r,c)) piece.sh.forEach(([dr,dc])=>bd.children[(r+dr)*N+c+dc].classList.add('prev')); };
+        el.onmouseleave = () => bd.querySelectorAll('.prev').forEach(x=>x.classList.remove('prev')); }); };
+    const clearLines = () => {
+      const rows = [], cols = [];
+      for(let i=0;i<N;i++){ if(g[i].every(Boolean)) rows.push(i); if(g.every(r=>r[i])) cols.push(i); }
+      rows.forEach(r => g[r] = Array(N).fill(null)); cols.forEach(c => g.forEach(r => r[c] = null));
+      const n = rows.length + cols.length; if(n){ score += n*80; toast(n+'줄 지웠어요'); }
+    };
+    const place = (r, c) => {
+      if(!piece || over) return;
+      if(!fits(piece.sh, r, c)){ bd.classList.add('shake'); setTimeout(()=>bd.classList.remove('shake'),350); return; }
+      piece.sh.forEach(([dr,dc]) => g[r+dr][c+dc] = piece.col); score += piece.sh.length*5; piece = null;
+      clearLines(); $('#sc').textContent = score+'점'; draw(); ask();
+    };
+    const garbage = () => { const empty = []; g.forEach((row,r)=>row.forEach((v,c)=>{ if(!v) empty.push([r,c]); })); if(empty.length){ const [r,c] = empty[Math.random()*empty.length|0]; g[r][c] = 'var(--faint)'; } draw(); };
+    const end = msg => { over = true; $('#area').innerHTML = `<div class="card" style="text-align:center"><div class="big-score">${score}점</div><p class="sub" style="margin:10px 0 18px">${msg}</p><button class="btn block" id="re">다시 하기</button></div>`; $('#re').onclick = () => go('m_blocks',{cards,name},false); };
+    const ask = () => {
+      if(over) return;
+      const c = deck[Math.random()*deck.length|0], m = kwMC(c, deck);
+      $('#st').textContent = '문제를 맞히면 블록을 받아요';
+      $('#area').innerHTML = `<div class="qcard"><div class="qtext" style="font-size:16px">${esc(m.prompt)}</div><div class="opts">${m.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="no">${NO[k]}</span><span>${esc(o)}</span></button>`).join('')}</div></div>`;
+      document.querySelectorAll('#area .opt').forEach(b => b.onclick = () => {
+        const ok = +b.dataset.k === m.ans;
+        if(ok){ const sh = SHAPES[Math.random()*SHAPES.length|0]; piece = {sh, col:BCOL[Math.random()*BCOL.length|0]};
+          if(!anyFit(sh)) return end('더 놓을 자리가 없어요');
+          const w = Math.max(...sh.map(s=>s[1]))+1;
+          $('#st').textContent = '빈칸을 눌러 블록을 놓으세요';
+          $('#area').innerHTML = `<div class="panel row" style="justify-content:center;gap:16px"><span class="piece" style="grid-template-columns:repeat(${w},18px)">${[...Array((Math.max(...sh.map(s=>s[0]))+1)*w)].map((_,k)=>`<i style="background:${sh.some(([r,cc])=>r*w+cc===k)?piece.col:'transparent'}"></i>`).join('')}</span><b>이 블록을 놓을 칸을 누르세요</b><span class="muted" style="font-size:13px">(블록의 왼쪽 위 기준)</span></div>`;
+        } else { b.classList.add('wrong','shake'); document.querySelectorAll('#area .opt')[m.ans].classList.add('right'); garbage(); toast('정답: '+m.opts[m.ans]+' · 방해 블록 하나가 생겼어요'); setTimeout(ask, 1300); }
+      });
+    };
+    draw(); ask(); cleanup = () => { over = true; };
+  }};
+};
+
+/* ---------- MODE: gems ---------- */
+const GEMC = ['#3b9bff','#16a36a','#e2483d','#8f65ff','#f2b705'];
+const gemSvg = c => `<svg class="gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z" fill="${c}"/><path d="M2 9h20M12 21 8 9l4-6 4 6z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/></svg>`;
+VIEWS.m_gems = ({cards, name}) => {
+  const deck = cardsOf(cards);
+  return {title:name+' · 보석', html:`<div class="between"><span class="pill" id="gc">보석 0개</span><span class="pill timer" id="tm">60초</span></div>
+  <p class="sub" style="margin:10px 0 0">연속으로 맞힐수록 더 귀한 보석을 캐요. 틀리면 연속이 끊겨요.</p>
+  <div class="gemrow" id="gr"></div><div class="row" style="gap:6px;font-size:14px;font-weight:700" id="streak"></div><div id="area" style="margin-top:12px"></div>`, mount(){
+    let t = 60, gems = 0, streak = 0, over = false;
+    const timer = setInterval(() => { t--; $('#tm').textContent = t+'초'; $('#tm').classList.toggle('low', t<=10); if(t<=0) end(); }, 1000);
+    const end = () => { if(over) return; over = true; clearInterval(timer);
+      $('#area').innerHTML = `<div class="card" style="text-align:center"><div class="big-score">${gems}개</div><p class="sub" style="margin:10px 0 18px">60초 동안 캔 보석</p><button class="btn block" id="re">다시 캐기</button></div>`;
+      $('#re').onclick = () => go('m_gems',{cards,name},false); };
+    const ask = () => {
+      if(over) return;
+      const c = deck[Math.random()*deck.length|0], m = kwMC(c, deck);
+      $('#streak').innerHTML = streak ? `${ic('flame',16)} ${streak}연속` : '';
+      $('#area').innerHTML = `<div class="qcard"><div class="qtext" style="font-size:16px">${esc(m.prompt)}</div><div class="opts">${m.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="no">${NO[k]}</span><span>${esc(o)}</span></button>`).join('')}</div></div>`;
+      document.querySelectorAll('#area .opt').forEach(b => b.onclick = () => {
+        if(over) return;
+        if(+b.dataset.k === m.ans){ streak++; const tier = Math.min(4, Math.floor(streak/3)); const n = 1 + tier; gems += n;
+          for(let k=0;k<n;k++) $('#gr').insertAdjacentHTML('beforeend', gemSvg(GEMC[tier]));
+          $('#gc').textContent = '보석 '+gems+'개'; ask(); }
+        else { streak = 0; b.classList.add('wrong','shake'); document.querySelectorAll('#area .opt')[m.ans].classList.add('right'); setTimeout(ask, 900); }
+      });
+    };
+    ask(); cleanup = () => { over = true; clearInterval(timer); };
+  }};
+};
+
+/* ---------- QUIZ (객관식만) ---------- */
+let QZ = {kinds:['concept','real'], units:[], n:10};
+VIEWS.quiz = () => {
+  if(!DATA.questions.length) return {html:`<h1>문제</h1>${emptyBox('quiz','아직 문제가 없어요','개념 확인 문제와 문제집 실전 문제가 들어오면 여기서 풀 수 있어요.')}`};
+  const pool = qPool(QZ.kinds, QZ.units);
+  const cnt = k => DATA.questions.filter(q => q.kind === k).length;
+  return {html:`<h1>문제</h1><p class="sub">모두 객관식이에요. 고르면 바로 채점하고 해설이 나와요.</p>
+  ${kindChips(QZ.kinds, DATA.questions)}
+  ${unitChips(QZ.units)}
+  <label class="f">문항 수</label><div class="chips">${[10,20,0].map(v=>`<button class="chip ${QZ.n===v?'on':''}" data-n="${v}">${v?v+'개':'전부'}</button>`).join('')}</div>
+  <p class="sub" style="margin-top:18px">고른 범위에 ${pool.length}문제가 있어요.</p>
+  <button class="btn block" style="margin-top:12px" id="go" ${pool.length?'':'disabled'}>풀기 시작</button>`,
+  mount(){
+    bindKindChips(QZ.kinds, () => go('quiz',{},false));
+    document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { QZ.n = +b.dataset.n; go('quiz',{},false); });
+    bindUnitChips(QZ.units, () => go('quiz',{},false));
+    $('#go').onclick = () => { const ids = shuffle(pool).slice(0, QZ.n || pool.length).map(q=>q.id); go('solve', {ids, title: QZ.kinds.length===2?'섞어 풀기':KIND_L[QZ.kinds[0]]}); };
+  }};
+};
+const qPool = (kinds, units) => DATA.questions.filter(q => kinds.includes(q.kind) && (!units.length || units.includes(q.unit)));
+const KIND_L = {concept:'개념 확인', real:'실전'};
+const kindChips = (sel, base) => `<label class="f">문제 종류 (둘 다 고를 수 있어요)</label><div class="chips">${['concept','real'].map(k=>`<button class="chip ${sel.includes(k)?'on':''}" data-kind="${k}">${KIND_L[k]}${cntB(base.filter(q=>q.kind===k).length)}</button>`).join('')}</div>`;
+function bindKindChips(sel, re){ document.querySelectorAll('[data-kind]').forEach(b => b.onclick = () => { const k = b.dataset.kind, i = sel.indexOf(k); if(i<0) sel.push(k); else { if(sel.length === 1) return toast('하나는 골라야 해요'); sel.splice(i,1); } re(); }); }
+const unitChips = sel => DATA.units.length ? `<label class="f">단원 (여러 개 고를 수 있어요)</label><div class="chips hs"><button class="chip ${sel.length?'':'on'}" data-u="">전체</button>${DATA.units.map(u=>`<button class="chip ${sel.includes(u.id)?'on':''}" data-u="${u.id}">${u.icon?'<b style="font-weight:inherit;opacity:.55;margin-right:2px">'+esc(u.icon)+'</b>':''}${esc(u.name)}</button>`).join('')}</div>` : '';
+function bindUnitChips(sel, re){ document.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { const u = b.dataset.u; if(!u) sel.length = 0; else { const i = sel.indexOf(u); i<0 ? sel.push(u) : sel.splice(i,1); } re(); }); }
+
+/* 자료(지문) → 연표 → 발문 → <보기> 순서. 기출 형식 그대로 */
+function qBody(q){
+  const tl = q.tl && q.tl.length > 1 ? `<div class="tlq"><div class="tlrow" style="grid-template-columns:repeat(${q.tl.length},1fr)">${q.tl.map((e,k) => `<div class="tlev"><i></i><span>${rich(e)}</span>${k < q.tl.length-1 ? `<b>(${'가나다라마바사'[k]})</b>` : ''}</div>`).join('')}</div></div>` : '';
+  const bogi = q.bogi && q.bogi.length ? `<div class="bogi"><div class="bl">보기</div>${q.bogi.map(b => `<div>${rich(b)}</div>`).join('')}</div>` : '';
+  return `${q.passage?`<div class="passage"><div class="pl">자료</div>${rich(q.passage)}</div>`:''}${tl}<div class="qtext">${rich(q.q)}${q.pts?` <span class="pts">[${q.pts}점]</span>`:''}</div>${bogi}`;
+}
+function qHtml(q, i, total){
+  const st = S.qstar && S.qstar[q.id];
+  return `<div class="qcard"><div class="qhead"><span class="qn">${i+1}.</span><span class="ty">객관식</span>${q.kind==='real'?`<span class="ty">${esc(q.source||'문제집')}</span>`:''}<span class="sp"></span>
+  <button class="rd" data-read>${ic('sound',18)} 읽기</button><button class="ib stb ${st?'on':''}" data-qstar aria-label="별표">${ic('star',20)}</button></div>
+  ${qBody(q)}
+  <div class="opts">${q.choices.map((o,k)=>`<button class="opt" data-k="${k}"><span class="no">${NO[k]}</span><span>${rich(o)}</span></button>`).join('')}</div>
+  ${q.hints && q.hints.length ? `<button class="hintbtn" data-hint>${ic('bulb',17)} 힌트</button><div data-hintbox></div>` : ''}<div id="fb"></div></div>`;
+}
+const HINT_LBL = ['방향','핵심','거의 정답'];
+const stripTags = h => h.replace(/<[^>]+>/g,'');
+function bindQExtras(q){
+  const rd = document.querySelector('[data-read]'); if(rd) rd.onclick = () => say(stripTags((q.passage||'')+'. '+q.q+'. '+(q.bogi||[]).join('. ')+'. '+q.choices.map((c,k)=>(k+1)+'번, '+c).join('. ')));
+  const st = document.querySelector('[data-qstar]'); if(st) st.onclick = () => { S.qstar = S.qstar || {}; if(S.qstar[q.id]) delete S.qstar[q.id]; else S.qstar[q.id] = Date.now(); st.classList.toggle('on', !!S.qstar[q.id]); save(); };
+  const hb = document.querySelector('[data-hint]'); if(!hb) return;
+  let h = 0; const box = document.querySelector('[data-hintbox]'), n = q.hints.length;
+  const show = () => { hb.innerHTML = `${ic('bulb',17)} 힌트 ${h}/${n}`;
+    box.innerHTML = `<div class="hintbox"><div class="between"><span class="hl">${h}. ${HINT_LBL[h-1]||'힌트'}</span><button class="ib" data-hx aria-label="닫기">${ic('close',18)}</button></div><div class="hx">${rich(q.hints[h-1])}</div>${h<n?'<button class="hn" data-hn>다음 힌트 →</button>':''}</div>`;
+    box.querySelector('[data-hx]').onclick = () => box.innerHTML = '';
+    const nx = box.querySelector('[data-hn]'); if(nx) nx.onclick = () => { h++; show(); }; };
+  hb.onclick = () => { if(!h) h = 1; show(); };
+}
+const expHtml = (q, ok) => `<div class="exp"><div class="hd ${ok?'ok':'no'}">${ok?'정답이에요':'오답 · 정답은 '+NO[q.answer]}</div>${rich(q.exp||'')}${q.kind==='real'&&q.source?`<div class="muted" style="margin-top:8px;font-size:13px">출처: ${esc(q.source)}</div>`:''}</div>`;
+
+/* solve: 하나씩 바로 채점 (복습 모드도 이걸 씀) */
+VIEWS.solve = ({ids, title, review}) => {
+  const qs = ids.map(qById).filter(Boolean);
+  let i = 0, ok = 0, sel = null, t0 = Date.now(); const wrongs = [], done = {};
+  return {title, right:' ', meta:`${ic('clock',13)} <span id="tm">00:00</span> · 진행 <span id="pg">0/${qs.length}</span>`, html:`<div id="box"></div>`, mount(){
+    const bot = document.createElement('div'); bot.className = 'qbottom';
+    bot.innerHTML = `<div class="in"><button class="pv" id="qpv">← 이전</button><span class="cn" id="qcn"></span><button class="ok" id="qok" disabled>확인</button></div>`;
+    document.body.appendChild(bot);
+    const fmt = s => String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+    const timer = setInterval(() => { const t = $('#tm'); if(t) t.textContent = fmt(Math.floor((Date.now()-t0)/1000)); }, 1000);
+    cleanup = () => { clearInterval(timer); bot.remove(); };
+    const prog = () => { const d = Object.keys(done).length; $('#pg').textContent = d+'/'+qs.length; $('#pb').style.width = (d/qs.length*100)+'%'; };
+    const finish = () => {
+      bot.remove(); document.body.classList.remove('playing'); clearInterval(timer);
+      $('#box').innerHTML = `<div class="card" style="text-align:center"><div class="big-score">${ok}/${qs.length}</div><p class="sub" style="margin:10px 0 18px">걸린 시간 ${fmt(Math.floor((Date.now()-t0)/1000))} · ${wrongs.length ? '틀린 문제는 오답노트와 복습에 들어갔어요' : '모두 맞혔어요'}</p><div class="grid2">${wrongs.length?'<button class="btn ghost" id="rw">틀린 것만 다시</button>':''}<button class="btn" data-back ${wrongs.length?'':'style="grid-column:1/-1"'}>끝내기</button></div></div>`;
+      const rw = $('#rw'); if(rw) rw.onclick = () => go('solve', {ids:wrongs, title:'틀린 문제 다시'}, false);
+    };
+    const show = () => {
+      const q = qs[i]; sel = null;
+      $('#box').innerHTML = qHtml(q, i, qs.length); bindQExtras(q);
+      $('#qcn').textContent = (i+1)+' / '+qs.length; $('#qpv').disabled = i === 0;
+      const okb = $('#qok');
+      if(done[q.id] !== undefined){ // 이미 푼 문제 다시 보기
+        const k = done[q.id];
+        document.querySelectorAll('#box .opt').forEach(x => { x.disabled = true; const j=+x.dataset.k; if(j===q.answer) x.classList.add('right'); else if(j===k) x.classList.add('wrong'); });
+        $('#fb').innerHTML = expHtml(q, k === q.answer);
+        okb.disabled = false; okb.textContent = i+1 < qs.length ? '다음' : '결과 보기';
+        okb.onclick = () => { if(i+1 < qs.length){ i++; show(); window.scrollTo(0,0); } else finish(); };
+        return;
+      }
+      okb.disabled = true; okb.textContent = '확인';
+      document.querySelectorAll('#box .opt').forEach(b => b.onclick = () => { sel = +b.dataset.k; document.querySelectorAll('#box .opt').forEach(x => x.classList.toggle('sel', x===b)); okb.disabled = false; });
+      okb.onclick = () => {
+        if(sel === null) return;
+        const r = sel === q.answer; done[q.id] = sel;
+        if(r) ok++; else wrongs.push(q.id);
+        recordQ(q.id, r); if(review){ reviewResult('q:'+q.id, r); logIt('review'); } save(); prog(); show();
+        $('#fb').scrollIntoView({behavior:'smooth', block:'nearest'});
+      };
+    };
+    $('#qpv').onclick = () => { if(i > 0){ i--; show(); window.scrollTo(0,0); } };
+    prog(); show();
+  }};
+};
+
+/* ---------- EXAM MODE ---------- */
+let EX = {units:[], n:24, min:50, kinds:['concept','real']};
+VIEWS.examset = () => {
+  if(!DATA.questions.length) return {title:'시험 모드', html:`<h1>시험 모드</h1>${emptyBox('clock','아직 문제가 없어요','문제가 들어오면 시간·문항 수·단원을 정해서 모의고사처럼 풀 수 있어요.')}`};
+  const pool = qPool(EX.kinds, EX.units);
+  return {title:'시험 모드', html:`<h1>시험 모드</h1><p class="sub">채점과 해설은 다 풀고 제출한 뒤에 나와요.</p>
+  ${kindChips(EX.kinds, DATA.questions)}
+  ${unitChips(EX.units)}
+  <label class="f">문항 수</label><div class="chips">${[10,20,24,30].map(v=>`<button class="chip ${EX.n===v?'on':''}" data-n="${v}">${v}문항${v===24?' (실제 시험)':''}</button>`).join('')}</div>
+  <label class="f">제한 시간</label><div class="chips">${[15,30,45,50].map(v=>`<button class="chip ${EX.min===v?'on':''}" data-m="${v}">${v}분</button>`).join('')}</div>
+  <p class="sub" style="margin-top:18px">고른 범위에 ${pool.length}문제 · ${Math.min(EX.n,pool.length)}문항으로 시작해요.</p>
+  <button class="btn block" style="margin-top:12px" id="go" ${pool.length?'':'disabled'}>시험 시작</button>`,
+  mount(){
+    bindKindChips(EX.kinds, () => go('examset',{},false));
+    document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { EX.n = +b.dataset.n; go('examset',{},false); });
+    document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { EX.min = +b.dataset.m; go('examset',{},false); });
+    bindUnitChips(EX.units, () => go('examset',{},false));
+    $('#go').onclick = () => go('exam', {ids:shuffle(pool).slice(0,EX.n).map(q=>q.id), min:EX.min});
+  }};
+};
+VIEWS.exam = ({ids, min}) => {
+  const qs = ids.map(qById).filter(Boolean); const ans = {}; let i = 0, left = min*60, done = false;
+  return {title:'시험 중', right:`<span class="pill timer" id="tm"></span>`, html:`<div class="nav" id="nav"></div><div id="box"></div>
+  <div class="grid2" style="margin-top:14px"><button class="btn ghost" id="pv">이전</button><button class="btn ghost" id="nx">다음</button></div>
+  <button class="btn block" style="margin-top:12px" id="sub">제출하기</button><div id="res"></div>`, mount(){
+    const fmt = s => String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+    const timer = setInterval(() => { left--; const t = $('#tm'); if(t){ t.textContent = fmt(left); t.classList.toggle('low', left<=60); } if(left<=0) submit(true); }, 1000);
+    cleanup = () => clearInterval(timer);
+    $('#tm').textContent = fmt(left);
+    const nav = () => $('#nav').innerHTML = qs.map((q,k)=>`<button class="${ans[k]!==undefined?'done':''} ${k===i?'cur':''}" data-j="${k}">${k+1}</button>`).join('');
+    const show = () => { nav(); $('#box').innerHTML = qHtml(qs[i], i, qs.length); bindQExtras(qs[i]);
+      document.querySelectorAll('#box .opt').forEach(b => { if(+b.dataset.k === ans[i]) b.classList.add('sel');
+        b.onclick = () => { ans[i] = +b.dataset.k; document.querySelectorAll('#box .opt').forEach(x=>x.classList.toggle('sel',x===b)); nav(); }; });
+      document.querySelectorAll('[data-j]').forEach(b => b.onclick = () => { i = +b.dataset.j; show(); }); };
+    $('#pv').onclick = () => { if(i>0){ i--; show(); } };
+    $('#nx').onclick = () => { if(i<qs.length-1){ i++; show(); } };
+    const submit = auto => {
+      if(done) return;
+      const blank = qs.length - Object.keys(ans).length;
+      if(!auto && blank && !confirm(`안 푼 문제가 ${blank}개 있어요. 제출할까요?`)) return;
+      done = true; clearInterval(timer);
+      let ok = 0, got = 0, tot = 0; qs.forEach((q,k) => { const r = ans[k] === q.answer, p = q.pts || 1; tot += p; if(r){ ok++; got += p; } recordQ(q.id, r); }); save();
+      const used = min*60 - Math.max(0,left);
+      $('#nav').remove(); $('#pv').parentElement.remove(); $('#sub').remove();
+      $('#box').innerHTML = `<div class="card" style="text-align:center"><div class="sub">${auto?'시간이 끝나서 자동 제출됐어요':'제출 완료'}</div><div class="big-score" style="margin-top:8px">${Math.round(got/tot*1000)/10}점</div><p class="sub" style="margin:10px 0 0">${qs.length}문항 중 ${ok}개 정답 · 걸린 시간 ${fmt(used)}</p></div>
+      <h2>문항별 해설</h2><div class="list">${qs.map((q,k)=>{ const r = ans[k]===q.answer; return `<div class="qcard"><div class="qmeta"><span class="tag" style="${r?'':'background:var(--badSoft);color:var(--bad)'}">${k+1}번 · ${r?'정답':'오답'}</span>${q.kind==='real'?`<span class="tag src">${esc(q.source||'')}</span>`:''}</div>${qBody(q)}
+        <div class="opts">${q.choices.map((o,j)=>`<div class="opt ${j===q.answer?'right':j===ans[k]?'wrong':''}"><span class="no">${NO[j]}</span><span>${rich(o)}</span></div>`).join('')}</div>${expHtml(q,r)}</div>`;}).join('')}</div>`;
+      window.scrollTo(0,0);
+    };
+    $('#sub').onclick = () => submit(false);
+    show();
+  }};
+};
+
+/* ---------- REVIEW (1·3·7일) ---------- */
+VIEWS.review = () => {
+  const due = dueKeys(), qd = due.filter(k=>k[0]==='q'), kd = due.filter(k=>k[0]==='k');
+  const up = Object.entries(S.review).filter(([k,v]) => v.due > Date.now());
+  const byDay = {}; up.forEach(([k,v]) => { const d = Math.round((v.due - startOfDay())/DAY); byDay[d] = (byDay[d]||0)+1; });
+  return {title:'복습', html:`<h1>복습</h1><p class="sub">틀린 문제와 못 외운 키워드는 1일 → 3일 → 7일 뒤에 다시 나와요. 세 번 연속 맞히면 빠져요.</p>
+  <div class="hero" style="margin-top:16px"><div class="lbl">오늘 복습</div><div class="dd">${due.length}개</div><div class="lbl" style="margin-top:6px">문제 ${qd.length} · 키워드 ${kd.length}</div></div>
+  <div class="grid2" style="margin-top:14px"><button class="btn" id="rq" ${qd.length?'':'disabled'}>문제 복습</button><button class="btn" id="rk" ${kd.length?'':'disabled'}>키워드 복습</button></div>
+  <h2>다음 복습</h2>${Object.keys(byDay).length ? `<div class="list">${Object.keys(byDay).sort((a,b)=>a-b).map(d=>`<div class="li"><div class="gr"><div class="t">${d==1?'내일':d==2?'모레':d+'일 뒤'}</div></div><b>${byDay[d]}개</b></div>`).join('')}</div>` : '<p class="muted">예정된 복습이 없어요.</p>'}`,
+  mount(){
+    const a = $('#rq'); if(a) a.onclick = () => go('solve', {ids:qd.map(k=>k.slice(2)), title:'문제 복습', review:true});
+    const b = $('#rk'); if(b) b.onclick = () => go('kreview', {ids:kd.map(k=>k.slice(2))});
+  }};
+};
+VIEWS.kreview = ({ids}) => {
+  const deck = shuffle(cardsOf(ids)); let i = 0, ok = 0;
+  return {title:'키워드 복습', html:`<div class="prog"><span id="cnt"></span><div class="bar p"><i id="pb"></i></div></div><div id="box" style="margin-top:14px"></div>`, mount(){
+    const show = () => { $('#cnt').textContent = i+'/'+deck.length; $('#pb').style.width = (i/deck.length*100)+'%';
+      if(i >= deck.length){ $('#box').innerHTML = `<div class="card" style="text-align:center"><div class="big-score">${ok}/${deck.length}</div><p class="sub" style="margin:10px 0 18px">맞힌 건 다음 간격으로, 틀린 건 내일 다시 나와요</p><button class="btn block" data-back>끝내기</button></div>`; return; }
+      const c = deck[i], m = kwMC(c, allCards());
+      $('#box').innerHTML = `<div class="qcard"><div class="qmeta"><span class="tag">${esc(c.setName||'')}</span></div><div class="qtext">${esc(m.prompt)}</div><div class="opts">${m.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="no">${NO[k]}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="fb"></div></div>`;
+      document.querySelectorAll('#box .opt').forEach(b => b.onclick = () => {
+        const r = +b.dataset.k === m.ans; if(r) ok++;
+        document.querySelectorAll('#box .opt').forEach(x => { x.disabled = true; if(+x.dataset.k===m.ans) x.classList.add('right'); }); if(!r) b.classList.add('wrong');
+        recordCard(c.id, r); reviewResult('k:'+c.id, r); if(r && cs(c.id).mark==='conf' && !S.review['k:'+c.id]) cs(c.id).mark = 'known'; logIt('review'); save();
+        $('#fb').innerHTML = `<button class="btn block" style="margin-top:14px" id="nx">다음</button>`; $('#nx').onclick = () => { i++; show(); };
+      });
+    };
+    show();
+  }};
+};
+
+/* ---------- WRONG NOTE ---------- */
+let WN = 'wrong';
+VIEWS.wrongnote = () => {
+  const src = WN === 'wrong' ? S.wrong : (S.qstar||{});
+  const ids = Object.keys(src).filter(qById).sort((a,b)=>src[b]-src[a]);
+  const seg = `<div class="seg" style="margin-top:18px"><button data-wn="wrong" class="${WN==='wrong'?'on':''}">틀린 문제${cntB(Object.keys(S.wrong).filter(qById).length)}</button><button data-wn="star" class="${WN==='star'?'on':''}">별표 문제${cntB(Object.keys(S.qstar||{}).filter(qById).length)}</button></div>`;
+  const bindSeg = () => document.querySelectorAll('[data-wn]').forEach(b => b.onclick = () => { WN = b.dataset.wn; go('wrongnote',{},false); });
+  if(!ids.length) return {title:'오답노트', html:`<h1>오답노트</h1>${seg}${emptyBox('note', WN==='wrong'?'틀린 문제가 없어요':'별표한 문제가 없어요', WN==='wrong'?'문제를 풀다 틀리면 여기에 모여요.':'문제 화면 오른쪽 위 별을 누르면 여기에 모여요.')}`, mount:bindSeg};
+  return {title:'오답노트', html:`<h1>오답노트</h1>${seg}
+  <button class="btn block" style="margin:16px 0" id="all">${ids.length}문제 다시 풀기</button>
+  <div class="list">${ids.map(id => { const q = qById(id); return `<div class="panel"><div class="qmeta"><span class="tag">${esc(unitName(q.unit))||'문제'}</span>${q.kind==='real'?`<span class="tag src">${esc(q.source||'')}</span>`:''}<span class="tag src">${S.qs[id]?.tries||0}번 풂</span></div>
+    <div class="qtext" style="font-size:16px">${rich(q.q)}</div><div class="exp" style="margin-top:10px"><div class="hd ok">정답 ${NO[q.answer]} ${rich(q.choices[q.answer])}</div>${rich(q.exp||'')}</div>
+    <div class="row" style="margin-top:10px;justify-content:flex-end"><button class="chip" data-rm="${id}">${WN==='wrong'?'오답노트에서 빼기':'별표 빼기'}</button></div></div>`; }).join('')}</div>`,
+  mount(){
+    bindSeg();
+    $('#all').onclick = () => go('solve', {ids, title: WN==='wrong'?'오답 다시 풀기':'별표 문제'});
+    document.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { delete (WN==='wrong'?S.wrong:S.qstar)[b.dataset.rm]; save(); go('wrongnote',{},false); });
+  }};
+};
+
+/* ---------- TIMELINE ---------- */
+let TL = {units:[], hide:false};
+VIEWS.timeline = () => {
+  if(!DATA.timeline.length) return {title:'연표', html:`<h1>연표</h1>${emptyBox('line','아직 연표가 없어요','연도가 있는 키워드가 정리되면 시간순으로 여기 놓여요.')}`};
+  const list = DATA.timeline.filter(e => !TL.units.length || TL.units.includes(e.unit)).slice().sort((a,b)=>a.key-b.key);
+  return {title:'연표', html:`<h1>연표</h1>
+  <div class="legend"><span><i style="background:var(--p)"></i>교과서·학습지</span><span style="color:var(--gray)"><i style="background:var(--gray)"></i>찾아본 내용</span></div>
+  ${unitChips(TL.units)}
+  <div class="row" style="margin:16px 0"><button class="chip ${TL.hide?'on':''}" id="hd">연도 가리기</button>${TL.hide?'<span class="muted" style="font-size:13px">가린 칸을 누르면 보여요</span>':''}</div>
+  <div class="tl">${list.map(e => `<div class="ev ${e.src==='search'?'s':''}"><div class="y ${TL.hide?'hide':''}">${esc(e.year)}</div><div class="tx">${rich(e.x)}</div></div>`).join('')}</div>`,
+  mount(){
+    bindUnitChips(TL.units, () => go('timeline',{},false));
+    $('#hd').onclick = () => { TL.hide = !TL.hide; go('timeline',{},false); };
+    document.querySelectorAll('.y.hide').forEach(y => y.onclick = () => y.classList.remove('hide'));
+  }};
+};
+
+/* ---------- SETTINGS ---------- */
+VIEWS.settings = () => ({title:'설정', html:`<h1>설정</h1>
+  <div class="card" style="margin-top:18px"><b>계정</b><p class="sub" style="margin:6px 0 14px">VOCAP이랑 같은 구글 계정으로 로그인하면 폰·패드 기록이 이어져요.</p><div data-acct>${authCard()}</div></div>
+  <div class="card" style="margin-top:14px"><b>기본</b>
+    <label class="f">이름</label><input class="inp" id="nm" value="${esc(S.name)}" placeholder="홈에 보일 이름">
+    <label class="f">시험 시작일</label><input class="inp" type="date" id="es" value="${S.examStart||DATA.examStart}">
+    <label class="f">시험 마지막 날</label><input class="inp" type="date" id="ee" value="${S.examEnd||DATA.examEnd}">
+  </div>
+  <div class="card" style="margin-top:14px"><b>화면</b>
+    <label class="f">테마</label><div class="seg" id="th">${[['auto','기기 설정'],['light','밝게'],['dark','어둡게']].map(([k,l])=>`<button data-t="${k}" class="${S.theme===k?'on':''}">${l}</button>`).join('')}</div>
+    <label class="f">글자 크기</label><div class="seg" id="fs"><button data-b="0" class="${S.big?'':'on'}">보통</button><button data-b="1" class="${S.big?'on':''}">크게</button></div>
+  </div>
+  <div class="card" style="margin-top:14px"><b>학습 기록</b><p class="sub" style="margin:6px 0 14px">기록은 이 기기의 브라우저에 저장돼요. 기기를 바꿀 땐 내보낸 파일을 불러오면 돼요.</p>
+    <div class="grid2"><button class="btn soft2" id="ex">내보내기</button><button class="btn soft2" id="im">불러오기</button></div>
+    <input type="file" id="fi" accept=".json" hidden>
+    <button class="btn ghost block" style="margin-top:12px;color:var(--bad)" id="rs">기록 전부 지우기</button>
+  </div>`,
+  mount(){
+    bindAuth();
+    $('#nm').onchange = e => { S.name = e.target.value.trim(); save(); toast('저장했어요'); };
+    $('#es').onchange = e => { S.examStart = e.target.value; save(); toast('저장했어요'); };
+    $('#ee').onchange = e => { S.examEnd = e.target.value; save(); toast('저장했어요'); };
+    document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.theme = b.dataset.t; go('settings',{},false); });
+    document.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { S.big = b.dataset.b === '1'; go('settings',{},false); });
+    $('#ex').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})); a.download = 'epoch-기록-'+todayKey()+'.json'; a.click(); };
+    $('#im').onclick = () => $('#fi').click();
+    $('#fi').onchange = e => { const f = e.target.files[0]; if(!f) return; f.text().then(t => { try{ Object.assign(S, JSON.parse(t)); save(); toast('불러왔어요'); go('settings',{},false); }catch(err){ toast('파일을 읽을 수 없어요'); } }); };
+    $('#rs').onclick = () => { if(confirm('읽음 표시, 키워드 기록, 오답, 복습 일정이 모두 지워져요.')){ ['read','cards','qs','wrong','review','log'].forEach(k => S[k] = {}); S.streak = {last:null,n:0}; save(); toast('지웠어요'); go('home',{},false); } };
+  }});
+
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app = initializeApp({
+  apiKey: "AIzaSyBX63hV8FnrkrtAuh9644yw4BSV2GTUPv4",
+  authDomain: "vocap-e3e9e.firebaseapp.com",
+  projectId: "vocap-e3e9e",
+  storageBucket: "vocap-e3e9e.firebasestorage.app",
+  messagingSenderId: "322645613396",
+  appId: "1:322645613396:web:9b73e58558018c972fc6c1"
+});
+const auth = getAuth(app); auth.languageCode = "ko";
+const db = getFirestore(app);
+const wrap = ref => ({
+  get: async () => { const s = await getDoc(ref); return { exists: s.exists(), data: () => s.data() }; },
+  set: d => setDoc(ref, d),
+  onSnapshot: (cb, err) => onSnapshot(ref, s => cb({ exists: s.exists(), data: () => s.data() }), err)
+});
+window.epochLogin = async () => {
+  const p = new GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
+  try { await signInWithPopup(auth, p); }
+  catch (e) {
+    if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") await signInWithRedirect(auth, p);
+    else if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") alert("로그인이 안 됐어요. 이 문구를 캡처해 주세요.\n" + e.code);
+  }
+};
+window.epochLogout = () => signOut(auth);
+getRedirectResult(auth).catch(e => { if (e && e.code) alert("로그인이 안 됐어요. 이 문구를 캡처해 주세요.\n" + e.code); });
+onAuthStateChanged(auth, user => {
+  window.epochAuthChanged && window.epochAuthChanged(user);
+  if (!window.epochCloud) return;
+  // VOCAP 기록과 섞이지 않게 users/{uid}/apps/epoch 문서에 따로 저장
+  if (user) window.epochCloud.connect(wrap(doc(db, "users", user.uid, "apps", "epoch")));
+  else window.epochCloud.disconnect();
+});
+</script>
+</body>
+</html>
