@@ -1,8 +1,9 @@
 // Epoch 오프라인용 서비스 워커
-const CACHE = 'epoch-history-v11';
+const CACHE = 'epoch-history-v12';
 const CORE = ['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon.png',
   './sandoll-M.woff','./sandoll-B.woff','./sandoll-EB.woff'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
+// 파일 하나가 없어도 설치가 막히지 않게 하나씩 저장
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => c.add(u)))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request; if(r.method !== 'GET') return;
