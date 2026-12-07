@@ -1,5 +1,5 @@
 // Epoch 오프라인용 서비스 워커
-const CACHE = 'epoch-history-v41';
+const CACHE = 'epoch-history-v44';
 const CORE = ['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon.png',
   './sandoll-M.woff','./sandoll-B.woff','./sandoll-EB.woff',
   './img-b805.jpg','./img-b818.jpg','./img-b819.jpg','./img-b822.jpg','./img-b843.jpg','./img-b845.jpg','./img-b846.jpg','./img-c_casual.jpg','./img-c_graph.jpg','./img-c_maps.jpg','./img-g25_01.jpg','./img-g25_06.jpg','./img-m12.jpg','./img-map3.jpg','./img-maps4.jpg','./img-y07.jpg'];
